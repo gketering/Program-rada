@@ -1,0 +1,20 @@
+GATARIĆ OS — MODUL DOGAĐAJI
+
+1. Zaustavi razvojni server sa Ctrl+C.
+2. Napravi rezervnu kopiju trenutnog foldera gataric-os.
+3. Kopiraj sadržaj ovog paketa preko postojećeg foldera gataric-os i potvrdi zamjenu fajlova.
+4. U terminalu, u folderu projekta, pokreni:
+   npm install
+   npm run dev
+5. Otvori adresu koju terminal prikaže, zatim /events.
+
+Modul sadrži:
+- listu događaja u karticama
+- pretragu i filter statusa
+- novi događaj
+- detalje događaja
+- izmjenu i brisanje
+- finansijski pregled
+- lokalno čuvanje podataka u browseru
+
+NAPOMENA: podaci su trenutno sačuvani lokalno u browseru (localStorage). Baza i prijava korisnika dolaze u narednoj fazi.

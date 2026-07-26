@@ -1,0 +1,25 @@
+GATARIĆ OS — DIZAJN V2
+
+U ovoj verziji je redizajnirana početna stranica kao operativni komandni centar:
+- aktivni događaji
+- potvrđeni broj gostiju
+- događaji koji čekaju avans
+- ukupan iznos za naplatu
+- pregled narednih događaja
+- upozorenja koja traže pažnju
+- brzi unos novog događaja
+
+Vizuelni sistem je promijenjen u toplu, profesionalnu paletu:
+- tamna bočna navigacija
+- topla svijetla pozadina
+- zelena primarna boja
+- jantarni naglasci za upozorenja
+
+Instalacija:
+1. Zaustaviti server sa Ctrl+C.
+2. Kopirati sadržaj ovog paketa preko postojećeg gataric-os foldera.
+3. Ne brisati postojeći node_modules ako već postoji.
+4. Pokrenuti npm run dev.
+
+Napomena:
+Baza podataka još nije uvedena. Ova faza je namjerno fokusirana na dizajn i operativni tok.

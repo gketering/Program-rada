@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Gatarić OS",
-  description: "Sistem za upravljanje catering poslovanjem",
+  description: "Sistem za upravljanje ketering poslovanjem",
 };
 
 export default function RootLayout({

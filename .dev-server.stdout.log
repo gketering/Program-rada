@@ -1,0 +1,99 @@
+
+> gataric-os@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.11 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.100.120:3000
+✓ Ready in 1381ms
+
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 7.4s (next.js: 6.5s, application-code: 953ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 425ms (next.js: 30ms, application-code: 395ms)
+✓ Compiled in 5.4s
+✓ Compiled in 908ms
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 500 in 9.1s (next.js: 7.7s, application-code: 1482ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 374ms (next.js: 188ms, application-code: 186ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 662ms (next.js: 14ms, application-code: 648ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 562ms (next.js: 18ms, application-code: 544ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 563ms (next.js: 109ms, application-code: 454ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 647ms (next.js: 220ms, application-code: 427ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 652ms (next.js: 356ms, application-code: 296ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 318ms (next.js: 101ms, application-code: 217ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 608ms (next.js: 22ms, application-code: 586ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 493ms (next.js: 21ms, application-code: 472ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 497ms (next.js: 107ms, application-code: 390ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 492ms (next.js: 187ms, application-code: 305ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 511ms (next.js: 203ms, application-code: 308ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 349ms (next.js: 124ms, application-code: 225ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 559ms (next.js: 18ms, application-code: 540ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 431ms (next.js: 19ms, application-code: 412ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 427ms (next.js: 110ms, application-code: 317ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 428ms (next.js: 197ms, application-code: 232ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 241ms (next.js: 26ms, application-code: 216ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 177ms (next.js: 12ms, application-code: 165ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 432ms (next.js: 14ms, application-code: 418ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 349ms (next.js: 10ms, application-code: 339ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 349ms (next.js: 19ms, application-code: 330ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 362ms (next.js: 75ms, application-code: 287ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 364ms (next.js: 134ms, application-code: 230ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 187ms (next.js: 9ms, application-code: 179ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 451ms (next.js: 11ms, application-code: 440ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 369ms (next.js: 14ms, application-code: 355ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 358ms (next.js: 12ms, application-code: 346ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 369ms (next.js: 76ms, application-code: 294ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 311ms (next.js: 87ms, application-code: 224ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 178ms (next.js: 10ms, application-code: 168ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 491ms (next.js: 12ms, application-code: 479ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 413ms (next.js: 12ms, application-code: 401ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 891ms (next.js: 12ms, application-code: 879ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 899ms (next.js: 75ms, application-code: 824ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 840ms (next.js: 85ms, application-code: 754ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 730ms (next.js: 30ms, application-code: 700ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 385ms (next.js: 21ms, application-code: 364ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 279ms (next.js: 38ms, application-code: 241ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 275ms (next.js: 148ms, application-code: 127ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 1084ms (next.js: 14ms, application-code: 1070ms)
+✓ Compiled in 7.2s
+✓ Compiled in 275ms
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 500 in 104ms (next.js: 84ms, application-code: 20ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 500 in 63ms (next.js: 27ms, application-code: 35ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 500 in 48ms (next.js: 29ms, application-code: 19ms)
+ GET /api/pdf-font?weight=400 500 in 952ms (next.js: 935ms, application-code: 17ms)
+✓ Compiled in 2.8s
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 890ms (next.js: 180ms, application-code: 709ms)
+ GET /api/pdf-font?weight=400 200 in 108ms (next.js: 77ms, application-code: 31ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 402ms (next.js: 73ms, application-code: 329ms)
+ GET /api/pdf-font?weight=400 200 in 32ms (next.js: 6ms, application-code: 26ms)
+ GET /api/pdf-font?weight=700 200 in 38ms (next.js: 18ms, application-code: 20ms)
+✓ Compiled in 336ms
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 270ms (next.js: 136ms, application-code: 134ms)
+✓ Compiled in 200ms
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 268ms (next.js: 120ms, application-code: 148ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 984ms (next.js: 21ms, application-code: 963ms)
+✓ Compiled in 1812ms
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 297ms (next.js: 154ms, application-code: 143ms)
+✓ Compiled in 365ms
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 297ms (next.js: 152ms, application-code: 145ms)
+✓ Compiled in 244ms
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 235ms (next.js: 149ms, application-code: 86ms)
+✓ Compiled in 248ms
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 323ms (next.js: 170ms, application-code: 153ms)
+✓ Compiled in 327ms
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 283ms (next.js: 132ms, application-code: 152ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 81ms (next.js: 15ms, application-code: 65ms)
+ GET /api/pdf-font?weight=700&style=normal 200 in 92ms (next.js: 64ms, application-code: 28ms)
+ GET /api/pdf-font?weight=400&style=italic 200 in 16ms (next.js: 4ms, application-code: 13ms)
+ GET /api/pdf-font?weight=700&style=italic 200 in 15ms (next.js: 4ms, application-code: 11ms)
+ GET /api/pdf-font?weight=400&style=normal 200 in 24ms (next.js: 7ms, application-code: 16ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 682ms (next.js: 17ms, application-code: 665ms)
+ GET /api/pdf-font?weight=400&style=normal 200 in 75ms (next.js: 6ms, application-code: 69ms)
+ GET /api/pdf-font?weight=700&style=normal 200 in 64ms (next.js: 9ms, application-code: 56ms)
+ GET /api/pdf-font?weight=400&style=italic 200 in 67ms (next.js: 26ms, application-code: 41ms)
+✓ Compiled in 237ms
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 274ms (next.js: 133ms, application-code: 141ms)
+✓ Compiled in 2.9s
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 750ms (next.js: 50ms, application-code: 700ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 1075ms (next.js: 192ms, application-code: 884ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 840ms (next.js: 169ms, application-code: 670ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 263ms (next.js: 18ms, application-code: 245ms)
+✓ Finished filesystem cache database compaction in 112.4min

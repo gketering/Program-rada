@@ -1,0 +1,1478 @@
+⨯ ./components/offers/pdf/OfferPdfMenu.tsx:5:1
+Export ClientOfferPdf doesn't exist in target module
+  [90m3 |[0m [36mimport[0m { useState } [36mfrom[0m [32m"react"[0m;
+  [90m4 |[0m [36mimport[0m { [33mChevronDown[0m, [33mClipboardList[0m, [33mDownload[0m, [33mFileLock2[0m, [33mFileText[0m } [36mfrom[0m [32m"lucide-react"[0m;
+[31m[1m>[0m [90m5 |[0m [36mimport[0m { [33mClientOfferPdf[0m } [36mfrom[0m [32m"./ClientOfferPdf"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m6 |[0m [36mimport[0m { [33mInternalOfferPdf[0m } [36mfrom[0m [32m"./InternalOfferPdf"[0m;
+  [90m7 |[0m [36mimport[0m { [33mWorkOrderPdf[0m } [36mfrom[0m [32m"./WorkOrderPdf"[0m;
+  [90m8 |[0m [36mimport[0m { downloadClientOfferPdf } [36mfrom[0m [32m"./download-client-offer-pdf"[0m;
+
+The export ClientOfferPdf was not found in module [project]/components/offers/pdf/ClientOfferPdf.tsx [app-client] (ecmascript).
+Did you mean to import ClientOfferPdfDocument?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component SSR]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component SSR]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component SSR]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+
+
+./components/offers/pdf/OfferPdfMenu.tsx:5:1
+Export ClientOfferPdf doesn't exist in target module
+  [90m3 |[0m [36mimport[0m { useState } [36mfrom[0m [32m"react"[0m;
+  [90m4 |[0m [36mimport[0m { [33mChevronDown[0m, [33mClipboardList[0m, [33mDownload[0m, [33mFileLock2[0m, [33mFileText[0m } [36mfrom[0m [32m"lucide-react"[0m;
+[31m[1m>[0m [90m5 |[0m [36mimport[0m { [33mClientOfferPdf[0m } [36mfrom[0m [32m"./ClientOfferPdf"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m6 |[0m [36mimport[0m { [33mInternalOfferPdf[0m } [36mfrom[0m [32m"./InternalOfferPdf"[0m;
+  [90m7 |[0m [36mimport[0m { [33mWorkOrderPdf[0m } [36mfrom[0m [32m"./WorkOrderPdf"[0m;
+  [90m8 |[0m [36mimport[0m { downloadClientOfferPdf } [36mfrom[0m [32m"./download-client-offer-pdf"[0m;
+
+The export ClientOfferPdf was not found in module [project]/components/offers/pdf/ClientOfferPdf.tsx [app-ssr] (ecmascript).
+Did you mean to import ClientOfferPdfDocument?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component SSR]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component SSR]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component SSR]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:4:1
+Module not found: Can't resolve 'pako/lib/zlib/constants.js'
+  [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+  [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m md5 [36mfrom[0m [32m'js-md5'[0m;
+  [90m6 |[0m [36mimport[0m { cbc, ecb } [36mfrom[0m [32m'@noble/ciphers/aes'[0m;
+  [90m7 |[0m [36mimport[0m * [36mas[0m fontkit [36mfrom[0m [32m'fontkit'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:4:1
+Module not found: Can't resolve 'pako/lib/zlib/constants.js'
+  [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+  [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m md5 [36mfrom[0m [32m'js-md5'[0m;
+  [90m6 |[0m [36mimport[0m { cbc, ecb } [36mfrom[0m [32m'@noble/ciphers/aes'[0m;
+  [90m7 |[0m [36mimport[0m * [36mas[0m fontkit [36mfrom[0m [32m'fontkit'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:2:1
+Module not found: Can't resolve 'pako/lib/zlib/deflate.js'
+  [90m1 |[0m [36mimport[0m require$$1$2 [36mfrom[0m [32m'pako/lib/zlib/zstream.js'[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+  [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+  [90m5 |[0m [36mimport[0m md5 [36mfrom[0m [32m'js-md5'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:2:1
+Module not found: Can't resolve 'pako/lib/zlib/deflate.js'
+  [90m1 |[0m [36mimport[0m require$$1$2 [36mfrom[0m [32m'pako/lib/zlib/zstream.js'[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+  [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+  [90m5 |[0m [36mimport[0m md5 [36mfrom[0m [32m'js-md5'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:3:1
+Module not found: Can't resolve 'pako/lib/zlib/inflate.js'
+  [90m1 |[0m [36mimport[0m require$$1$2 [36mfrom[0m [32m'pako/lib/zlib/zstream.js'[0m;
+  [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+[31m[1m>[0m [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+  [90m5 |[0m [36mimport[0m md5 [36mfrom[0m [32m'js-md5'[0m;
+  [90m6 |[0m [36mimport[0m { cbc, ecb } [36mfrom[0m [32m'@noble/ciphers/aes'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:3:1
+Module not found: Can't resolve 'pako/lib/zlib/inflate.js'
+  [90m1 |[0m [36mimport[0m require$$1$2 [36mfrom[0m [32m'pako/lib/zlib/zstream.js'[0m;
+  [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+[31m[1m>[0m [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+  [90m5 |[0m [36mimport[0m md5 [36mfrom[0m [32m'js-md5'[0m;
+  [90m6 |[0m [36mimport[0m { cbc, ecb } [36mfrom[0m [32m'@noble/ciphers/aes'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:1:1
+Module not found: Can't resolve 'pako/lib/zlib/zstream.js'
+[31m[1m>[0m [90m1 |[0m [36mimport[0m require$$1$2 [36mfrom[0m [32m'pako/lib/zlib/zstream.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+  [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+  [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:1:1
+Module not found: Can't resolve 'pako/lib/zlib/zstream.js'
+[31m[1m>[0m [90m1 |[0m [36mimport[0m require$$1$2 [36mfrom[0m [32m'pako/lib/zlib/zstream.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+  [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+  [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:4:1
+Module not found: Can't resolve 'pako/lib/zlib/constants.js'
+  [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+  [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m md5 [36mfrom[0m [32m'js-md5'[0m;
+  [90m6 |[0m [36mimport[0m { cbc, ecb } [36mfrom[0m [32m'@noble/ciphers/aes'[0m;
+  [90m7 |[0m [36mimport[0m * [36mas[0m fontkit [36mfrom[0m [32m'fontkit'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:4:1
+Module not found: Can't resolve 'pako/lib/zlib/constants.js'
+  [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+  [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m md5 [36mfrom[0m [32m'js-md5'[0m;
+  [90m6 |[0m [36mimport[0m { cbc, ecb } [36mfrom[0m [32m'@noble/ciphers/aes'[0m;
+  [90m7 |[0m [36mimport[0m * [36mas[0m fontkit [36mfrom[0m [32m'fontkit'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:2:1
+Module not found: Can't resolve 'pako/lib/zlib/deflate.js'
+  [90m1 |[0m [36mimport[0m require$$1$2 [36mfrom[0m [32m'pako/lib/zlib/zstream.js'[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+  [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+  [90m5 |[0m [36mimport[0m md5 [36mfrom[0m [32m'js-md5'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:2:1
+Module not found: Can't resolve 'pako/lib/zlib/deflate.js'
+  [90m1 |[0m [36mimport[0m require$$1$2 [36mfrom[0m [32m'pako/lib/zlib/zstream.js'[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+  [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+  [90m5 |[0m [36mimport[0m md5 [36mfrom[0m [32m'js-md5'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:3:1
+Module not found: Can't resolve 'pako/lib/zlib/inflate.js'
+  [90m1 |[0m [36mimport[0m require$$1$2 [36mfrom[0m [32m'pako/lib/zlib/zstream.js'[0m;
+  [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+[31m[1m>[0m [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+  [90m5 |[0m [36mimport[0m md5 [36mfrom[0m [32m'js-md5'[0m;
+  [90m6 |[0m [36mimport[0m { cbc, ecb } [36mfrom[0m [32m'@noble/ciphers/aes'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:3:1
+Module not found: Can't resolve 'pako/lib/zlib/inflate.js'
+  [90m1 |[0m [36mimport[0m require$$1$2 [36mfrom[0m [32m'pako/lib/zlib/zstream.js'[0m;
+  [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+[31m[1m>[0m [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+  [90m5 |[0m [36mimport[0m md5 [36mfrom[0m [32m'js-md5'[0m;
+  [90m6 |[0m [36mimport[0m { cbc, ecb } [36mfrom[0m [32m'@noble/ciphers/aes'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:1:1
+Module not found: Can't resolve 'pako/lib/zlib/zstream.js'
+[31m[1m>[0m [90m1 |[0m [36mimport[0m require$$1$2 [36mfrom[0m [32m'pako/lib/zlib/zstream.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+  [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+  [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:1:1
+Module not found: Can't resolve 'pako/lib/zlib/zstream.js'
+[31m[1m>[0m [90m1 |[0m [36mimport[0m require$$1$2 [36mfrom[0m [32m'pako/lib/zlib/zstream.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+  [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+  [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:4:1
+Module not found: Can't resolve 'pako/lib/zlib/constants.js'
+  [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+  [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m md5 [36mfrom[0m [32m'js-md5'[0m;
+  [90m6 |[0m [36mimport[0m { cbc, ecb } [36mfrom[0m [32m'@noble/ciphers/aes'[0m;
+  [90m7 |[0m [36mimport[0m * [36mas[0m fontkit [36mfrom[0m [32m'fontkit'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:4:1
+Module not found: Can't resolve 'pako/lib/zlib/constants.js'
+  [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+  [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m md5 [36mfrom[0m [32m'js-md5'[0m;
+  [90m6 |[0m [36mimport[0m { cbc, ecb } [36mfrom[0m [32m'@noble/ciphers/aes'[0m;
+  [90m7 |[0m [36mimport[0m * [36mas[0m fontkit [36mfrom[0m [32m'fontkit'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:2:1
+Module not found: Can't resolve 'pako/lib/zlib/deflate.js'
+  [90m1 |[0m [36mimport[0m require$$1$2 [36mfrom[0m [32m'pako/lib/zlib/zstream.js'[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+  [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+  [90m5 |[0m [36mimport[0m md5 [36mfrom[0m [32m'js-md5'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:2:1
+Module not found: Can't resolve 'pako/lib/zlib/deflate.js'
+  [90m1 |[0m [36mimport[0m require$$1$2 [36mfrom[0m [32m'pako/lib/zlib/zstream.js'[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+  [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+  [90m5 |[0m [36mimport[0m md5 [36mfrom[0m [32m'js-md5'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:3:1
+Module not found: Can't resolve 'pako/lib/zlib/inflate.js'
+  [90m1 |[0m [36mimport[0m require$$1$2 [36mfrom[0m [32m'pako/lib/zlib/zstream.js'[0m;
+  [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+[31m[1m>[0m [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+  [90m5 |[0m [36mimport[0m md5 [36mfrom[0m [32m'js-md5'[0m;
+  [90m6 |[0m [36mimport[0m { cbc, ecb } [36mfrom[0m [32m'@noble/ciphers/aes'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:3:1
+Module not found: Can't resolve 'pako/lib/zlib/inflate.js'
+  [90m1 |[0m [36mimport[0m require$$1$2 [36mfrom[0m [32m'pako/lib/zlib/zstream.js'[0m;
+  [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+[31m[1m>[0m [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+  [90m5 |[0m [36mimport[0m md5 [36mfrom[0m [32m'js-md5'[0m;
+  [90m6 |[0m [36mimport[0m { cbc, ecb } [36mfrom[0m [32m'@noble/ciphers/aes'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:1:1
+Module not found: Can't resolve 'pako/lib/zlib/zstream.js'
+[31m[1m>[0m [90m1 |[0m [36mimport[0m require$$1$2 [36mfrom[0m [32m'pako/lib/zlib/zstream.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+  [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+  [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:1:1
+Module not found: Can't resolve 'pako/lib/zlib/zstream.js'
+[31m[1m>[0m [90m1 |[0m [36mimport[0m require$$1$2 [36mfrom[0m [32m'pako/lib/zlib/zstream.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+  [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+  [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:4:1
+Module not found: Can't resolve 'pako/lib/zlib/constants.js'
+  [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+  [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m md5 [36mfrom[0m [32m'js-md5'[0m;
+  [90m6 |[0m [36mimport[0m { cbc, ecb } [36mfrom[0m [32m'@noble/ciphers/aes'[0m;
+  [90m7 |[0m [36mimport[0m * [36mas[0m fontkit [36mfrom[0m [32m'fontkit'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:4:1
+Module not found: Can't resolve 'pako/lib/zlib/constants.js'
+  [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+  [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m md5 [36mfrom[0m [32m'js-md5'[0m;
+  [90m6 |[0m [36mimport[0m { cbc, ecb } [36mfrom[0m [32m'@noble/ciphers/aes'[0m;
+  [90m7 |[0m [36mimport[0m * [36mas[0m fontkit [36mfrom[0m [32m'fontkit'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:2:1
+Module not found: Can't resolve 'pako/lib/zlib/deflate.js'
+  [90m1 |[0m [36mimport[0m require$$1$2 [36mfrom[0m [32m'pako/lib/zlib/zstream.js'[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+  [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+  [90m5 |[0m [36mimport[0m md5 [36mfrom[0m [32m'js-md5'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:2:1
+Module not found: Can't resolve 'pako/lib/zlib/deflate.js'
+  [90m1 |[0m [36mimport[0m require$$1$2 [36mfrom[0m [32m'pako/lib/zlib/zstream.js'[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+  [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+  [90m5 |[0m [36mimport[0m md5 [36mfrom[0m [32m'js-md5'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:3:1
+Module not found: Can't resolve 'pako/lib/zlib/inflate.js'
+  [90m1 |[0m [36mimport[0m require$$1$2 [36mfrom[0m [32m'pako/lib/zlib/zstream.js'[0m;
+  [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+[31m[1m>[0m [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+  [90m5 |[0m [36mimport[0m md5 [36mfrom[0m [32m'js-md5'[0m;
+  [90m6 |[0m [36mimport[0m { cbc, ecb } [36mfrom[0m [32m'@noble/ciphers/aes'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:3:1
+Module not found: Can't resolve 'pako/lib/zlib/inflate.js'
+  [90m1 |[0m [36mimport[0m require$$1$2 [36mfrom[0m [32m'pako/lib/zlib/zstream.js'[0m;
+  [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+[31m[1m>[0m [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+  [90m5 |[0m [36mimport[0m md5 [36mfrom[0m [32m'js-md5'[0m;
+  [90m6 |[0m [36mimport[0m { cbc, ecb } [36mfrom[0m [32m'@noble/ciphers/aes'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:1:1
+Module not found: Can't resolve 'pako/lib/zlib/zstream.js'
+[31m[1m>[0m [90m1 |[0m [36mimport[0m require$$1$2 [36mfrom[0m [32m'pako/lib/zlib/zstream.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+  [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+  [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:1:1
+Module not found: Can't resolve 'pako/lib/zlib/zstream.js'
+[31m[1m>[0m [90m1 |[0m [36mimport[0m require$$1$2 [36mfrom[0m [32m'pako/lib/zlib/zstream.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+  [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+  [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:4:1
+Module not found: Can't resolve 'pako/lib/zlib/constants.js'
+  [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+  [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m md5 [36mfrom[0m [32m'js-md5'[0m;
+  [90m6 |[0m [36mimport[0m { cbc, ecb } [36mfrom[0m [32m'@noble/ciphers/aes'[0m;
+  [90m7 |[0m [36mimport[0m * [36mas[0m fontkit [36mfrom[0m [32m'fontkit'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:4:1
+Module not found: Can't resolve 'pako/lib/zlib/constants.js'
+  [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+  [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m md5 [36mfrom[0m [32m'js-md5'[0m;
+  [90m6 |[0m [36mimport[0m { cbc, ecb } [36mfrom[0m [32m'@noble/ciphers/aes'[0m;
+  [90m7 |[0m [36mimport[0m * [36mas[0m fontkit [36mfrom[0m [32m'fontkit'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:2:1
+Module not found: Can't resolve 'pako/lib/zlib/deflate.js'
+  [90m1 |[0m [36mimport[0m require$$1$2 [36mfrom[0m [32m'pako/lib/zlib/zstream.js'[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+  [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+  [90m5 |[0m [36mimport[0m md5 [36mfrom[0m [32m'js-md5'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:2:1
+Module not found: Can't resolve 'pako/lib/zlib/deflate.js'
+  [90m1 |[0m [36mimport[0m require$$1$2 [36mfrom[0m [32m'pako/lib/zlib/zstream.js'[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+  [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+  [90m5 |[0m [36mimport[0m md5 [36mfrom[0m [32m'js-md5'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:3:1
+Module not found: Can't resolve 'pako/lib/zlib/inflate.js'
+  [90m1 |[0m [36mimport[0m require$$1$2 [36mfrom[0m [32m'pako/lib/zlib/zstream.js'[0m;
+  [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+[31m[1m>[0m [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+  [90m5 |[0m [36mimport[0m md5 [36mfrom[0m [32m'js-md5'[0m;
+  [90m6 |[0m [36mimport[0m { cbc, ecb } [36mfrom[0m [32m'@noble/ciphers/aes'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:3:1
+Module not found: Can't resolve 'pako/lib/zlib/inflate.js'
+  [90m1 |[0m [36mimport[0m require$$1$2 [36mfrom[0m [32m'pako/lib/zlib/zstream.js'[0m;
+  [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+[31m[1m>[0m [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+  [90m5 |[0m [36mimport[0m md5 [36mfrom[0m [32m'js-md5'[0m;
+  [90m6 |[0m [36mimport[0m { cbc, ecb } [36mfrom[0m [32m'@noble/ciphers/aes'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:1:1
+Module not found: Can't resolve 'pako/lib/zlib/zstream.js'
+[31m[1m>[0m [90m1 |[0m [36mimport[0m require$$1$2 [36mfrom[0m [32m'pako/lib/zlib/zstream.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+  [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+  [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:1:1
+Module not found: Can't resolve 'pako/lib/zlib/zstream.js'
+[31m[1m>[0m [90m1 |[0m [36mimport[0m require$$1$2 [36mfrom[0m [32m'pako/lib/zlib/zstream.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+  [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+  [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:4:1
+Module not found: Can't resolve 'pako/lib/zlib/constants.js'
+  [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+  [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m md5 [36mfrom[0m [32m'js-md5'[0m;
+  [90m6 |[0m [36mimport[0m { cbc, ecb } [36mfrom[0m [32m'@noble/ciphers/aes'[0m;
+  [90m7 |[0m [36mimport[0m * [36mas[0m fontkit [36mfrom[0m [32m'fontkit'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+
+./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:2:1
+Module not found: Can't resolve 'pako/lib/zlib/deflate.js'
+  [90m1 |[0m [36mimport[0m require$$1$2 [36mfrom[0m [32m'pako/lib/zlib/zstream.js'[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+  [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+  [90m5 |[0m [36mimport[0m md5 [36mfrom[0m [32m'js-md5'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+
+./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:3:1
+Module not found: Can't resolve 'pako/lib/zlib/inflate.js'
+  [90m1 |[0m [36mimport[0m require$$1$2 [36mfrom[0m [32m'pako/lib/zlib/zstream.js'[0m;
+  [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+[31m[1m>[0m [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+  [90m5 |[0m [36mimport[0m md5 [36mfrom[0m [32m'js-md5'[0m;
+  [90m6 |[0m [36mimport[0m { cbc, ecb } [36mfrom[0m [32m'@noble/ciphers/aes'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+
+./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:1:1
+Module not found: Can't resolve 'pako/lib/zlib/zstream.js'
+[31m[1m>[0m [90m1 |[0m [36mimport[0m require$$1$2 [36mfrom[0m [32m'pako/lib/zlib/zstream.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+  [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+  [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:4:1
+Module not found: Can't resolve 'pako/lib/zlib/constants.js'
+  [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+  [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m md5 [36mfrom[0m [32m'js-md5'[0m;
+  [90m6 |[0m [36mimport[0m { cbc, ecb } [36mfrom[0m [32m'@noble/ciphers/aes'[0m;
+  [90m7 |[0m [36mimport[0m * [36mas[0m fontkit [36mfrom[0m [32m'fontkit'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+
+./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:2:1
+Module not found: Can't resolve 'pako/lib/zlib/deflate.js'
+  [90m1 |[0m [36mimport[0m require$$1$2 [36mfrom[0m [32m'pako/lib/zlib/zstream.js'[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+  [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+  [90m5 |[0m [36mimport[0m md5 [36mfrom[0m [32m'js-md5'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+
+./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:3:1
+Module not found: Can't resolve 'pako/lib/zlib/inflate.js'
+  [90m1 |[0m [36mimport[0m require$$1$2 [36mfrom[0m [32m'pako/lib/zlib/zstream.js'[0m;
+  [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+[31m[1m>[0m [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+  [90m5 |[0m [36mimport[0m md5 [36mfrom[0m [32m'js-md5'[0m;
+  [90m6 |[0m [36mimport[0m { cbc, ecb } [36mfrom[0m [32m'@noble/ciphers/aes'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+
+./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:1:1
+Module not found: Can't resolve 'pako/lib/zlib/zstream.js'
+[31m[1m>[0m [90m1 |[0m [36mimport[0m require$$1$2 [36mfrom[0m [32m'pako/lib/zlib/zstream.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+  [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+  [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:4:1
+Module not found: Can't resolve 'pako/lib/zlib/constants.js'
+  [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+  [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m md5 [36mfrom[0m [32m'js-md5'[0m;
+  [90m6 |[0m [36mimport[0m { cbc, ecb } [36mfrom[0m [32m'@noble/ciphers/aes'[0m;
+  [90m7 |[0m [36mimport[0m * [36mas[0m fontkit [36mfrom[0m [32m'fontkit'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+
+./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:2:1
+Module not found: Can't resolve 'pako/lib/zlib/deflate.js'
+  [90m1 |[0m [36mimport[0m require$$1$2 [36mfrom[0m [32m'pako/lib/zlib/zstream.js'[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+  [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+  [90m5 |[0m [36mimport[0m md5 [36mfrom[0m [32m'js-md5'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+
+./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:3:1
+Module not found: Can't resolve 'pako/lib/zlib/inflate.js'
+  [90m1 |[0m [36mimport[0m require$$1$2 [36mfrom[0m [32m'pako/lib/zlib/zstream.js'[0m;
+  [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+[31m[1m>[0m [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+  [90m5 |[0m [36mimport[0m md5 [36mfrom[0m [32m'js-md5'[0m;
+  [90m6 |[0m [36mimport[0m { cbc, ecb } [36mfrom[0m [32m'@noble/ciphers/aes'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+
+./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:1:1
+Module not found: Can't resolve 'pako/lib/zlib/zstream.js'
+[31m[1m>[0m [90m1 |[0m [36mimport[0m require$$1$2 [36mfrom[0m [32m'pako/lib/zlib/zstream.js'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m2 |[0m [36mimport[0m require$$2 [36mfrom[0m [32m'pako/lib/zlib/deflate.js'[0m;
+  [90m3 |[0m [36mimport[0m require$$3$1 [36mfrom[0m [32m'pako/lib/zlib/inflate.js'[0m;
+  [90m4 |[0m [36mimport[0m require$$4$1 [36mfrom[0m [32m'pako/lib/zlib/constants.js'[0m;
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[browser] Uncaught Error: ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js:4:1
+Module not found: Can't resolve 'pako/lib/zlib/constants.js'
+  2 | import require$$2 from 'pako/lib/zlib/deflate.js';
+  3 | import require$$3$1 from 'pako/lib/zlib/inflate.js';
+> 4 | import require$$4$1 from 'pako/lib/zlib/constants.js';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import md5 from 'js-md5';
+  6 | import { cbc, ecb } from '@noble/ciphers/aes';
+  7 | import * as fontkit from 'fontkit';
+
+
+
+Import trace:
+  Client Component Browser:
+    ./node_modules/@react-pdf/pdfkit/lib/pdfkit.browser.js [Client Component Browser]
+    ./node_modules/@react-pdf/renderer/lib/react-pdf.browser.js [Client Component Browser]
+    ./components/offers/pdf/ClientOfferPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-offer-pdf.ts [Client Component Browser]
+    ./components/offers/pdf/OfferPdfMenu.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+    at Error: ./node_modules/ (react-pdf/pdfkit/lib/pdfkit.browser.js:4:1)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+[browser] Neuspješno generisanje klijentskog PDF-a. Error: Could not resolve font for Roboto, fontWeight 400, fontStyle italic
+    at Array.map (<anonymous>)
+    at Array.map (<anonymous>)
+    at Array.map (<anonymous>)
+    at async downloadClientOfferPdf (components/offers/pdf/download-client-offer-pdf.ts:12:16)
+    at async exportClientPdf (components/offers/pdf/OfferPdfMenu.tsx:38:7)
+  10 |   ]);
+  11 |   const document = createElement(ClientOfferPdfDocument, props) as unknown as ReactElement...
+> 12 |   const blob = await pdf(document).toBlob();
+     |                ^
+  13 |   if (!blob.size) throw new Error("PDF renderer je vratio praznu datoteku.");
+  14 |
+  15 |   const url = URL.createObjectURL(blob); (components/offers/pdf/OfferPdfMenu.tsx:46:59)
