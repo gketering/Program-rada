@@ -75,7 +75,7 @@ export function AppSidebar() {
   return (
     <Sidebar collapsible="offcanvas" className="border-r border-slate-800 bg-slate-950">
       <SidebarHeader className="shrink-0 justify-center px-7 pt-6 pb-8">
-        <Link href="/" aria-label="Kontrolna tabla" className="mx-auto block w-full">
+        <Link href="/" aria-label="Kontrolna tabla" className="mx-auto block w-full" onClick={() => isMobile && setOpenMobile(false)}>
           <Image
             src="/brand/gataric-ketering-logo.png"
             alt="Gatarić ketering"
@@ -102,7 +102,7 @@ export function AppSidebar() {
                   );
                   return (
                     <SidebarMenuItem key={`${group.label}-${item.title}`}>
-                      <SidebarMenuButton render={<Link href={item.href} />} isActive={active} size="lg" className="h-10 gap-3 rounded-xl px-4 text-sm text-white hover:bg-slate-800 hover:text-white data-active:bg-violet-700 data-active:font-semibold data-active:text-white [&_svg]:size-[18px] [&_svg]:text-slate-100 data-active:[&_svg]:text-white">
+                      <SidebarMenuButton render={<Link href={item.href} />} onClick={() => isMobile && setOpenMobile(false)} isActive={active} size="lg" className="h-10 gap-3 rounded-xl px-4 text-sm text-white hover:bg-slate-800 hover:text-white data-active:bg-violet-700 data-active:font-semibold data-active:text-white [&_svg]:size-[18px] [&_svg]:text-slate-100 data-active:[&_svg]:text-white">
                         <item.icon />
                         <span>{item.title}</span>
                       </SidebarMenuButton>
