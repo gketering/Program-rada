@@ -22,7 +22,3 @@ export const offerServiceLabels: Record<OfferServiceType, string> = {
   Transport: "Prevoz",
   Other: "Ostalo",
 };
-
-export function formatOfferMoney(value: number) {
-  return `${value.toLocaleString("sr-Latn-RS", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} KM`;
-}

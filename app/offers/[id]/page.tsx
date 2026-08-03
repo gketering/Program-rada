@@ -1,9 +1,83 @@
 import { AppShell } from "@/components/layout/app-shell";
-import { OfferDetailsResolver } from "@/components/offers/OfferDetailsResolver";
+import { OfferNotFound } from "@/components/offers/OfferNotFound";
+import { OfferDetailsView } from "@/components/offers/OfferDetailsView";
 import { dishes } from "@/data/dishes";
 import { cateringMenus } from "@/data/menus";
+import { offersRepository } from "@/lib/db/repositories";
+import type { Offer } from "@/types/offer";
 
 export default async function OfferDetailsPage({ params }: PageProps<"/offers/[id]">) {
   const { id } = await params;
-  return <AppShell><OfferDetailsResolver id={id} menus={cateringMenus} recipes={dishes} /></AppShell>;
+  const offer = await offersRepository.getById(id);
+
+  if (!offer) {
+    return (
+      <AppShell>
+        <OfferNotFound />
+      </AppShell>
+    );
+  }
+
+  const pdfOffer: Offer = {
+    id: offer.id,
+    number: offer.number,
+    type: "Catering",
+    status: offer.status === "Nacrt"
+      ? "Draft"
+      : offer.status === "Poslano"
+        ? "Sent"
+        : offer.status === "Prihvaćeno"
+          ? "Accepted"
+          : offer.status === "Odbijeno"
+            ? "Rejected"
+            : "Cancelled",
+    client: offer.clientName,
+    contactPerson: "",
+    date: offer.date,
+    location: offer.eventName,
+    menuId: "",
+    guestCount: offer.guestCount,
+    recipeOverrides: [],
+    beverageTotal: offer.items.filter((item) => item.section === "DRINKS").reduce((sum, item) => sum + item.total, 0),
+    services: offer.items
+      .filter((item) => item.section === "WAITERS" || item.section === "EQUIPMENT" || item.section === "TRANSPORT")
+      .map((item) => ({
+        id: item.id,
+        type: item.section === "WAITERS" ? "Waiters" : item.section === "EQUIPMENT" ? "Inventory" : "Transport",
+        description: item.name,
+        quantity: item.quantity,
+        unitPrice: item.unitPrice,
+      })),
+    discount: offer.discount,
+    advance: offer.advanceSuggestion,
+    notes: offer.notes,
+    revisions: [],
+  };
+
+  const foodTotal = offer.items
+    .filter((item) => item.section === "FOOD" || item.section === "GENERAL")
+    .reduce((sum, item) => sum + item.total, 0);
+  const beverageTotal = offer.items
+    .filter((item) => item.section === "DRINKS")
+    .reduce((sum, item) => sum + item.total, 0);
+  const serviceTotal = offer.items
+    .filter((item) => item.section === "WAITERS" || item.section === "EQUIPMENT" || item.section === "TRANSPORT")
+    .reduce((sum, item) => sum + item.total, 0);
+
+  const pdfSummary = {
+    foodTotal,
+    beverageTotal,
+    serviceTotal,
+    subtotal: offer.subtotal,
+    discount: offer.discount,
+    total: offer.total,
+    advance: offer.advanceSuggestion,
+    remaining: offer.remaining,
+  };
+
+  return (
+    <AppShell>
+      <OfferDetailsView offer={offer} pdfOffer={pdfOffer} pdfSummary={pdfSummary} menus={cateringMenus} recipes={dishes} />
+    </AppShell>
+  );
 }

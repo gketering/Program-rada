@@ -5,10 +5,32 @@ import { Download } from "lucide-react";
 import { downloadClientOfferPdf } from "./download-client-offer-pdf";
 import { calculateStoredOffer } from "../offer-calculations";
 import { Button } from "@/components/ui/button";
+import { getCompanySettings } from "@/lib/company-settings-store";
 import type { CateringMenu, Dish } from "@/types/menu";
 import type { Offer } from "@/types/offer";
 
-export function OfferPdfMenu({ offer, menus, recipes }: { offer: Offer; menus: CateringMenu[]; recipes: Dish[] }) {
+type OfferPdfSummary = {
+  foodTotal: number;
+  beverageTotal: number;
+  serviceTotal: number;
+  subtotal: number;
+  discount: number;
+  total: number;
+  advance: number;
+  remaining: number;
+};
+
+export function OfferPdfMenu({
+  offer,
+  menus,
+  recipes,
+  summary,
+}: {
+  offer: Offer;
+  menus: CateringMenu[];
+  recipes: Dish[];
+  summary?: OfferPdfSummary;
+}) {
   const [isExporting, setIsExporting] = useState(false);
   const [exportError, setExportError] = useState("");
   const menu = menus.find((item) => item.id === offer.menuId);
@@ -24,6 +46,8 @@ export function OfferPdfMenu({ offer, menus, recipes }: { offer: Offer; menus: C
         recipes,
         showMenuContent: true,
         serviceTotal: calculation.serviceTotal,
+        summary,
+        company: getCompanySettings(),
       });
     } catch (error) {
       if (process.env.NODE_ENV === "development") console.error("Neuspješno generisanje klijentskog PDF-a.", error);

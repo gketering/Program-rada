@@ -1,11 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
+import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import {
-  Banknote, BookOpen, Building2, CalendarDays, Car, ChefHat,
-  ClipboardList, ContactRound, CreditCard, Factory, FileInput, FileText,
-  HandCoins, LayoutDashboard, Package, PackageSearch, Route, Settings,
+  Banknote, BookOpen, Building2, CalendarDays, ChefHat,
+  ContactRound, CreditCard, Factory, FileInput, FileText,
+  HandCoins, LayoutDashboard, Package, PackageSearch, Settings,
   ShoppingBasket, Users, UtensilsCrossed,
   type LucideIcon,
 } from "lucide-react";
@@ -13,6 +15,7 @@ import {
   Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent,
   SidebarGroupLabel, SidebarHeader, SidebarMenu, SidebarMenuButton,
   SidebarMenuItem,
+  useSidebar,
 } from "@/components/ui/sidebar";
 
 type NavigationItem = {
@@ -40,13 +43,8 @@ const navigationGroups: Array<{ label: string; items: NavigationItem[] }> = [
     items: [
       { title: "Kontrolna tabla", icon: LayoutDashboard, href: "/meals" },
       { title: "Firme", icon: Building2, href: "/meals/companies" },
-      { title: "Dnevne narudžbe", icon: ClipboardList, href: "/meals/orders" },
       { title: "Jelovnici", icon: ChefHat, href: "/meals/menus" },
-      { title: "Proizvodnja", icon: Factory, href: "/meals/production" },
-      { title: "Dostava", icon: Route, href: "/meals/delivery" },
       { title: "Fakturisanje", icon: CreditCard, href: "/meals/invoicing" },
-      { title: "Naplata", icon: HandCoins, href: "/meals/collections" },
-      { title: "Finansije", icon: Banknote, href: "/meals/finance" },
     ],
   },
   {
@@ -59,7 +57,6 @@ const navigationGroups: Array<{ label: string; items: NavigationItem[] }> = [
       { title: "Ulazni dokumenti", icon: FileInput, href: "/incoming-documents" },
       { title: "Dobavljači", icon: ContactRound, href: "/suppliers" },
       { title: "Zaposleni", icon: Users, href: "/employees" },
-      { title: "Vozila", icon: Car, href: "/vehicles" },
       { title: "Podešavanja", icon: Settings, href: "/settings" },
     ],
   },
@@ -67,18 +64,32 @@ const navigationGroups: Array<{ label: string; items: NavigationItem[] }> = [
 
 export function AppSidebar() {
   const pathname = usePathname();
+  const { isMobile, openMobile, setOpenMobile } = useSidebar();
+
+  useEffect(() => {
+    if (isMobile && openMobile) {
+      setOpenMobile(false);
+    }
+  }, [isMobile, openMobile, pathname, setOpenMobile]);
+
   return (
-    <Sidebar collapsible="offcanvas" className="border-r border-slate-200 bg-white">
-      <SidebarHeader className="h-24 shrink-0 justify-center px-7">
-        <div className="flex items-center gap-3">
-          <div className="font-serif text-[40px] font-semibold leading-none text-slate-950">G</div>
-          <div><p className="text-sm font-semibold text-slate-950">Gatarić OS</p><p className="mt-0.5 text-[11px] text-slate-400">Poslovne jedinice</p></div>
-        </div>
+    <Sidebar collapsible="offcanvas" className="border-r border-slate-800 bg-slate-950">
+      <SidebarHeader className="shrink-0 justify-center px-7 pt-6 pb-8">
+        <Link href="/" aria-label="Kontrolna tabla" className="mx-auto block w-full">
+          <Image
+            src="/brand/gataric-ketering-logo.png"
+            alt="Gatarić ketering"
+            width={140}
+            height={140}
+            className="mx-auto h-auto w-full max-w-[140px]"
+            priority
+          />
+        </Link>
       </SidebarHeader>
       <SidebarContent className="px-3 pb-3">
         {navigationGroups.map((group) => (
           <SidebarGroup key={group.label} className="p-0 pb-5">
-            <SidebarGroupLabel className="mb-1 px-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">{group.label}</SidebarGroupLabel>
+            <SidebarGroupLabel className="mb-1 px-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-200">{group.label}</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu className="gap-1">
                 {group.items.map((item) => {
@@ -91,7 +102,7 @@ export function AppSidebar() {
                   );
                   return (
                     <SidebarMenuItem key={`${group.label}-${item.title}`}>
-                      <SidebarMenuButton render={<Link href={item.href} />} isActive={active} size="lg" className="h-10 gap-3 rounded-xl px-4 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-950 data-active:bg-violet-50 data-active:font-semibold data-active:text-violet-700 [&_svg]:size-[18px]">
+                      <SidebarMenuButton render={<Link href={item.href} />} isActive={active} size="lg" className="h-10 gap-3 rounded-xl px-4 text-sm text-white hover:bg-slate-800 hover:text-white data-active:bg-violet-700 data-active:font-semibold data-active:text-white [&_svg]:size-[18px] [&_svg]:text-slate-100 data-active:[&_svg]:text-white">
                         <item.icon />
                         <span>{item.title}</span>
                       </SidebarMenuButton>
@@ -103,17 +114,17 @@ export function AppSidebar() {
           </SidebarGroup>
         ))}
       </SidebarContent>
-      <SidebarFooter className="shrink-0 border-t border-slate-100 p-4">
+      <SidebarFooter className="shrink-0 border-t border-slate-800 p-4">
         <div className="flex items-center gap-3 rounded-xl px-2 py-2">
-          <span className="relative flex size-10 items-center justify-center rounded-full bg-slate-100 text-sm font-semibold text-slate-700">
+          <span className="relative flex size-10 items-center justify-center rounded-full bg-slate-800 text-sm font-semibold text-white">
             AG
-            <span className="absolute bottom-0 right-0 size-2.5 rounded-full border-2 border-white bg-emerald-500" />
+            <span className="absolute bottom-0 right-0 size-2.5 rounded-full border-2 border-slate-900 bg-emerald-400" />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-medium text-slate-900">Aleksa</p>
-            <p className="mt-0.5 truncate text-xs text-slate-500">Gatarić OS</p>
+            <p className="truncate text-sm font-medium text-white">Aleksa</p>
+            <p className="mt-0.5 truncate text-xs text-slate-200">Gatarić OS</p>
           </div>
-          <UtensilsCrossed className="size-4 text-slate-400" />
+          <UtensilsCrossed className="size-4 text-slate-100" />
         </div>
       </SidebarFooter>
     </Sidebar>

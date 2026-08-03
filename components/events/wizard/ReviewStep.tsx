@@ -1,5 +1,6 @@
 import { CalendarDays, ChefHat, CircleDollarSign, MapPin, Users, Wine } from "lucide-react";
 import { WizardCard } from "./WizardUI";
+import { formatCurrency } from "@/lib/format-currency";
 import type { WizardDraft } from "./types";
 
 export function ReviewStep({ draft }: { draft: WizardDraft }) {
@@ -9,7 +10,7 @@ export function ReviewStep({ draft }: { draft: WizardDraft }) {
     { icon: Users, label: "Gosti i osoblje", value: `${draft.guestCount} gostiju`, detail: `${draft.waiters} konobara` },
     { icon: ChefHat, label: "Hrana", value: draft.menu ? "Meni je definisan" : "Meni nije definisan", detail: draft.specialRequests || "Nema posebnih zahtjeva" },
     { icon: Wine, label: "Piće", value: draft.alcohol || draft.softDrinks ? "Plan je definisan" : "Plan nije definisan", detail: draft.iceAndWater || "Led i voda nisu uneseni" },
-    { icon: CircleDollarSign, label: "Finansije", value: `${draft.totalValue} KM`, detail: `Avans ${draft.advancePaid} KM · ${draft.status}` },
+    { icon: CircleDollarSign, label: "Finansije", value: formatCurrency(draft.totalValue), detail: `Avans ${formatCurrency(draft.advancePaid)} · ${draft.status}` },
   ];
 
   return (

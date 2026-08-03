@@ -1,7 +1,6 @@
 import { AppShell } from "@/components/layout/app-shell";
-import { WorkspaceModulePage } from "@/components/workspace/WorkspaceModulePage";
-import { sharedModules } from "@/data/workspaces";
+import { CompanySettingsForm } from "@/components/settings/CompanySettingsForm";
 
 export default function SettingsPage() {
-  return <AppShell><WorkspaceModulePage module={sharedModules.settings} /></AppShell>;
+  return <AppShell><CompanySettingsForm /></AppShell>;
 }

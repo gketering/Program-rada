@@ -1,7 +1,10 @@
 import { AppShell } from "@/components/layout/app-shell";
-import { WorkspaceModulePage } from "@/components/workspace/WorkspaceModulePage";
-import { mealModules } from "@/data/workspaces";
+import { MealInvoicingWorkspace } from "@/components/meals/invoicing/MealInvoicingWorkspace";
 
 export default function MealInvoicingPage() {
-  return <AppShell><WorkspaceModulePage module={mealModules.invoicing} /></AppShell>;
+  return (
+    <AppShell>
+      <MealInvoicingWorkspace />
+    </AppShell>
+  );
 }

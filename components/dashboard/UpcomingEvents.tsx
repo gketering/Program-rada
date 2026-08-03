@@ -11,7 +11,7 @@ export function UpcomingEvents({ events }: { events: CateringEvent[] }) {
     <Card className="rounded-[18px] py-0 shadow-none ring-slate-200">
       <div className="flex items-center justify-between px-5 pb-3 pt-5">
         <h2 className="text-base font-semibold text-slate-950">Predstojeći događaji</h2>
-        <Button nativeButton={false} render={<Link href="/events" />} variant="outline" className="h-9 rounded-lg border-slate-200 px-4 shadow-none">
+        <Button nativeButton={false} render={<Link href="/events" />} variant="outline" className="h-10 min-h-10 rounded-lg border-slate-200 px-4 shadow-none">
           Pogledaj sve
         </Button>
       </div>

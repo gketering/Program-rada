@@ -1,8 +1,13 @@
-import { MenusDirectory } from "@/components/menus/MenusDirectory";
 import { AppShell } from "@/components/layout/app-shell";
-import { dishes } from "@/data/dishes";
-import { cateringMenus } from "@/data/menus";
+import { MenusDirectory } from "@/components/menus/MenusDirectory";
+import { menusRepository } from "@/lib/db/repositories/menus-repository";
 
-export default function MenusPage() {
-  return <AppShell><MenusDirectory menus={cateringMenus} recipes={dishes} /></AppShell>;
+export default async function MenusPage() {
+  const menus = await menusRepository.list();
+
+  return (
+    <AppShell>
+      <MenusDirectory menus={menus} />
+    </AppShell>
+  );
 }

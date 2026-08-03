@@ -1,7 +1,7 @@
 import {
-  Banknote, BookOpen, Building2, Car, ChefHat, ClipboardList, ContactRound,
-  CreditCard, Factory, FileInput, HandCoins, PackageSearch,
-  Route, Settings, Truck, Users,
+  BookOpen, Building2, ChefHat, ClipboardList, ContactRound,
+  CreditCard, Factory, FileInput, PackageSearch,
+  Settings, Users,
 } from "lucide-react";
 import type { WorkspaceModule } from "@/components/workspace/WorkspaceModulePage";
 
@@ -30,22 +30,6 @@ export const mealModules = {
     tone: "bg-orange-100 text-orange-700",
     capabilities: ["Nedeljni jelovnik", "Varijante obroka", "Alergeni", "Veza sa recepturama"],
   },
-  production: {
-    title: "Proizvodnja obroka",
-    description: "Zaseban proizvodni plan za serijsku pripremu i pakovanje dnevnih obroka.",
-    unit: "Obroci",
-    icon: Factory,
-    tone: "bg-green-100 text-green-700",
-    capabilities: ["Plan kuvanja", "Količine po jelu", "Pakovanje", "Kontrola završetka"],
-  },
-  delivery: {
-    title: "Dostava",
-    description: "Rute, vozila, termini i status svake isporuke poslovnih obroka.",
-    unit: "Obroci",
-    icon: Route,
-    tone: "bg-cyan-100 text-cyan-700",
-    capabilities: ["Dnevne rute", "Raspored vozača", "Status isporuke", "Potvrda prijema"],
-  },
   invoicing: {
     title: "Fakturisanje",
     description: "Priprema obračunskih perioda i faktura prema isporučenim obrocima.",
@@ -53,22 +37,6 @@ export const mealModules = {
     icon: CreditCard,
     tone: "bg-amber-100 text-amber-700",
     capabilities: ["Obračunski periodi", "Pregled količina", "Priprema faktura", "Status dokumenta"],
-  },
-  collections: {
-    title: "Naplata",
-    description: "Operativno praćenje dospeća i uplata firmi za isporučene obroke.",
-    unit: "Obroci",
-    icon: HandCoins,
-    tone: "bg-rose-100 text-rose-700",
-    capabilities: ["Dospeća", "Evidencija uplata", "Otvorene stavke", "Kašnjenja"],
-  },
-  finance: {
-    title: "Finansije obroka",
-    description: "Odvojen pregled prihoda, troškova i rezultata poslovne jedinice Obroci.",
-    unit: "Obroci",
-    icon: Banknote,
-    tone: "bg-slate-100 text-slate-700",
-    capabilities: ["Prihod po firmi", "Trošak proizvodnje", "Rezultat perioda", "Operativni izveštaji"],
   },
 } satisfies Record<string, WorkspaceModule>;
 
@@ -115,14 +83,6 @@ export const sharedModules = {
     tone: "bg-cyan-100 text-cyan-700",
     capabilities: ["Profili zaposlenih", "Uloge", "Raspoloživost", "Angažovanja"],
   },
-  vehicles: {
-    title: "Vozila",
-    description: "Vozni park za događaje, nabavku i svakodnevnu dostavu obroka.",
-    unit: "Zajednički modul",
-    icon: Car,
-    tone: "bg-slate-100 text-slate-700",
-    capabilities: ["Vozni park", "Kapaciteti", "Raspoloživost", "Servisni rokovi"],
-  },
   settings: {
     title: "Podešavanja",
     description: "Organizaciona, sistemska i korisnička podešavanja cele aplikacije.",
@@ -136,10 +96,7 @@ export const sharedModules = {
 export const mealDashboardLinks = [
   { label: "Dnevne narudžbe", href: "/meals/orders", icon: ClipboardList, detail: "1.240 obroka danas" },
   { label: "Proizvodnja", href: "/meals/production", icon: Factory, detail: "8 proizvodnih grupa" },
-  { label: "Dostava", href: "/meals/delivery", icon: Truck, detail: "12 aktivnih ruta" },
   { label: "Firme", href: "/meals/companies", icon: Building2, detail: "26 aktivnih firmi" },
   { label: "Jelovnici", href: "/meals/menus", icon: ChefHat, detail: "Plan za narednih 7 dana" },
   { label: "Fakturisanje", href: "/meals/invoicing", icon: CreditCard, detail: "Period jul 2026" },
-  { label: "Naplata", href: "/meals/collections", icon: HandCoins, detail: "4 otvorena dospeća" },
-  { label: "Finansije", href: "/meals/finance", icon: Banknote, detail: "Operativni pregled" },
 ];

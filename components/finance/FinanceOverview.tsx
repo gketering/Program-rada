@@ -6,7 +6,8 @@ import {
 import { FinanceHeader } from "./FinanceHeader";
 import { FinanceMetricCard } from "./FinanceMetricCard";
 import { FinanceStatusBadge } from "./FinanceStatusBadge";
-import { formatMoney, formatShortDate } from "./labels";
+import { formatShortDate } from "./labels";
+import { formatCurrency } from "@/lib/format-currency";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
@@ -22,12 +23,12 @@ export function FinanceOverview({ events }: { events: FinanceEvent[] }) {
   const average = events.length ? revenue / events.length : 0;
 
   const summaries = [
-    { label: "Prihod ovog meseca", value: formatMoney(paidRevenue), detail: "Realizovani događaji u julu", icon: Banknote, tone: "green" as const },
-    { label: "Očekivani prihod", value: formatMoney(revenue), detail: "Svi prikazani događaji", icon: TrendingUp, tone: "violet" as const },
-    { label: "Uplaćeni avansi", value: formatMoney(advances), detail: "Evidentirane početne uplate", icon: HandCoins, tone: "blue" as const },
-    { label: "Nenaplaćena potraživanja", value: formatMoney(outstanding), detail: "Preostalo prema probnim podacima", icon: ReceiptText, tone: "rose" as const },
-    { label: "Procenjeni profit", value: formatMoney(revenue - costs), detail: "Prihod umanjen za operativne troškove", icon: CircleDollarSign, tone: "orange" as const },
-    { label: "Prosečna vrednost događaja", value: formatMoney(average), detail: "Prosek prikazanih događaja", icon: CalendarClock, tone: "slate" as const },
+    { label: "Prihod ovog meseca", value: formatCurrency(paidRevenue), detail: "Realizovani događaji u julu", icon: Banknote, tone: "green" as const },
+    { label: "Očekivani prihod", value: formatCurrency(revenue), detail: "Svi prikazani događaji", icon: TrendingUp, tone: "violet" as const },
+    { label: "Uplaćeni avansi", value: formatCurrency(advances), detail: "Evidentirane početne uplate", icon: HandCoins, tone: "blue" as const },
+    { label: "Nenaplaćena potraživanja", value: formatCurrency(outstanding), detail: "Preostalo prema probnim podacima", icon: ReceiptText, tone: "rose" as const },
+    { label: "Procenjeni profit", value: formatCurrency(revenue - costs), detail: "Prihod umanjen za operativne troškove", icon: CircleDollarSign, tone: "orange" as const },
+    { label: "Prosečna vrednost događaja", value: formatCurrency(average), detail: "Prosek prikazanih događaja", icon: CalendarClock, tone: "slate" as const },
   ];
 
   return (
@@ -49,9 +50,9 @@ export function FinanceOverview({ events }: { events: FinanceEvent[] }) {
                     <TableCell className="text-slate-500">{formatShortDate(event.date)}</TableCell>
                     <TableCell><Link href={`/finance/${event.id}`} className="font-semibold text-slate-950 hover:text-violet-700">{event.name}</Link></TableCell>
                     <TableCell className="text-slate-600">{event.client}</TableCell>
-                    <TableCell className="text-right font-medium">{formatMoney(event.revenue)}</TableCell>
-                    <TableCell className="text-right text-slate-600">{formatMoney(cost)}</TableCell>
-                    <TableCell className="text-right font-semibold text-green-700">{formatMoney(event.revenue - cost)}</TableCell>
+                    <TableCell className="text-right font-medium">{formatCurrency(event.revenue)}</TableCell>
+                    <TableCell className="text-right text-slate-600">{formatCurrency(cost)}</TableCell>
+                    <TableCell className="text-right font-semibold text-green-700">{formatCurrency(event.revenue - cost)}</TableCell>
                     <TableCell><FinanceStatusBadge status={event.paymentStatus} /></TableCell>
                   </TableRow>
                 );

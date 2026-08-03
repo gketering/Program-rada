@@ -2,16 +2,19 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import {
   ArrowLeft, ChefHat, CircleDollarSign, FileText, GlassWater,
   MapPin, Plus, Save, Trash2, UserRound, Users,
 } from "lucide-react";
 import { calculateOffer } from "./offer-calculations";
-import { formatOfferMoney, offerServiceLabels, offerTypeLabels } from "./offer-labels";
+import { offerServiceLabels, offerTypeLabels } from "./offer-labels";
+import { formatCurrency } from "@/lib/format-currency";
+import { getRecipesForScope } from "@/lib/recipe-purpose";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { CurrencyInput } from "@/components/ui/currency-input";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { createOffer } from "@/lib/offers-store";
@@ -39,6 +42,7 @@ export function OfferEditor({ menus, recipes }: { menus: CateringMenu[]; recipes
   const [saveError, setSaveError] = useState("");
   const [saveSucceeded, setSaveSucceeded] = useState(false);
   const menu = menus.find((item) => item.id === menuId);
+  const availableRecipes = useMemo(() => getRecipesForScope(recipes, "Catering"), [recipes]);
   const calculation = calculateOffer(menu, recipes, guestCount, overrides, beverageTotal, services, discount);
   const validation = {
     type: type ? "" : "Izaberite tip ponude.",
@@ -127,12 +131,12 @@ export function OfferEditor({ menus, recipes }: { menus: CateringMenu[]; recipes
             {menu?.recipes.map((entry) => {
               const override = overrides.find((item) => item.originalRecipeId === entry.recipeId);
               const selectedId = override?.replacementRecipeId ?? entry.recipeId;
-              const selectedRecipe = recipes.find((item) => item.id === selectedId);
+              const selectedRecipe = availableRecipes.find((item) => item.id === selectedId) ?? recipes.find((item) => item.id === selectedId);
               return <div key={entry.recipeId} className="grid items-center gap-3 rounded-2xl bg-slate-50 p-4 md:grid-cols-[48px_minmax(0,1fr)_180px_120px]">
                 <span className={`flex size-12 items-center justify-center rounded-xl text-2xl ${selectedRecipe?.imageTone ?? "bg-slate-100"}`}>{selectedRecipe?.emoji ?? "🍽️"}</span>
                 <div><p className="font-semibold text-slate-900">{selectedRecipe?.name ?? "Nepoznata receptura"}</p><p className="mt-1 text-xs text-slate-500">{guestCount * entry.servingsPerGuest} porcija</p></div>
-                <Field label="Zamijeni recepturu"><Select value={selectedId} onChange={(value) => replaceRecipe(entry.recipeId, value)}>{recipes.map((recipe) => <option key={recipe.id} value={recipe.id}>{recipe.name}</option>)}</Select></Field>
-                <div><p className="text-xs text-slate-400">Trošak</p><p className="mt-1 font-semibold text-slate-800">{formatOfferMoney((selectedRecipe?.foodCost ?? 0) * guestCount)}</p></div>
+                <Field label="Zamijeni recepturu"><Select value={selectedId} onChange={(value) => replaceRecipe(entry.recipeId, value)}>{availableRecipes.map((recipe) => <option key={recipe.id} value={recipe.id}>{recipe.name}</option>)}</Select></Field>
+                <div><p className="text-xs text-slate-400">Trošak</p><p className="mt-1 font-semibold text-slate-800">{formatCurrency((selectedRecipe?.foodCost ?? 0) * guestCount)}</p></div>
               </div>;
             })}
           </div>
@@ -163,11 +167,11 @@ export function OfferEditor({ menus, recipes }: { menus: CateringMenu[]; recipes
 
       <Section title="Finansije" icon={CircleDollarSign}>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
-          <Metric label="Hrana" value={formatOfferMoney(calculation.foodTotal)} />
-          <Metric label="Piće" value={formatOfferMoney(calculation.beverageTotal)} />
-          <Metric label="Usluge" value={formatOfferMoney(calculation.serviceTotal)} />
-          <Metric label="Popust" value={`− ${formatOfferMoney(calculation.discount)}`} />
-          <Metric label="Konačan iznos" value={formatOfferMoney(calculation.finalAmount)} emphasized />
+          <Metric label="Hrana" value={formatCurrency(calculation.foodTotal)} />
+          <Metric label="Piće" value={formatCurrency(calculation.beverageTotal)} />
+          <Metric label="Usluge" value={formatCurrency(calculation.serviceTotal)} />
+          <Metric label="Popust" value={`− ${formatCurrency(calculation.discount)}`} />
+          <Metric label="Konačan iznos" value={formatCurrency(calculation.finalAmount)} emphasized />
         </div>
       </Section>
 
@@ -189,7 +193,10 @@ function Select({ value, onChange, children }: { value: string; onChange: (value
   return <select value={value} onChange={(event) => onChange(event.target.value)} className={inputClass + " w-full px-3 text-sm text-slate-700"}>{children}</select>;
 }
 function NumberField({ label, value, onChange, suffix }: { label: string; value: number; onChange: (value: number) => void; suffix?: string }) {
-  return <Field label={label}><div className="relative"><Input type="number" min={0} value={value} onChange={(event) => onChange(Math.max(0, Number(event.target.value)))} className={`${inputClass} ${suffix ? "pr-12" : ""}`} />{suffix && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400">{suffix}</span>}</div></Field>;
+  if (suffix === "KM") {
+    return <Field label={label}><CurrencyInput value={value} onValueChange={onChange} className={inputClass} /></Field>;
+  }
+  return <Field label={label}><Input type="number" min={0} value={value} onChange={(event) => onChange(Math.max(0, Number(event.target.value)))} className={inputClass} /></Field>;
 }
 function Metric({ label, value, emphasized = false }: { label: string; value: string; emphasized?: boolean }) {
   return <div className={`rounded-2xl p-4 ${emphasized ? "bg-slate-950 text-white" : "bg-slate-50"}`}><p className={`text-xs ${emphasized ? "text-slate-400" : "text-slate-500"}`}>{label}</p><p className="mt-2 text-lg font-semibold tracking-[-0.02em]">{value}</p></div>;

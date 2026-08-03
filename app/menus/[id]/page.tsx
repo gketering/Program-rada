@@ -1,17 +1,38 @@
-import { notFound } from "next/navigation";
-import { DishProfile } from "@/components/menus/DishProfile";
-import { MenuDetailsWorkspace } from "@/components/menus/MenuDetailsWorkspace";
 import { AppShell } from "@/components/layout/app-shell";
-import { dishes } from "@/data/dishes";
-import { cateringMenus } from "@/data/menus";
+import { notFound } from "next/navigation";
+import { RecipeDetails } from "@/components/recipes/RecipeDetails";
+import { MenuWorkspace } from "@/components/menus/MenuWorkspace";
+import { menusRepository } from "@/lib/db/repositories/menus-repository";
+import { recipesRepository } from "@/lib/db/repositories/recipes-repository";
 
 export default async function MenuOrRecipeDetailsPage({
   params,
+  searchParams,
 }: PageProps<"/menus/[id]">) {
   const { id } = await params;
-  const menu = cateringMenus.find((item) => item.id === id);
-  if (menu) return <AppShell><MenuDetailsWorkspace menu={menu} recipeLibrary={dishes} /></AppShell>;
-  const dish = dishes.find((item) => item.id === id);
-  if (!dish) notFound();
-  return <AppShell><DishProfile dish={dish} /></AppShell>;
+  const menu = await menusRepository.getById(id);
+  if (menu) {
+    const recipeOptions = await menusRepository.listRecipeOptions();
+    const search = await searchParams;
+    return (
+      <AppShell>
+        <MenuWorkspace
+          title="Meni"
+          subtitle="Pregledajte, uređujte i pratite recepture povezane sa menijem."
+          recipeOptions={recipeOptions}
+          menu={menu}
+          initialEditMode={search?.edit === "1" || search?.mode === "edit"}
+        />
+      </AppShell>
+    );
+  }
+
+  const recipe = await recipesRepository.getById(id);
+  if (!recipe) notFound();
+
+  return (
+    <AppShell>
+      <RecipeDetails recipe={recipe} />
+    </AppShell>
+  );
 }

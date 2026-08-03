@@ -1,7 +1,11 @@
 import { AppShell } from "@/components/layout/app-shell";
-import { WorkspaceModulePage } from "@/components/workspace/WorkspaceModulePage";
-import { mealModules } from "@/data/workspaces";
+import { WeeklyMealPlanWorkspace } from "@/components/meals/menus/WeeklyMealPlanWorkspace";
+import { dishes } from "@/data/dishes";
 
 export default function MealMenusPage() {
-  return <AppShell><WorkspaceModulePage module={mealModules.menus} /></AppShell>;
+  return (
+    <AppShell>
+      <WeeklyMealPlanWorkspace recipes={dishes} />
+    </AppShell>
+  );
 }

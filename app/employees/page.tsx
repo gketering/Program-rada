@@ -1,7 +1,10 @@
 import { AppShell } from "@/components/layout/app-shell";
-import { WorkspaceModulePage } from "@/components/workspace/WorkspaceModulePage";
-import { sharedModules } from "@/data/workspaces";
+import { EmployeesWorkspace } from "@/components/employees/EmployeesWorkspace";
 
 export default function EmployeesPage() {
-  return <AppShell><WorkspaceModulePage module={sharedModules.employees} /></AppShell>;
+  return (
+    <AppShell>
+      <EmployeesWorkspace />
+    </AppShell>
+  );
 }

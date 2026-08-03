@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CalendarDays, ChevronRight, Crown, TrendingUp } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import { formatCurrency } from "@/lib/format-currency";
 import type { CateringClient } from "@/types/client";
 
 export function ClientCard({ client }: { client: CateringClient }) {
@@ -50,5 +51,5 @@ function StatusBadge({ status }: { status: CateringClient["status"] }) {
 }
 
 function initials(name: string) { return name.split(" ").map((part) => part[0]).slice(0, 2).join(""); }
-function money(value: number) { return `${value.toLocaleString("bs-BA")} KM`; }
+function money(value: number) { return formatCurrency(value); }
 function shortDate(value: string) { const [year, month, day] = value.split("-"); return `${day}.${month}.${year}`; }

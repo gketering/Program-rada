@@ -9,6 +9,7 @@ type StatusBadgeProps = {
 
 export function StatusBadge({ status }: StatusBadgeProps) {
   switch (status) {
+    case "Avans primljen":
     case "Avans":
       return <Badge className="bg-green-600">Avans</Badge>;
 
@@ -20,6 +21,9 @@ export function StatusBadge({ status }: StatusBadgeProps) {
 
     case "Potvrđeno":
       return <Badge className="bg-indigo-600">Potvrđeno</Badge>;
+
+    case "U toku":
+      return <Badge className="bg-violet-700">U toku</Badge>;
 
     case "Završeno":
       return <Badge className="bg-gray-700">Završeno</Badge>;

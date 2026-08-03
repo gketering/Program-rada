@@ -1,7 +1,8 @@
 import { DailyTimeline } from "@/components/production/DailyTimeline";
 import { AppShell } from "@/components/layout/app-shell";
-import { productionTimeline } from "@/data/production";
+import { productionRepository } from "@/lib/db/repositories/production-repository";
 
-export default function ProductionTimelinePage() {
-  return <AppShell><DailyTimeline entries={productionTimeline} /></AppShell>;
+export default async function ProductionTimelinePage() {
+  const entries = await productionRepository.listTimelineEntries();
+  return <AppShell><DailyTimeline entries={entries} /></AppShell>;
 }

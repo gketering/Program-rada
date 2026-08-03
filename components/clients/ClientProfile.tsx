@@ -1,113 +1,315 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useActionState, useEffect, useState } from "react";
+import { useFormStatus } from "react-dom";
+import { ArrowLeft, CalendarDays, FileText, Pencil, Trash2, UserRound } from "lucide-react";
 import {
-  ArrowLeft, Building2, CalendarDays, CircleDollarSign, Crown,
-  FileText, Phone, StickyNote, Tag, UserRound,
-} from "lucide-react";
-import { ClientEvents } from "./ClientEvents";
+  deleteClientAction,
+  updateClientAction,
+} from "@/app/clients/actions";
+import { initialClientActionState } from "@/app/clients/action-state";
+import {
+  AlertDialog,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Toast, ToastViewport, type ToastMessage } from "@/components/ui/toast";
 import type { CateringClient } from "@/types/client";
 
-const tabs = ["Overview", "Timeline", "Events", "Notes", "Invoices"] as const;
-type Tab = (typeof tabs)[number];
-const tabLabels: Record<Tab, string> = {
-  Overview: "Pregled",
-  Timeline: "Vremenska linija",
-  Events: "Događaji",
-  Notes: "Napomene",
-  Invoices: "Fakture",
-};
-
-function clientStatusLabel(status: CateringClient["status"]) {
-  return status === "Lead" ? "Potencijalni" : status;
-}
-
 export function ClientProfile({ client }: { client: CateringClient }) {
-  const [tab, setTab] = useState<Tab>("Overview");
+  const [isEditOpen, setIsEditOpen] = useState(false);
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+  const [toasts, setToasts] = useState<ToastMessage[]>([]);
+
+  const [updateState, updateAction] = useActionState(updateClientAction, initialClientActionState);
+  const [deleteState, deleteAction] = useActionState(deleteClientAction, initialClientActionState);
+
+  useEffect(() => {
+    if (!updateState.message) return;
+
+    pushToast(setToasts, {
+      tone: updateState.ok ? "success" : "error",
+      title: updateState.ok ? "Podaci su sačuvani" : "Izmjena nije uspjela",
+      description: updateState.message,
+    });
+
+    if (updateState.ok) {
+      queueMicrotask(() => setIsEditOpen(false));
+    }
+  }, [updateState]);
+
+  useEffect(() => {
+    if (!deleteState.message || deleteState.ok) return;
+    pushToast(setToasts, {
+      tone: "error",
+      title: "Brisanje nije uspjelo",
+      description: deleteState.message,
+    });
+  }, [deleteState]);
+
   return (
     <div className="space-y-6">
       <header>
-        <Button nativeButton={false} render={<Link href="/clients" />} variant="ghost" className="-ml-2 mb-4 text-slate-500"><ArrowLeft className="size-4" /> Klijenti</Button>
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <Button nativeButton={false} render={<Link href="/clients" />} variant="ghost" className="-ml-2 mb-4 text-slate-500">
+          <ArrowLeft className="size-4" />
+          Klijenti
+        </Button>
+
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <div className="flex flex-wrap items-center gap-3">
-              <h1 className="text-4xl font-semibold tracking-[-0.045em] text-slate-950">{client.name}</h1>
-              {client.vip && <Badge className="bg-amber-100 text-amber-700"><Crown className="size-3" /> VIP klijent</Badge>}
-              <Badge className={client.status === "Aktivan" ? "bg-green-100 text-green-700" : client.status === "Lead" ? "bg-blue-100 text-blue-700" : "bg-slate-100 text-slate-600"}>{clientStatusLabel(client.status)}</Badge>
-            </div>
-            <p className="mt-3 text-sm text-slate-500">{client.company || "Privatni klijent"} · {client.email}</p>
+            <h1 className="text-4xl font-semibold tracking-[-0.045em] text-slate-950">{client.name}</h1>
+            <p className="mt-2 text-sm text-slate-500">Detaljni profil klijenta i pregled saradnje.</p>
           </div>
-          <Button disabled title="Funkcionalnost dolazi uskoro" variant="outline" className="h-10 rounded-xl border-slate-200 shadow-none">Izmijeni klijenta</Button>
+          <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
+            <Button variant="outline" className="h-10 w-full rounded-xl border-slate-200 sm:w-auto" onClick={() => setIsEditOpen(true)}>
+              <Pencil className="size-4" />
+              Uredi
+            </Button>
+            <Button variant="destructive" className="h-10 w-full rounded-xl sm:w-auto" onClick={() => setIsDeleteOpen(true)}>
+              <Trash2 className="size-4" />
+              Obriši
+            </Button>
+          </div>
         </div>
       </header>
 
-      <nav className="overflow-x-auto rounded-2xl bg-white p-1.5 ring-1 ring-slate-200">
-        <div className="flex min-w-max gap-1">{tabs.map((item) => <button key={item} type="button" onClick={() => setTab(item)} className={`rounded-xl px-5 py-2.5 text-sm font-medium ${tab === item ? "bg-slate-950 text-white" : "text-slate-500 hover:bg-slate-50 hover:text-slate-950"}`}>{tabLabels[item]}</button>)}</div>
-      </nav>
+      <div className="grid gap-5 lg:grid-cols-2">
+        <Card className="rounded-[20px] py-0 shadow-none ring-slate-200">
+          <CardContent className="space-y-4 p-6">
+            <h2 className="text-lg font-semibold text-slate-950">Osnovne informacije</h2>
+            <InfoRow label="Naziv klijenta" value={client.name} />
+            <InfoRow label="Kontakt osoba" value={client.contactPerson || "Nije uneseno"} />
+            <InfoRow label="JIB/PIB" value={client.jibPib || "Nije uneseno"} />
+            <InfoRow label="Status" value={client.status === "Lead" ? "Potencijalni" : client.status} />
+            <InfoRow label="Kompanija" value={client.company || "Nije uneseno"} />
+          </CardContent>
+        </Card>
 
-      {tab === "Overview" && <Overview client={client} />}
-      {tab === "Timeline" && <Timeline client={client} />}
-      {tab === "Events" && <ClientEvents events={client.events} />}
-      {tab === "Notes" && <Notes client={client} />}
-      {tab === "Invoices" && <Invoices />}
-    </div>
-  );
-}
+        <Card className="rounded-[20px] py-0 shadow-none ring-slate-200">
+          <CardContent className="space-y-4 p-6">
+            <h2 className="text-lg font-semibold text-slate-950">Kontakt podaci</h2>
+            <InfoRow label="Telefon" value={client.phone || "Nije uneseno"} />
+            <InfoRow label="Email" value={client.email || "Nije uneseno"} />
+            <InfoRow label="Adresa" value={client.address || "Nije uneseno"} />
+            <InfoRow label="Grad" value={client.city || "Nije uneseno"} />
+          </CardContent>
+        </Card>
 
-function Overview({ client }: { client: CateringClient }) {
-  const average = client.events.length ? client.revenue / client.events.length : 0;
-  return (
-    <div className="grid gap-5 lg:grid-cols-3">
-      <Info title="Klijent" icon={UserRound} tone="violet"><Strong>{client.name}</Strong><Muted>{client.company || "Privatni klijent"}</Muted></Info>
-      <Info title="Kompanija" icon={Building2} tone="blue"><Strong>{client.company || "Nije unesena"}</Strong><Muted>Kontakt za ketering</Muted></Info>
-      <Info title="Kontakt" icon={Phone} tone="green"><p className="text-sm text-slate-700">{client.phone}</p><p className="text-sm text-slate-500">{client.email}</p></Info>
-      <Info title="Ukupan prihod" icon={CircleDollarSign} tone="green"><Metric>{money(client.revenue)}</Metric><Muted>Vrijednost realizovanih događaja</Muted></Info>
-      <Info title="Broj događaja" icon={CalendarDays} tone="violet"><Metric>{client.events.length}</Metric><Muted>Ukupna istorija saradnje</Muted></Info>
-      <Info title="Prosječna vrijednost" icon={CircleDollarSign} tone="orange"><Metric>{money(average)}</Metric><Muted>Po događaju</Muted></Info>
-      <Info title="Tagovi" icon={Tag} tone="blue" className="lg:col-span-3"><div className="flex flex-wrap gap-2">{client.tags.map((tag) => <Badge key={tag} variant="secondary" className="bg-slate-100 text-slate-600">{tag}</Badge>)}</div></Info>
-    </div>
-  );
-}
+        <Card className="rounded-[20px] py-0 shadow-none ring-slate-200 lg:col-span-2">
+          <CardContent className="space-y-4 p-6">
+            <h2 className="text-lg font-semibold text-slate-950">Napomene</h2>
+            <p className="rounded-xl bg-slate-50 p-4 text-sm leading-6 text-slate-700">
+              {client.notes || "Nema dodatnih napomena."}
+            </p>
+          </CardContent>
+        </Card>
 
-function Timeline({ client }: { client: CateringClient }) {
-  const tones = { violet: "bg-violet-500", blue: "bg-blue-500", green: "bg-green-500", orange: "bg-orange-500" };
-  return (
-    <Card className="rounded-[20px] py-0 shadow-none ring-slate-200">
-      <CardContent className="p-7">
-        <h2 className="text-lg font-semibold text-slate-950">Aktivnosti klijenta</h2>
-        <div className="mt-7">
-          {client.timeline.map((item, index) => (
-            <div key={item.id} className="relative flex gap-4 pb-8 last:pb-0">
-              {index < client.timeline.length - 1 && <span className="absolute left-[7px] top-5 h-[calc(100%-12px)] w-px bg-slate-200" />}
-              <span className={`relative mt-1.5 size-4 shrink-0 rounded-full border-4 border-white ring-1 ring-slate-200 ${tones[item.tone]}`} />
-              <div><div className="flex flex-wrap items-center gap-3"><h3 className="font-semibold text-slate-900">{item.title}</h3><span className="text-xs text-slate-400">{item.date}</span></div><p className="mt-1.5 text-sm text-slate-500">{item.description}</p></div>
+        <Card className="rounded-[20px] py-0 shadow-none ring-slate-200">
+          <CardContent className="space-y-4 p-6">
+            <h2 className="text-lg font-semibold text-slate-950">Vremenski podaci</h2>
+            <InfoRow label="Kreiran" value={dateLabel(client.createdAt)} />
+            <InfoRow label="Posljednja izmjena" value={dateLabel(client.updatedAt)} />
+          </CardContent>
+        </Card>
+
+        <Card className="rounded-[20px] py-0 shadow-none ring-slate-200">
+          <CardContent className="space-y-3 p-6">
+            <h2 className="text-lg font-semibold text-slate-950">Buduće povezane cjeline</h2>
+            <div className="flex flex-wrap gap-2">
+              <Badge variant="secondary" className="bg-slate-100 text-slate-700">Događaji</Badge>
+              <Badge variant="secondary" className="bg-slate-100 text-slate-700">Ponude</Badge>
+              <Badge variant="secondary" className="bg-slate-100 text-slate-700">Fakture</Badge>
+              <Badge variant="secondary" className="bg-slate-100 text-slate-700">Istorija kupca</Badge>
             </div>
-          ))}
-        </div>
-      </CardContent>
-    </Card>
+            <p className="text-sm text-slate-500">
+              Ovaj profil je pripremljen da bez refaktora prima povezane podatke iz modula Događaji, Ponude i Fakture.
+            </p>
+          </CardContent>
+        </Card>
+      </div>
+
+      <Dialog open={isEditOpen} onOpenChange={setIsEditOpen}>
+        <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-2xl">
+          <DialogHeader>
+            <DialogTitle>Uredi klijenta</DialogTitle>
+            <DialogDescription>Izmijenite podatke i sačuvajte promjene.</DialogDescription>
+          </DialogHeader>
+
+          <form action={updateAction} className="space-y-4" key={client.id}>
+            <input type="hidden" name="id" value={client.id} />
+
+            <div className="grid gap-4 md:grid-cols-2">
+              <Field label="Ime i prezime / Naziv kompanije" name="name" defaultValue={client.name} required error={updateState.fieldErrors?.name?.[0]} />
+              <Field label="Kontakt osoba" name="contactPerson" defaultValue={client.contactPerson} error={updateState.fieldErrors?.contactPerson?.[0]} />
+              <Field label="Telefon" name="phone" defaultValue={client.phone} required error={updateState.fieldErrors?.phone?.[0]} />
+              <Field label="Email" name="email" type="email" defaultValue={client.email} required error={updateState.fieldErrors?.email?.[0]} />
+              <Field label="Adresa" name="address" defaultValue={client.address} required error={updateState.fieldErrors?.address?.[0]} />
+              <Field label="Grad" name="city" defaultValue={client.city} required error={updateState.fieldErrors?.city?.[0]} />
+              <Field label="JIB/PIB" name="jibPib" defaultValue={client.jibPib} error={updateState.fieldErrors?.jibPib?.[0]} />
+              <div className="space-y-2 md:col-span-2">
+                <Label htmlFor="notes">Napomene</Label>
+                <Textarea id="notes" name="notes" rows={4} defaultValue={client.notes} />
+                <ErrorText message={updateState.fieldErrors?.notes?.[0]} />
+              </div>
+            </div>
+
+            {updateState.message && !updateState.ok ? (
+              <p className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">{updateState.message}</p>
+            ) : null}
+
+            <DialogFooter className="flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+              <SubmitButton className="w-full sm:w-auto" text="Sačuvaj izmjene" pendingText="Čuvanje..." />
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
+
+      <AlertDialog open={isDeleteOpen} onOpenChange={setIsDeleteOpen}>
+        <AlertDialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-lg">
+          <AlertDialogHeader>
+            <AlertDialogTitle>Potvrdite brisanje klijenta</AlertDialogTitle>
+            <AlertDialogDescription>
+              Brisanje je trajno. Za potvrdu unesite riječ OBRISI i nastavite.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+
+          <form action={deleteAction} className="space-y-4">
+            <input type="hidden" name="id" value={client.id} />
+            <input type="hidden" name="redirectToList" value="1" />
+
+            <div className="space-y-2">
+              <Label htmlFor="confirmDelete">Potvrda</Label>
+              <Input id="confirmDelete" name="confirmText" placeholder="OBRISI" autoComplete="off" />
+              <ErrorText message={deleteState.fieldErrors?.confirmText?.[0]} />
+            </div>
+
+            {deleteState.message && !deleteState.ok ? (
+              <p className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">{deleteState.message}</p>
+            ) : null}
+
+            <AlertDialogFooter className="flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+              <AlertDialogCancel render={<Button type="button" variant="outline" className="w-full sm:w-auto" />}>Otkaži</AlertDialogCancel>
+              <SubmitButton
+                className="w-full sm:w-auto"
+                text="Obriši klijenta"
+                pendingText="Brisanje..."
+                variant="destructive"
+                icon={<Trash2 className="size-4" />}
+              />
+            </AlertDialogFooter>
+          </form>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      <ToastViewport>
+        {toasts.map((toast) => (
+          <Toast
+            key={toast.id}
+            message={toast}
+            onClose={() => setToasts((current) => current.filter((item) => item.id !== toast.id))}
+          />
+        ))}
+      </ToastViewport>
+    </div>
   );
 }
 
-function Notes({ client }: { client: CateringClient }) {
-  return <Card className="rounded-[20px] py-0 shadow-none ring-slate-200"><CardContent className="p-7"><div className="flex items-center gap-3"><StickyNote className="size-5 text-violet-600" /><h2 className="text-lg font-semibold text-slate-950">Napomene o klijentu</h2></div><Textarea defaultValue={client.notes} rows={14} className="mt-6 resize-none rounded-2xl border-0 bg-slate-50 p-5 leading-7 shadow-none" /><div className="mt-4 flex justify-end"><Badge variant="outline" className="text-slate-500">UI nacrt · promjene se ne čuvaju</Badge></div></CardContent></Card>;
+function InfoRow({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-2 text-sm last:border-0">
+      <span className="text-slate-500">{label}</span>
+      <span className="text-right font-medium text-slate-900">{value}</span>
+    </div>
+  );
 }
 
-function Invoices() {
-  return <Card className="rounded-[20px] py-0 shadow-none ring-slate-200"><CardContent className="py-20 text-center"><FileText className="mx-auto size-10 text-slate-300" /><h2 className="mt-5 text-lg font-semibold text-slate-900">Fakture dolaze uskoro</h2><p className="mx-auto mt-2 max-w-md text-sm text-slate-500">Ovdje će biti ponude, fakture, statusi naplate i dokumenti povezani sa klijentom.</p></CardContent></Card>;
+function Field({
+  label,
+  name,
+  defaultValue,
+  required,
+  error,
+  type = "text",
+}: {
+  label: string;
+  name: string;
+  defaultValue?: string;
+  required?: boolean;
+  error?: string;
+  type?: string;
+}) {
+  return (
+    <div className="space-y-2">
+      <Label htmlFor={name}>{label}</Label>
+      <Input id={name} name={name} defaultValue={defaultValue ?? ""} required={required} type={type} />
+      <ErrorText message={error} />
+    </div>
+  );
 }
 
-function Info({ title, icon: Icon, tone, children, className = "" }: { title: string; icon: React.ElementType; tone: "violet" | "blue" | "green" | "orange"; children: React.ReactNode; className?: string }) {
-  const colors = { violet: "bg-violet-100 text-violet-700", blue: "bg-blue-100 text-blue-700", green: "bg-green-100 text-green-700", orange: "bg-orange-100 text-orange-700" };
-  return <Card className={`rounded-[20px] py-0 shadow-none ring-slate-200 ${className}`}><CardContent className="p-6"><div className="mb-6 flex items-center gap-3"><span className={`flex size-10 items-center justify-center rounded-xl ${colors[tone]}`}><Icon className="size-5" /></span><p className="text-sm font-medium text-slate-500">{title}</p></div><div className="space-y-2">{children}</div></CardContent></Card>;
+function ErrorText({ message }: { message?: string }) {
+  if (!message) return null;
+  return <p className="text-xs text-rose-700">{message}</p>;
 }
 
-function Strong({ children }: { children: React.ReactNode }) { return <p className="text-xl font-semibold text-slate-950">{children}</p>; }
-function Metric({ children }: { children: React.ReactNode }) { return <p className="text-3xl font-semibold tracking-[-0.04em] text-slate-950">{children}</p>; }
-function Muted({ children }: { children: React.ReactNode }) { return <p className="text-sm text-slate-500">{children}</p>; }
-function money(value: number) { return `${Math.round(value).toLocaleString("bs-BA")} KM`; }
+function SubmitButton({
+  className,
+  text,
+  pendingText,
+  icon,
+  variant,
+}: {
+  className?: string;
+  text: string;
+  pendingText: string;
+  icon?: React.ReactNode;
+  variant?: "default" | "destructive" | "outline" | "secondary" | "ghost" | "link";
+}) {
+  const { pending } = useFormStatus();
+  return (
+    <Button type="submit" className={className} disabled={pending} variant={variant}>
+      {icon}
+      {pending ? pendingText : text}
+    </Button>
+  );
+}
+
+function dateLabel(value?: string) {
+  if (!value) return "Nije dostupno";
+  const date = new Date(value);
+  return date.toLocaleDateString("sr-Latn-RS", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+  });
+}
+
+function pushToast(
+  setToasts: React.Dispatch<React.SetStateAction<ToastMessage[]>>,
+  input: Omit<ToastMessage, "id">,
+) {
+  const id = `${Date.now()}-${Math.random()}`;
+  setToasts((current) => [...current, { id, ...input }]);
+  setTimeout(() => {
+    setToasts((current) => current.filter((item) => item.id !== id));
+  }, 3800);
+}

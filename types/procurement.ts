@@ -1,40 +1,40 @@
-export type ProcurementCategory =
-  | "Meat"
-  | "Vegetables"
-  | "Dairy"
-  | "Dry Goods"
-  | "Drinks";
+export type ProcurementStatus = "Nacrt" | "Poslano" | "Primljeno";
 
-export type PurchaseStatus = "To Buy" | "Ordered" | "Purchased";
-
-export type Supplier = {
-  name: string;
-  contact: string;
-  leadTime: string;
-};
-
-export type ShoppingItem = {
+export type ProcurementPlanOption = {
   id: string;
-  ingredient: string;
-  category: ProcurementCategory;
-  requiredQuantity: number;
-  unit: string;
-  relatedEvents: string[];
-  status: PurchaseStatus;
-  supplier: string;
-  estimatedValue: number;
-  averagePrice: string;
-  storageNotes: string;
-  alternativeSuppliers: Supplier[];
-  purchaseHistory: Array<{ date: string; quantity: string; price: string }>;
-  menus: string[];
+  number: string;
+  eventName: string;
+  eventDate: string;
+  clientName: string;
 };
 
-export type ProcurementCategorySummary = {
-  category: ProcurementCategory;
-  label: string;
-  estimatedValue: string;
-  progress: number;
-  tone: string;
-  emoji: string;
+export type ProcurementListItem = {
+  id: string;
+  number: string;
+  productionPlanId: string | null;
+  productionPlanNumber: string;
+  eventName: string;
+  supplierName: string;
+  status: ProcurementStatus;
+  createdAt: string;
+};
+
+export type ProcurementLineItem = {
+  id: string;
+  itemId: string;
+  itemCode: string;
+  itemName: string;
+  requiredQuantity: number;
+  currentStock: number;
+  quantityToPurchase: number;
+  unit: string;
+  estimatedCost: number;
+  unitPrice: number;
+};
+
+export type ProcurementRecord = ProcurementListItem & {
+  date: string;
+  note: string;
+  totalAmount: number;
+  items: ProcurementLineItem[];
 };

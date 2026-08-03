@@ -1,5 +1,6 @@
 import { offers as seedOffers } from "@/data/offers";
 import type { Offer, OfferRevision, OfferService, OfferType } from "@/types/offer";
+import { reserveDocumentNumber } from "@/lib/document-numbering";
 
 const STORAGE_KEY = "gataric-os-offers";
 const CHANGE_EVENT = "gataric-os-offers-change";
@@ -64,7 +65,6 @@ export function subscribeOffers(callback: () => void) {
 export function createOffer(input: CreateOfferInput): Offer {
   if (typeof window === "undefined") throw new Error("Ponudu nije moguće sačuvati izvan preglednika.");
   const currentOffers = getOffers();
-  const sequence = 102 + currentOffers.filter((offer) => offer.number.startsWith(`P-${input.date.slice(0, 4)}-`)).length;
   const revision: OfferRevision = {
     id: crypto.randomUUID(),
     version: 1,
@@ -78,7 +78,7 @@ export function createOffer(input: CreateOfferInput): Offer {
   };
   const offer: Offer = {
     id: `ponuda-${crypto.randomUUID()}`,
-    number: `P-${input.date.slice(0, 4)}-${String(sequence).padStart(3, "0")}`,
+    number: reserveDocumentNumber("offer", new Date(`${input.date}T12:00:00`)),
     status: "Draft",
     type: input.type,
     client: input.client.trim(),

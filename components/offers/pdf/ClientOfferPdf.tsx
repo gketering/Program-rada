@@ -11,8 +11,10 @@ import {
   View,
 } from "@react-pdf/renderer";
 import { getOfferRecipeIds } from "../offer-calculations";
-import { formatOfferMoney, offerServiceLabels } from "../offer-labels";
+import { offerServiceLabels } from "../offer-labels";
+import { formatCurrency } from "@/lib/format-currency";
 import type { CateringMenu, Dish } from "@/types/menu";
+import type { CompanySettings } from "@/types/company";
 import type { Offer } from "@/types/offer";
 
 Font.register({
@@ -48,6 +50,17 @@ export type ClientOfferPdfProps = {
   recipes: Dish[];
   showMenuContent: boolean;
   serviceTotal: number;
+  summary?: {
+    foodTotal: number;
+    beverageTotal: number;
+    serviceTotal: number;
+    subtotal: number;
+    discount: number;
+    total: number;
+    advance: number;
+    remaining: number;
+  };
+  company: CompanySettings;
 };
 
 export function ClientOfferPdfDocument({
@@ -56,6 +69,8 @@ export function ClientOfferPdfDocument({
   recipes,
   showMenuContent,
   serviceTotal,
+  summary,
+  company,
 }: ClientOfferPdfProps) {
   const selectedRecipes = menu
     ? getOfferRecipeIds(menu, offer.recipeOverrides).flatMap((recipeId) => {
@@ -63,12 +78,17 @@ export function ClientOfferPdfDocument({
         return recipe ? [recipe] : [];
       })
     : [];
-  const foodTotal = (menu?.pricePerPerson ?? 0) * offer.guestCount;
-  const finalAmount = Math.max(
+  const calculatedFoodTotal = (menu?.pricePerPerson ?? 0) * offer.guestCount;
+  const calculatedFinalAmount = Math.max(
     0,
-    foodTotal + offer.beverageTotal + serviceTotal - offer.discount,
+    calculatedFoodTotal + offer.beverageTotal + serviceTotal - offer.discount,
   );
-  const remaining = Math.max(0, finalAmount - offer.advance);
+  const foodTotal = summary?.foodTotal ?? calculatedFoodTotal;
+  const drinksTotal = summary?.beverageTotal ?? offer.beverageTotal;
+  const servicesTotal = summary?.serviceTotal ?? serviceTotal;
+  const finalAmount = summary?.total ?? calculatedFinalAmount;
+  const advanceAmount = summary?.advance ?? offer.advance;
+  const remaining = summary?.remaining ?? Math.max(0, finalAmount - advanceAmount);
   const services = offer.services.map(
     (service) => service.description || offerServiceLabels[service.type],
   );
@@ -76,12 +96,12 @@ export function ClientOfferPdfDocument({
   return (
     <Document
       title="Ponuda za ketering"
-      author="Gatarić Ketering"
+      author={company.companyName}
       subject="Ponuda za ketering"
     >
       <Page size="A4" style={styles.page}>
         <View style={styles.hero}>
-          <BrandLogo size={130} />
+          <BrandLogo size={130} logoUrl={company.logoUrl} />
           <View style={styles.heroCopy}>
             <Text style={styles.title}>PONUDA ZA KETERING</Text>
             <Text style={styles.salutation}>Poštovani,</Text>
@@ -109,9 +129,9 @@ export function ClientOfferPdfDocument({
             <SectionHeading icon="drink" title="PIĆE" />
             <View style={styles.sectionBody}>
               <Text style={styles.lead}>
-                {offer.beverageTotal > 0 ? "Piće uključeno" : "Piće nije uključeno"}
+                {drinksTotal > 0 ? "Piće uključeno" : "Piće nije uključeno"}
               </Text>
-              {offer.beverageTotal > 0 ? (
+              {drinksTotal > 0 ? (
                 <BulletList
                   items={[
                     "Bezalkoholna pića",
@@ -150,10 +170,10 @@ export function ClientOfferPdfDocument({
             <SectionHeading icon="finance" title="FINANSIJSKI PREGLED" />
             <View style={styles.financeTable}>
               <FinanceRow label="Hrana" value={foodTotal} />
-              <FinanceRow label="Piće" value={offer.beverageTotal} />
-              <FinanceRow label="Dodatne usluge" value={serviceTotal} />
+              <FinanceRow label="Piće" value={drinksTotal} />
+              <FinanceRow label="Dodatne usluge" value={servicesTotal} />
               <FinanceRow label="UKUPNO" value={finalAmount} emphasized />
-              <FinanceRow label="Avans" value={offer.advance} />
+              <FinanceRow label="Avans" value={advanceAmount} />
               <FinanceRow
                 label="PREOSTALO ZA UPLATU"
                 value={remaining}
@@ -183,12 +203,12 @@ export function ClientOfferPdfDocument({
         <View style={styles.footer} fixed>
           <View style={styles.rule} />
           <View style={styles.footerContent}>
-            <BrandLogo size={84} />
+            <BrandLogo size={84} logoUrl={company.logoUrl} />
             <View style={styles.footerDivider} />
             <View style={styles.contact}>
-              <ContactRow icon="web" text="www.gataric-ketering.ba" />
-              <ContactRow icon="instagram" text="@gataric.ketering" />
-              <ContactRow icon="phone" text="+387 65 000 000" />
+              {company.website ? <ContactRow icon="web" text={company.website} /> : null}
+              {company.instagram ? <ContactRow icon="instagram" text={company.instagram} /> : null}
+              {company.phone ? <ContactRow icon="phone" text={company.phone} /> : null}
             </View>
             <View style={styles.footerDivider} />
             <View style={styles.taglineBlock}>
@@ -206,12 +226,12 @@ export function ClientOfferPdfDocument({
   );
 }
 
-function BrandLogo({ size }: { size: number }) {
+function BrandLogo({ size, logoUrl }: { size: number; logoUrl: string }) {
   return (
     // React PDF Image is not a DOM image and does not support the HTML alt prop.
     // eslint-disable-next-line jsx-a11y/alt-text
     <Image
-      src="/brand/gataric-ketering-logo.png"
+      src={logoUrl}
       style={{ width: size, height: size, objectFit: "contain" }}
     />
   );
@@ -282,7 +302,7 @@ function FinanceRow({
         {label}
       </Text>
       <Text style={emphasized ? styles.financeValueStrong : styles.financeValue}>
-        {formatOfferMoney(value)}
+        {formatCurrency(value)}
       </Text>
     </View>
   );

@@ -1476,3 +1476,542 @@ https://nextjs.org/docs/messages/module-not-found
   13 |   if (!blob.size) throw new Error("PDF renderer je vratio praznu datoteku.");
   14 |
   15 |   const url = URL.createObjectURL(blob); (components/offers/pdf/OfferPdfMenu.tsx:46:59)
+[browser] Uncaught Error: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <main className="min-h-[cal...">
+      <div className="mx-auto w-...">
+        <EventWorkspace eventId="svadba-14-...">
+          <div className="space-y-6">
+            <EventHeader>
+            <nav>
+            <TabContent tab="Overview" event={{id:"svadba...", ...}}>
+              <Overview event={{id:"svadba...", ...}}>
+                <div className="grid gap-5...">
+                  <InfoCard>
+                  <InfoCard>
+                  <InfoCard>
+                  <InfoCard>
+                  <InfoCard>
+                  <InfoCard title="Avans" icon={{...}} tone="orange">
+                    <Card className={"rounded-..."}>
+                      <div data-slot="card" data-size="default" className={"group/ca..."}>
+                        <CardContent className="p-6">
+                          <div data-slot="card-content" className="p-6">
+                            <div>
+                            <div className="space-y-2">
+                              <Primary>
+                              <Muted>
+                                <p className="text-sm te...">
++                                 2,272 KM
+-                                 2.272 KM
+                  ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at p (<anonymous>)
+    at Muted (components/events/details/EventWorkspace.tsx:356:10)
+    at Overview (components/events/details/EventWorkspace.tsx:159:9)
+    at TabContent (components/events/details/EventWorkspace.tsx:120:34)
+    at EventWorkspace (components/events/details/EventWorkspace.tsx:77:7)
+    at EventDetailsPage (app\events\[id]\page.tsx:11:7)
+  354 |
+  355 | function Muted({ children }: { children: React.ReactNode }) {
+> 356 |   return <p className="text-sm text-slate-500">{children}</p>;
+      |          ^
+  357 | }
+  358 |
+  359 | function money(value: number) {
+⨯ ./components/offers/pdf/ClientProformaPdf.tsx:10:1
+Export formatOfferMoney doesn't exist in target module
+  [90m 8 |[0m   [33mView[0m,
+  [90m 9 |[0m } [36mfrom[0m [32m"@react-pdf/renderer"[0m;
+[31m[1m>[0m [90m10 |[0m [36mimport[0m { formatOfferMoney } [36mfrom[0m [32m"../offer-labels"[0m;
+  [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m11 |[0m [36mimport[0m [36mtype[0m { [33mCompanySettings[0m } [36mfrom[0m [32m"@/types/company"[0m;
+  [90m12 |[0m
+  [90m13 |[0m [33mFont[0m.register({
+
+The export formatOfferMoney was not found in module [project]/components/offers/offer-labels.ts [app-client] (ecmascript).
+Did you mean to import offerStatusLabels?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./components/offers/pdf/ClientProformaPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-proforma-pdf.ts [Client Component Browser]
+    ./components/events/details/EventDocumentActions.tsx [Client Component Browser]
+    ./components/events/details/EventWorkspace.tsx [Client Component Browser]
+    ./components/events/details/EventWorkspace.tsx [Server Component]
+    ./app/events/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./components/offers/pdf/ClientProformaPdf.tsx [Client Component SSR]
+    ./components/offers/pdf/download-client-proforma-pdf.ts [Client Component SSR]
+    ./components/events/details/EventDocumentActions.tsx [Client Component SSR]
+    ./components/events/details/EventWorkspace.tsx [Client Component SSR]
+    ./components/events/details/EventWorkspace.tsx [Server Component]
+    ./app/events/[id]/page.tsx [Server Component]
+
+
+
+./components/offers/pdf/ClientProformaPdf.tsx:10:1
+Export formatOfferMoney doesn't exist in target module
+  [90m 8 |[0m   [33mView[0m,
+  [90m 9 |[0m } [36mfrom[0m [32m"@react-pdf/renderer"[0m;
+[31m[1m>[0m [90m10 |[0m [36mimport[0m { formatOfferMoney } [36mfrom[0m [32m"../offer-labels"[0m;
+  [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m11 |[0m [36mimport[0m [36mtype[0m { [33mCompanySettings[0m } [36mfrom[0m [32m"@/types/company"[0m;
+  [90m12 |[0m
+  [90m13 |[0m [33mFont[0m.register({
+
+The export formatOfferMoney was not found in module [project]/components/offers/offer-labels.ts [app-ssr] (ecmascript).
+Did you mean to import offerStatusLabels?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./components/offers/pdf/ClientProformaPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-proforma-pdf.ts [Client Component Browser]
+    ./components/events/details/EventDocumentActions.tsx [Client Component Browser]
+    ./components/events/details/EventWorkspace.tsx [Client Component Browser]
+    ./components/events/details/EventWorkspace.tsx [Server Component]
+    ./app/events/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./components/offers/pdf/ClientProformaPdf.tsx [Client Component SSR]
+    ./components/offers/pdf/download-client-proforma-pdf.ts [Client Component SSR]
+    ./components/events/details/EventDocumentActions.tsx [Client Component SSR]
+    ./components/events/details/EventWorkspace.tsx [Client Component SSR]
+    ./components/events/details/EventWorkspace.tsx [Server Component]
+    ./app/events/[id]/page.tsx [Server Component]
+
+
+⨯ ./components/offers/pdf/ClientProformaPdf.tsx:10:1
+Export formatOfferMoney doesn't exist in target module
+  [90m 8 |[0m   [33mView[0m,
+  [90m 9 |[0m } [36mfrom[0m [32m"@react-pdf/renderer"[0m;
+[31m[1m>[0m [90m10 |[0m [36mimport[0m { formatOfferMoney } [36mfrom[0m [32m"../offer-labels"[0m;
+  [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m11 |[0m [36mimport[0m [36mtype[0m { [33mCompanySettings[0m } [36mfrom[0m [32m"@/types/company"[0m;
+  [90m12 |[0m
+  [90m13 |[0m [33mFont[0m.register({
+
+The export formatOfferMoney was not found in module [project]/components/offers/offer-labels.ts [app-client] (ecmascript).
+Did you mean to import offerStatusLabels?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./components/offers/pdf/ClientProformaPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-proforma-pdf.ts [Client Component Browser]
+    ./components/events/details/EventDocumentActions.tsx [Client Component Browser]
+    ./components/events/details/EventWorkspace.tsx [Client Component Browser]
+    ./components/events/details/EventWorkspace.tsx [Server Component]
+    ./app/events/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./components/offers/pdf/ClientProformaPdf.tsx [Client Component SSR]
+    ./components/offers/pdf/download-client-proforma-pdf.ts [Client Component SSR]
+    ./components/events/details/EventDocumentActions.tsx [Client Component SSR]
+    ./components/events/details/EventWorkspace.tsx [Client Component SSR]
+    ./components/events/details/EventWorkspace.tsx [Server Component]
+    ./app/events/[id]/page.tsx [Server Component]
+
+
+
+./components/offers/pdf/ClientProformaPdf.tsx:10:1
+Export formatOfferMoney doesn't exist in target module
+  [90m 8 |[0m   [33mView[0m,
+  [90m 9 |[0m } [36mfrom[0m [32m"@react-pdf/renderer"[0m;
+[31m[1m>[0m [90m10 |[0m [36mimport[0m { formatOfferMoney } [36mfrom[0m [32m"../offer-labels"[0m;
+  [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m11 |[0m [36mimport[0m [36mtype[0m { [33mCompanySettings[0m } [36mfrom[0m [32m"@/types/company"[0m;
+  [90m12 |[0m
+  [90m13 |[0m [33mFont[0m.register({
+
+The export formatOfferMoney was not found in module [project]/components/offers/offer-labels.ts [app-ssr] (ecmascript).
+Did you mean to import offerStatusLabels?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./components/offers/pdf/ClientProformaPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-proforma-pdf.ts [Client Component Browser]
+    ./components/events/details/EventDocumentActions.tsx [Client Component Browser]
+    ./components/events/details/EventWorkspace.tsx [Client Component Browser]
+    ./components/events/details/EventWorkspace.tsx [Server Component]
+    ./app/events/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./components/offers/pdf/ClientProformaPdf.tsx [Client Component SSR]
+    ./components/offers/pdf/download-client-proforma-pdf.ts [Client Component SSR]
+    ./components/events/details/EventDocumentActions.tsx [Client Component SSR]
+    ./components/events/details/EventWorkspace.tsx [Client Component SSR]
+    ./components/events/details/EventWorkspace.tsx [Server Component]
+    ./app/events/[id]/page.tsx [Server Component]
+
+
+⨯ ./components/offers/pdf/ClientProformaPdf.tsx:10:1
+Export formatOfferMoney doesn't exist in target module
+  [90m 8 |[0m   [33mView[0m,
+  [90m 9 |[0m } [36mfrom[0m [32m"@react-pdf/renderer"[0m;
+[31m[1m>[0m [90m10 |[0m [36mimport[0m { formatOfferMoney } [36mfrom[0m [32m"../offer-labels"[0m;
+  [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m11 |[0m [36mimport[0m [36mtype[0m { [33mCompanySettings[0m } [36mfrom[0m [32m"@/types/company"[0m;
+  [90m12 |[0m
+  [90m13 |[0m [33mFont[0m.register({
+
+The export formatOfferMoney was not found in module [project]/components/offers/offer-labels.ts [app-client] (ecmascript).
+Did you mean to import offerStatusLabels?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./components/offers/pdf/ClientProformaPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-proforma-pdf.ts [Client Component Browser]
+    ./components/events/details/EventDocumentActions.tsx [Client Component Browser]
+    ./components/events/details/EventWorkspace.tsx [Client Component Browser]
+    ./components/events/details/EventWorkspace.tsx [Server Component]
+    ./app/events/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./components/offers/pdf/ClientProformaPdf.tsx [Client Component SSR]
+    ./components/offers/pdf/download-client-proforma-pdf.ts [Client Component SSR]
+    ./components/events/details/EventDocumentActions.tsx [Client Component SSR]
+    ./components/events/details/EventWorkspace.tsx [Client Component SSR]
+    ./components/events/details/EventWorkspace.tsx [Server Component]
+    ./app/events/[id]/page.tsx [Server Component]
+
+
+
+./components/offers/pdf/ClientProformaPdf.tsx:10:1
+Export formatOfferMoney doesn't exist in target module
+  [90m 8 |[0m   [33mView[0m,
+  [90m 9 |[0m } [36mfrom[0m [32m"@react-pdf/renderer"[0m;
+[31m[1m>[0m [90m10 |[0m [36mimport[0m { formatOfferMoney } [36mfrom[0m [32m"../offer-labels"[0m;
+  [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m11 |[0m [36mimport[0m [36mtype[0m { [33mCompanySettings[0m } [36mfrom[0m [32m"@/types/company"[0m;
+  [90m12 |[0m
+  [90m13 |[0m [33mFont[0m.register({
+
+The export formatOfferMoney was not found in module [project]/components/offers/offer-labels.ts [app-ssr] (ecmascript).
+Did you mean to import offerStatusLabels?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./components/offers/pdf/ClientProformaPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-proforma-pdf.ts [Client Component Browser]
+    ./components/events/details/EventDocumentActions.tsx [Client Component Browser]
+    ./components/events/details/EventWorkspace.tsx [Client Component Browser]
+    ./components/events/details/EventWorkspace.tsx [Server Component]
+    ./app/events/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./components/offers/pdf/ClientProformaPdf.tsx [Client Component SSR]
+    ./components/offers/pdf/download-client-proforma-pdf.ts [Client Component SSR]
+    ./components/events/details/EventDocumentActions.tsx [Client Component SSR]
+    ./components/events/details/EventWorkspace.tsx [Client Component SSR]
+    ./components/events/details/EventWorkspace.tsx [Server Component]
+    ./app/events/[id]/page.tsx [Server Component]
+
+
+⨯ ./components/offers/pdf/ClientProformaPdf.tsx:10:1
+Export formatOfferMoney doesn't exist in target module
+  [90m 8 |[0m   [33mView[0m,
+  [90m 9 |[0m } [36mfrom[0m [32m"@react-pdf/renderer"[0m;
+[31m[1m>[0m [90m10 |[0m [36mimport[0m { formatOfferMoney } [36mfrom[0m [32m"../offer-labels"[0m;
+  [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m11 |[0m [36mimport[0m [36mtype[0m { [33mCompanySettings[0m } [36mfrom[0m [32m"@/types/company"[0m;
+  [90m12 |[0m
+  [90m13 |[0m [33mFont[0m.register({
+
+The export formatOfferMoney was not found in module [project]/components/offers/offer-labels.ts [app-client] (ecmascript).
+Did you mean to import offerStatusLabels?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./components/offers/pdf/ClientProformaPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-proforma-pdf.ts [Client Component Browser]
+    ./components/events/details/EventDocumentActions.tsx [Client Component Browser]
+    ./components/events/details/EventWorkspace.tsx [Client Component Browser]
+    ./components/events/details/EventWorkspace.tsx [Server Component]
+    ./app/events/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./components/offers/pdf/ClientProformaPdf.tsx [Client Component SSR]
+    ./components/offers/pdf/download-client-proforma-pdf.ts [Client Component SSR]
+    ./components/events/details/EventDocumentActions.tsx [Client Component SSR]
+    ./components/events/details/EventWorkspace.tsx [Client Component SSR]
+    ./components/events/details/EventWorkspace.tsx [Server Component]
+    ./app/events/[id]/page.tsx [Server Component]
+
+
+
+./components/offers/pdf/ClientProformaPdf.tsx:10:1
+Export formatOfferMoney doesn't exist in target module
+  [90m 8 |[0m   [33mView[0m,
+  [90m 9 |[0m } [36mfrom[0m [32m"@react-pdf/renderer"[0m;
+[31m[1m>[0m [90m10 |[0m [36mimport[0m { formatOfferMoney } [36mfrom[0m [32m"../offer-labels"[0m;
+  [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m11 |[0m [36mimport[0m [36mtype[0m { [33mCompanySettings[0m } [36mfrom[0m [32m"@/types/company"[0m;
+  [90m12 |[0m
+  [90m13 |[0m [33mFont[0m.register({
+
+The export formatOfferMoney was not found in module [project]/components/offers/offer-labels.ts [app-ssr] (ecmascript).
+Did you mean to import offerStatusLabels?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./components/offers/pdf/ClientProformaPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-proforma-pdf.ts [Client Component Browser]
+    ./components/events/details/EventDocumentActions.tsx [Client Component Browser]
+    ./components/events/details/EventWorkspace.tsx [Client Component Browser]
+    ./components/events/details/EventWorkspace.tsx [Server Component]
+    ./app/events/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./components/offers/pdf/ClientProformaPdf.tsx [Client Component SSR]
+    ./components/offers/pdf/download-client-proforma-pdf.ts [Client Component SSR]
+    ./components/events/details/EventDocumentActions.tsx [Client Component SSR]
+    ./components/events/details/EventWorkspace.tsx [Client Component SSR]
+    ./components/events/details/EventWorkspace.tsx [Server Component]
+    ./app/events/[id]/page.tsx [Server Component]
+
+
+⨯ ./components/offers/pdf/ClientProformaPdf.tsx:10:1
+Export formatOfferMoney doesn't exist in target module
+  [90m 8 |[0m   [33mView[0m,
+  [90m 9 |[0m } [36mfrom[0m [32m"@react-pdf/renderer"[0m;
+[31m[1m>[0m [90m10 |[0m [36mimport[0m { formatOfferMoney } [36mfrom[0m [32m"../offer-labels"[0m;
+  [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m11 |[0m [36mimport[0m [36mtype[0m { [33mCompanySettings[0m } [36mfrom[0m [32m"@/types/company"[0m;
+  [90m12 |[0m
+  [90m13 |[0m [33mFont[0m.register({
+
+The export formatOfferMoney was not found in module [project]/components/offers/offer-labels.ts [app-client] (ecmascript).
+Did you mean to import offerStatusLabels?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./components/offers/pdf/ClientProformaPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-proforma-pdf.ts [Client Component Browser]
+    ./components/events/details/EventDocumentActions.tsx [Client Component Browser]
+    ./components/events/details/EventWorkspace.tsx [Client Component Browser]
+    ./components/events/details/EventWorkspace.tsx [Server Component]
+    ./app/events/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./components/offers/pdf/ClientProformaPdf.tsx [Client Component SSR]
+    ./components/offers/pdf/download-client-proforma-pdf.ts [Client Component SSR]
+    ./components/events/details/EventDocumentActions.tsx [Client Component SSR]
+    ./components/events/details/EventWorkspace.tsx [Client Component SSR]
+    ./components/events/details/EventWorkspace.tsx [Server Component]
+    ./app/events/[id]/page.tsx [Server Component]
+
+
+
+./components/offers/pdf/ClientProformaPdf.tsx:10:1
+Export formatOfferMoney doesn't exist in target module
+  [90m 8 |[0m   [33mView[0m,
+  [90m 9 |[0m } [36mfrom[0m [32m"@react-pdf/renderer"[0m;
+[31m[1m>[0m [90m10 |[0m [36mimport[0m { formatOfferMoney } [36mfrom[0m [32m"../offer-labels"[0m;
+  [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m11 |[0m [36mimport[0m [36mtype[0m { [33mCompanySettings[0m } [36mfrom[0m [32m"@/types/company"[0m;
+  [90m12 |[0m
+  [90m13 |[0m [33mFont[0m.register({
+
+The export formatOfferMoney was not found in module [project]/components/offers/offer-labels.ts [app-ssr] (ecmascript).
+Did you mean to import offerStatusLabels?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./components/offers/pdf/ClientProformaPdf.tsx [Client Component Browser]
+    ./components/offers/pdf/download-client-proforma-pdf.ts [Client Component Browser]
+    ./components/events/details/EventDocumentActions.tsx [Client Component Browser]
+    ./components/events/details/EventWorkspace.tsx [Client Component Browser]
+    ./components/events/details/EventWorkspace.tsx [Server Component]
+    ./app/events/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./components/offers/pdf/ClientProformaPdf.tsx [Client Component SSR]
+    ./components/offers/pdf/download-client-proforma-pdf.ts [Client Component SSR]
+    ./components/events/details/EventDocumentActions.tsx [Client Component SSR]
+    ./components/events/details/EventWorkspace.tsx [Client Component SSR]
+    ./components/events/details/EventWorkspace.tsx [Server Component]
+    ./app/events/[id]/page.tsx [Server Component]
+
+
+[browser] Uncaught Error: ./components/offers/OfferDetailsWorkspace.tsx:13:1
+Export formatOfferMoney doesn't exist in target module
+  11 | ...roformaPdfButton } from "./pdf/ProformaPdfButton";
+  12 | ...alculateStoredOffer, getOfferRecipeIds } from "./offer-calculations";
+> 13 | ...ormatOfferMoney, offerServiceLabels, offerStatusLabels, offerTypeLabels } from "./offer...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 | ...adge } from "@/components/ui/badge";
+  15 | ...utton } from "@/components/ui/button";
+  16 | ...ard, CardContent } from "@/components/ui/card";
+
+The export formatOfferMoney was not found in module [project]/components/offers/offer-labels.ts [app-client] (ecmascript).
+Did you mean to import offerStatusLabels?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component SSR]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component SSR]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+
+    at <unknown> (Error: ./components/offers/OfferDetailsWorkspace.tsx:13:1)
+    at <unknown> (Error: (./components/offers/OfferDetailsWorkspace.tsx:13:1)
+[browser] Uncaught Error: ./components/offers/OfferDetailsWorkspace.tsx:13:1
+Export formatOfferMoney doesn't exist in target module
+  11 | ...roformaPdfButton } from "./pdf/ProformaPdfButton";
+  12 | ...alculateStoredOffer, getOfferRecipeIds } from "./offer-calculations";
+> 13 | ...ormatOfferMoney, offerServiceLabels, offerStatusLabels, offerTypeLabels } from "./offer...
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 | ...adge } from "@/components/ui/badge";
+  15 | ...utton } from "@/components/ui/button";
+  16 | ...ard, CardContent } from "@/components/ui/card";
+
+The export formatOfferMoney was not found in module [project]/components/offers/offer-labels.ts [app-client] (ecmascript).
+Did you mean to import offerStatusLabels?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component Browser]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./components/offers/OfferDetailsWorkspace.tsx [Client Component SSR]
+    ./components/offers/OfferDetailsResolver.tsx [Client Component SSR]
+    ./components/offers/OfferDetailsResolver.tsx [Server Component]
+    ./app/ponude/[id]/page.tsx [Server Component]
+
+
+    at <unknown> (Error: ./components/offers/OfferDetailsWorkspace.tsx:13:1)
+    at <unknown> (Error: (./components/offers/OfferDetailsWorkspace.tsx:13:1)
+[browser] Uncaught Error: ./components/menus/MenusDirectory.tsx:9:1
+Export formatMenuMoney doesn't exist in target module
+   7 | } from "lucide-react";
+   8 | import { MenuStatusBadge } from "./MenuStatusBadge";
+>  9 | import { formatMenuMoney, menuTypeLabels } from "./menu-labels";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 | import { Button } from "@/components/ui/button";
+  11 | import { Card, CardContent } from "@/components/ui/card";
+  12 | import { Input } from "@/components/ui/input";
+
+The export formatMenuMoney was not found in module [project]/components/menus/menu-labels.ts [app-client] (ecmascript).
+Did you mean to import menuStatusLabels?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/menus/MenusDirectory.tsx
+    ./app/menus/page.tsx
+
+
+    at <unknown> (Error: ./components/menus/MenusDirectory.tsx:9:1)
+    at <unknown> (Error: (./components/menus/MenusDirectory.tsx:9:1)
+[browser] Uncaught Error: ./components/finance/FinanceOverview.tsx:9:1
+Export formatMoney doesn't exist in target module
+   7 | import { FinanceMetricCard } from "./FinanceMetricCard";
+   8 | import { FinanceStatusBadge } from "./FinanceStatusBadge";
+>  9 | import { formatMoney, formatShortDate } from "./labels";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 | import { Card, CardContent } from "@/components/ui/card";
+  11 | import {
+  12 |   Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
+
+The export formatMoney was not found in module [project]/components/finance/labels.ts [app-rsc] (ecmascript).
+Did you mean to import formatShortDate?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/finance/FinanceOverview.tsx
+    ./app/finance/page.tsx
+
+
+    at <unknown> (Error: ./components/finance/FinanceOverview.tsx:9:1)
+    at <unknown> (Error: (./components/finance/FinanceOverview.tsx:9:1)
+[browser] Uncaught Error: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <main className="min-h-[cal...">
+      <div className="mx-auto w-...">
+        <EventWorkspace eventId="svadba-14-...">
+          <div className="space-y-6">
+            <EventHeader>
+            <nav>
+            <TabContent tab="Overview" event={{id:"svadba...", ...}}>
+              <Overview event={{id:"svadba...", ...}}>
+                <div className="grid gap-5...">
+                  <InfoCard>
+                  <InfoCard>
+                  <InfoCard>
+                  <InfoCard>
+                  <InfoCard>
+                  <InfoCard title="Avans" icon={{...}} tone="orange">
+                    <Card className={"rounded-..."}>
+                      <div data-slot="card" data-size="default" className={"group/ca..."}>
+                        <CardContent className="p-6">
+                          <div data-slot="card-content" className="p-6">
+                            <div>
+                            <div className="space-y-2">
+                              <Primary>
+                              <Muted>
+                                <p className="text-sm te...">
++                                 2,272 KM
+-                                 2.272 KM
+                  ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at p (<anonymous>)
+    at Muted (components/events/details/EventWorkspace.tsx:356:10)
+    at Overview (components/events/details/EventWorkspace.tsx:159:9)
+    at TabContent (components/events/details/EventWorkspace.tsx:120:34)
+    at EventWorkspace (components/events/details/EventWorkspace.tsx:77:7)
+    at EventDetailsPage (app\events\[id]\page.tsx:11:7)
+  354 |
+  355 | function Muted({ children }: { children: React.ReactNode }) {
+> 356 |   return <p className="text-sm text-slate-500">{children}</p>;
+      |          ^
+  357 | }
+  358 |
+  359 | function money(value: number) {

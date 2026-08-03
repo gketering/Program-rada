@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { ReactNode } from "react";
+import { ReactNode, useState } from "react";
 import { usePathname } from "next/navigation";
 import {
   Bell,
   CalendarDays,
   ChefHat,
   Home,
+  LogOut,
   Menu,
   Plus,
   Search,
@@ -17,6 +18,23 @@ import {
 import { SidebarProvider, SidebarInset, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "./app-sidebar";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 const mobileNav = [
   { label: "Početna", href: "/", icon: Home },
@@ -31,11 +49,12 @@ type AppShellProps = {
 
 export function AppShell({ children }: AppShellProps) {
   const pathname = usePathname();
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
 
   return (
-    <SidebarProvider className="[--sidebar-width:14rem] bg-slate-50">
+    <SidebarProvider className="[--sidebar-width:14rem] w-full overflow-x-hidden bg-slate-50">
       <AppSidebar />
-      <SidebarInset className="min-w-0 bg-slate-50">
+      <SidebarInset className="min-w-0 w-full overflow-x-hidden bg-slate-50">
         <header className={pathname === "/" ? "hidden" : "sticky top-0 z-30 hidden h-16 items-center justify-between bg-slate-50/95 px-8 backdrop-blur lg:flex"}>
           <div className="flex items-center gap-3">
             <SidebarTrigger />
@@ -59,7 +78,7 @@ export function AppShell({ children }: AppShellProps) {
           </div>
         </header>
 
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b bg-background/94 px-4 backdrop-blur lg:hidden">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b bg-background/94 px-3 backdrop-blur sm:px-4 lg:hidden">
           <div className="flex items-center gap-3">
             <SidebarTrigger className="size-9" aria-label="Otvori meni">
               <Menu className="size-5" />
@@ -74,13 +93,47 @@ export function AppShell({ children }: AppShellProps) {
               </div>
             </div>
           </div>
-          <Button variant="ghost" size="icon" aria-label="Pretraga">
-            <Search className="size-5" />
-          </Button>
+          <div className="flex items-center gap-1">
+            <Dialog open={mobileSearchOpen} onOpenChange={setMobileSearchOpen}>
+              <DialogTrigger
+                render={<Button variant="ghost" size="icon" className="size-10" aria-label="Pretraga" />}
+              >
+                <Search className="size-5" />
+              </DialogTrigger>
+              <DialogContent
+                showCloseButton={false}
+                className="top-0 left-0 h-auto max-w-none translate-x-0 translate-y-0 rounded-none border-b p-4"
+              >
+                <DialogHeader>
+                  <DialogTitle>Pretraga</DialogTitle>
+                  <DialogDescription>Pretraži klijente, događaje i dokumente.</DialogDescription>
+                </DialogHeader>
+                <div className="flex items-center gap-2">
+                  <Search className="size-4 text-muted-foreground" />
+                  <Input autoFocus placeholder="Pretraži klijente, događaje..." aria-label="Pretraga" />
+                </div>
+              </DialogContent>
+            </Dialog>
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                render={<Button variant="ghost" size="icon" className="size-10" aria-label="Korisnički meni" />}
+              >
+                <UserRound className="size-5" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" sideOffset={8} className="w-44">
+                <DropdownMenuLabel>Aleksa</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem render={<Link href="/logout" />}>
+                  <LogOut className="size-4" />
+                  Odjava
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
         </header>
 
-        <main className={`min-h-[calc(100vh-4rem)] px-4 pb-28 pt-6 sm:px-6 lg:px-8 lg:pb-12 ${pathname === "/" ? "lg:pt-8" : "lg:pt-3"}`}>
-          <div className="mx-auto w-full max-w-[1600px]">{children}</div>
+        <main className={`min-h-[calc(100vh-4rem)] w-full min-w-0 px-4 pb-28 pt-6 sm:px-6 lg:px-8 lg:pb-12 ${pathname === "/" ? "lg:pt-8" : "lg:pt-3"}`}>
+          <div className="mx-auto w-full min-w-0 max-w-[1600px]">{children}</div>
         </main>
 
         <nav className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/96 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur lg:hidden">

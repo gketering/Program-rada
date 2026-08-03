@@ -3,19 +3,21 @@
 import Link from "next/link";
 import { useState } from "react";
 import {
-  ArrowLeft, ChefHat, CircleDollarSign, Clock3, GripVertical,
+  ArrowLeft, Boxes, ChefHat, CircleDollarSign, Clock3, GripVertical,
   Plus, Trash2, Utensils,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { CurrencyInput } from "@/components/ui/currency-input";
 import { Input } from "@/components/ui/input";
+import { formatCurrency } from "@/lib/format-currency";
 import type { Dish } from "@/types/menu";
 
 export function MenuBuilder({ dishes }: { dishes: Dish[] }) {
   const [selected, setSelected] = useState<Dish[]>(dishes.slice(0, 3));
   const [name, setName] = useState("Premium svadbeni meni");
-  const [price, setPrice] = useState("45");
+  const [price, setPrice] = useState(45);
   const [type, setType] = useState("Bife");
 
   function add(dish: Dish) {
@@ -33,7 +35,7 @@ export function MenuBuilder({ dishes }: { dishes: Dish[] }) {
       <Card className="rounded-[20px] py-0 shadow-none ring-slate-200">
         <CardContent className="grid gap-4 p-5 md:grid-cols-3">
           <Field label="Naziv menija"><Input value={name} onChange={(e) => setName(e.target.value)} className="h-11 rounded-xl border-slate-200 shadow-none" /></Field>
-          <Field label="Cijena po osobi"><div className="relative"><Input value={price} onChange={(e) => setPrice(e.target.value)} type="number" className="h-11 rounded-xl border-slate-200 pr-12 shadow-none" /><span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">KM</span></div></Field>
+          <Field label="Cijena po osobi"><CurrencyInput value={price} onValueChange={setPrice} className="h-11 rounded-xl border-slate-200 shadow-none" /></Field>
           <Field label="Tip menija"><select value={type} onChange={(e) => setType(e.target.value)} className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm"><option>Bife</option><option>Zalogaji</option><option>Serviranje po tanjiru</option></select></Field>
         </CardContent>
       </Card>
@@ -44,7 +46,7 @@ export function MenuBuilder({ dishes }: { dishes: Dish[] }) {
             {dishes.map((dish) => (
               <button key={dish.id} type="button" onClick={() => add(dish)} disabled={selected.some((item) => item.id === dish.id)} className="flex w-full items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3 text-left transition hover:border-violet-300 disabled:opacity-45">
                 <span className={`flex size-12 items-center justify-center rounded-xl text-2xl ${dish.imageTone}`}>{dish.emoji}</span>
-                <span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold text-slate-900">{dish.name}</span><span className="mt-1 block text-xs text-slate-500">{dish.category} · {dish.preparationTime} min</span></span>
+                <span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold text-slate-900">{dish.name}</span><span className="mt-1 block text-xs text-slate-500">{dish.category} · {formatCurrency(dish.costPerPortion)} po porciji</span></span>
                 <Plus className="size-4 text-slate-400" />
               </button>
             ))}
@@ -70,10 +72,10 @@ export function MenuBuilder({ dishes }: { dishes: Dish[] }) {
       <Card className="rounded-[20px] py-0 shadow-none ring-slate-200">
         <CardContent className="grid gap-4 p-5 sm:grid-cols-2 xl:grid-cols-5">
           <Summary icon={ChefHat} label="Broj jela" value={String(selected.length)} />
-          <Summary icon={Clock3} label="Procjena pripreme" value="180 min" />
-          <Summary icon={CircleDollarSign} label="Trošak namirnica" value="14,80 KM" />
-          <Summary icon={CircleDollarSign} label="Preporučena cijena" value={`${price || "—"} KM`} />
-          <Summary icon={CircleDollarSign} label="Očekivana marža" value="67%" />
+          <Summary icon={Boxes} label="Prinos" value={selected.length ? `${selected.reduce((sum, item) => sum + item.yield, 0)} porcija` : "—"} />
+          <Summary icon={CircleDollarSign} label="Trošak namirnica" value={formatCurrency(selected.reduce((sum, item) => sum + item.foodCost, 0))} />
+          <Summary icon={CircleDollarSign} label="Cijena po osobi" value={price ? formatCurrency(price) : "—"} />
+          <Summary icon={CircleDollarSign} label="Trošak po porciji" value={formatCurrency(selected.reduce((sum, item) => sum + item.costPerPortion, 0))} />
         </CardContent>
       </Card>
       <div className="flex justify-end"><Badge variant="outline" className="text-slate-500">Placeholder kalkulacije · meni se još ne čuva</Badge></div>

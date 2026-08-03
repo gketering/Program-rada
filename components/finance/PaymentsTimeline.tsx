@@ -4,7 +4,8 @@ import {
 } from "lucide-react";
 import { FinanceHeader } from "./FinanceHeader";
 import { FinanceStatusBadge } from "./FinanceStatusBadge";
-import { formatMoney, formatShortDate, paymentMethodLabels } from "./labels";
+import { formatShortDate, paymentMethodLabels } from "./labels";
+import { formatCurrency } from "@/lib/format-currency";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import type { PaymentRecord } from "@/types/finance";
@@ -31,11 +32,11 @@ export function PaymentsTimeline({ payments }: { payments: PaymentRecord[] }) {
                   <div className="mt-5 grid gap-3 text-sm sm:grid-cols-3">
                     <Info icon={CalendarDays} label="Datum" value={formatShortDate(payment.date)} />
                     <Info icon={CreditCard} label="Način plaćanja" value={paymentMethodLabels[payment.method]} />
-                    <Info icon={UserRound} label="Iznos" value={formatMoney(payment.amount)} />
+                    <Info icon={UserRound} label="Iznos" value={formatCurrency(payment.amount)} />
                   </div>
                   <p className="mt-5 flex items-start gap-2 border-t border-slate-200 pt-4 text-sm leading-6 text-slate-500"><FileText className="mt-0.5 size-4 shrink-0" />{payment.note}</p>
                 </div>
-                <div className="flex items-start justify-end"><p className="text-2xl font-semibold tracking-[-0.03em] text-slate-950">{formatMoney(payment.amount)}</p></div>
+                <div className="flex items-start justify-end"><p className="text-2xl font-semibold tracking-[-0.03em] text-slate-950">{formatCurrency(payment.amount)}</p></div>
               </div>
             ))}
           </div>

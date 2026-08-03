@@ -1,0 +1,2 @@
+ALTER TABLE "MenuRecipe"
+ADD COLUMN "displayOrder" INTEGER NOT NULL DEFAULT 0;

@@ -1,7 +1,5 @@
-import { AppShell } from "@/components/layout/app-shell";
-import { WorkspaceModulePage } from "@/components/workspace/WorkspaceModulePage";
-import { mealModules } from "@/data/workspaces";
+import { redirect } from "next/navigation";
 
 export default function MealProductionPage() {
-  return <AppShell><WorkspaceModulePage module={mealModules.production} /></AppShell>;
+  redirect("/meals/menus");
 }

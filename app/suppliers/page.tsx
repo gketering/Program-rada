@@ -1,7 +1,10 @@
 import { AppShell } from "@/components/layout/app-shell";
-import { WorkspaceModulePage } from "@/components/workspace/WorkspaceModulePage";
-import { sharedModules } from "@/data/workspaces";
+import { SuppliersWorkspace } from "@/components/suppliers/SuppliersWorkspace";
 
 export default function SuppliersPage() {
-  return <AppShell><WorkspaceModulePage module={sharedModules.suppliers} /></AppShell>;
+  return (
+    <AppShell>
+      <SuppliersWorkspace />
+    </AppShell>
+  );
 }

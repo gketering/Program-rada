@@ -97,3 +97,113 @@
  GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 840ms (next.js: 169ms, application-code: 670ms)
  GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 263ms (next.js: 18ms, application-code: 245ms)
 ✓ Finished filesystem cache database compaction in 112.4min
+✓ Compiled in 1117ms
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 1202ms (next.js: 139ms, application-code: 1063ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 160ms (next.js: 51ms, application-code: 109ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 974ms (next.js: 14ms, application-code: 960ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 231ms (next.js: 129ms, application-code: 102ms)
+ GET /ponude/ponuda-4e4dfc83-fae3-455d-864c-eb21b4eb485b 200 in 416ms (next.js: 19ms, application-code: 397ms)
+ GET /offers 200 in 142ms (next.js: 98ms, application-code: 45ms)
+ GET /ponude/ponuda-2026-091 200 in 89ms (next.js: 22ms, application-code: 67ms)
+✓ Compiled in 1711ms
+ GET /ponude/ponuda-2026-091 200 in 751ms (next.js: 118ms, application-code: 633ms)
+ GET /ponude/ponuda-2026-091 200 in 773ms (next.js: 187ms, application-code: 586ms)
+✓ Compiled in 258ms
+ GET /ponude/ponuda-2026-091 200 in 451ms (next.js: 118ms, application-code: 333ms)
+ GET /ponude/ponuda-2026-091 200 in 155ms (next.js: 37ms, application-code: 118ms)
+✓ Compiled in 349ms
+ GET /ponude/ponuda-2026-091 200 in 302ms (next.js: 103ms, application-code: 199ms)
+ GET /ponude/ponuda-2026-091 200 in 358ms (next.js: 12ms, application-code: 347ms)
+ GET /ponude/ponuda-2026-091 200 in 172ms (next.js: 11ms, application-code: 161ms)
+ GET /ponude/ponuda-2026-091 200 in 177ms (next.js: 104ms, application-code: 72ms)
+✓ Compiled in 677ms
+ GET /ponude/ponuda-2026-091 200 in 868ms (next.js: 23ms, application-code: 845ms)
+ GET /events 200 in 137ms (next.js: 86ms, application-code: 50ms)
+ GET / 200 in 105ms (next.js: 69ms, application-code: 36ms)
+ GET /offers 200 in 143ms (next.js: 96ms, application-code: 48ms)
+ GET /menus 200 in 157ms (next.js: 82ms, application-code: 75ms)
+ GET /production 200 in 195ms (next.js: 72ms, application-code: 123ms)
+ GET /finance 200 in 181ms (next.js: 87ms, application-code: 94ms)
+ GET /finance/reports 200 in 233ms (next.js: 75ms, application-code: 158ms)
+ GET /offers 200 in 53ms (next.js: 11ms, application-code: 42ms)
+ GET /ponude/ponuda-20bf6df9-6bfa-4490-b8d4-441fdead6714 200 in 76ms (next.js: 25ms, application-code: 51ms)
+ GET /ponude/ponuda-20bf6df9-6bfa-4490-b8d4-441fdead6714 200 in 341ms (next.js: 19ms, application-code: 322ms)
+✓ Compiled in 915ms
+ GET /ponude/ponuda-20bf6df9-6bfa-4490-b8d4-441fdead6714 200 in 666ms (next.js: 117ms, application-code: 549ms)
+ GET /ponude/ponuda-20bf6df9-6bfa-4490-b8d4-441fdead6714 200 in 958ms (next.js: 176ms, application-code: 782ms)
+ GET /ponude/ponuda-20bf6df9-6bfa-4490-b8d4-441fdead6714 200 in 707ms (next.js: 18ms, application-code: 690ms)
+ GET /ponude/ponuda-20bf6df9-6bfa-4490-b8d4-441fdead6714 200 in 297ms (next.js: 18ms, application-code: 279ms)
+✓ Compiled in 789ms
+ GET /ponude/ponuda-20bf6df9-6bfa-4490-b8d4-441fdead6714 200 in 281ms (next.js: 107ms, application-code: 174ms)
+ GET /ponude/ponuda-20bf6df9-6bfa-4490-b8d4-441fdead6714 200 in 374ms (next.js: 14ms, application-code: 360ms)
+ GET /ponude/ponuda-20bf6df9-6bfa-4490-b8d4-441fdead6714 200 in 271ms (next.js: 17ms, application-code: 254ms)
+ GET /ponude/ponuda-20bf6df9-6bfa-4490-b8d4-441fdead6714 200 in 274ms (next.js: 86ms, application-code: 188ms)
+ GET /ponude/ponuda-20bf6df9-6bfa-4490-b8d4-441fdead6714 200 in 275ms (next.js: 142ms, application-code: 133ms)
+ GET /ponude/ponuda-20bf6df9-6bfa-4490-b8d4-441fdead6714 200 in 276ms (next.js: 199ms, application-code: 77ms)
+✓ Compiled in 223ms
+ GET /ponude/ponuda-20bf6df9-6bfa-4490-b8d4-441fdead6714 200 in 344ms (next.js: 155ms, application-code: 189ms)
+ GET /ponude/ponuda-20bf6df9-6bfa-4490-b8d4-441fdead6714 200 in 185ms (next.js: 18ms, application-code: 167ms)
+ GET /ponude/ponuda-20bf6df9-6bfa-4490-b8d4-441fdead6714 200 in 595ms (next.js: 17ms, application-code: 578ms)
+✓ Compiled in 348ms
+ GET /ponude/ponuda-20bf6df9-6bfa-4490-b8d4-441fdead6714 200 in 186ms (next.js: 110ms, application-code: 76ms)
+✓ Compiled in 248ms
+ GET /ponude/ponuda-20bf6df9-6bfa-4490-b8d4-441fdead6714 200 in 186ms (next.js: 119ms, application-code: 67ms)
+✓ Compiled in 257ms
+ GET /ponude/ponuda-20bf6df9-6bfa-4490-b8d4-441fdead6714 200 in 225ms (next.js: 106ms, application-code: 119ms)
+✓ Compiled in 636ms
+✓ Compiled in 665ms
+ GET /ponude/ponuda-20bf6df9-6bfa-4490-b8d4-441fdead6714 200 in 248ms (next.js: 160ms, application-code: 87ms)
+ GET /ponude/ponuda-20bf6df9-6bfa-4490-b8d4-441fdead6714 200 in 1710ms (next.js: 453ms, application-code: 1257ms)
+ GET /ponude/ponuda-20bf6df9-6bfa-4490-b8d4-441fdead6714 200 in 1144ms (next.js: 60ms, application-code: 1085ms)
+✓ Compiled in 331ms
+ GET /ponude/ponuda-20bf6df9-6bfa-4490-b8d4-441fdead6714 200 in 338ms (next.js: 149ms, application-code: 188ms)
+ GET /ponude/ponuda-20bf6df9-6bfa-4490-b8d4-441fdead6714 200 in 102ms (next.js: 14ms, application-code: 88ms)
+ GET /ponude/ponuda-20bf6df9-6bfa-4490-b8d4-441fdead6714 200 in 861ms (next.js: 22ms, application-code: 839ms)
+ GET /finance/reports 200 in 122ms (next.js: 54ms, application-code: 68ms)
+○ Compiling /finance/payments ...
+ GET /finance/payments 200 in 5.6s (next.js: 5.4s, application-code: 232ms)
+ GET /finance/payments 200 in 155ms (next.js: 10ms, application-code: 145ms)
+ GET /finance/payments 200 in 76ms (next.js: 10ms, application-code: 66ms)
+ GET /events 200 in 71ms (next.js: 39ms, application-code: 33ms)
+ GET /events/svadba-14-08-2026 200 in 3.1s (next.js: 2.9s, application-code: 169ms)
+ GET /events/svadba-14-08-2026 200 in 128ms (next.js: 23ms, application-code: 105ms)
+ GET /events/svadba-14-08-2026 200 in 212ms (next.js: 21ms, application-code: 191ms)
+ GET /ponude/ponuda-4ae91437-3431-41d6-a7f7-b7d2fdf00e1f 200 in 85ms (next.js: 22ms, application-code: 63ms)
+ GET /offers 200 in 95ms (next.js: 52ms, application-code: 42ms)
+ GET /events 200 in 47ms (next.js: 10ms, application-code: 38ms)
+ GET /events/svadba-14-08-2026 200 in 88ms (next.js: 21ms, application-code: 66ms)
+✓ Compiled in 249ms
+ GET /events/svadba-14-08-2026 200 in 165ms (next.js: 110ms, application-code: 55ms)
+✓ Compiled in 349ms
+ GET /events/svadba-14-08-2026 200 in 167ms (next.js: 103ms, application-code: 64ms)
+ GET /events/svadba-14-08-2026 200 in 1081ms (next.js: 19ms, application-code: 1062ms)
+ GET /events/svadba-14-08-2026 500 in 110ms (next.js: 65ms, application-code: 45ms)
+ GET /events/svadba-14-08-2026 500 in 64ms (next.js: 23ms, application-code: 41ms)
+ GET /events/svadba-14-08-2026 500 in 70ms (next.js: 28ms, application-code: 42ms)
+ GET /events/svadba-14-08-2026 500 in 77ms (next.js: 58ms, application-code: 19ms)
+✓ Compiled in 848ms
+ GET /events/svadba-14-08-2026 500 in 115ms (next.js: 99ms, application-code: 16ms)
+✓ Compiled in 600ms
+ GET /events/svadba-14-08-2026 500 in 58ms (next.js: 23ms, application-code: 35ms)
+✓ Compiled in 893ms
+ GET /events/svadba-14-08-2026 500 in 29ms (next.js: 17ms, application-code: 12ms)
+✓ Compiled in 624ms
+ GET /events/svadba-14-08-2026 200 in 974ms (next.js: 117ms, application-code: 857ms)
+✓ Compiled in 333ms
+ GET /events/svadba-14-08-2026 200 in 257ms (next.js: 97ms, application-code: 160ms)
+ GET /events/svadba-14-08-2026 200 in 101ms (next.js: 15ms, application-code: 85ms)
+ GET /events/svadba-14-08-2026 200 in 139ms (next.js: 17ms, application-code: 122ms)
+ GET /events/svadba-14-08-2026 200 in 143ms (next.js: 79ms, application-code: 64ms)
+ GET /events/svadba-14-08-2026 200 in 375ms (next.js: 137ms, application-code: 238ms)
+ GET /events/svadba-14-08-2026 200 in 467ms (next.js: 18ms, application-code: 450ms)
+ GET /events/svadba-14-08-2026 200 in 240ms (next.js: 23ms, application-code: 217ms)
+ GET /events/svadba-14-08-2026 200 in 242ms (next.js: 105ms, application-code: 138ms)
+ GET /events/svadba-14-08-2026 200 in 287ms (next.js: 112ms, application-code: 175ms)
+ GET /events/svadba-14-08-2026 200 in 87ms (next.js: 18ms, application-code: 69ms)
+ GET /events/svadba-14-08-2026 200 in 219ms (next.js: 88ms, application-code: 132ms)
+ GET /events/svadba-14-08-2026 200 in 72ms (next.js: 10ms, application-code: 62ms)
+ GET /events/svadba-14-08-2026 200 in 462ms (next.js: 16ms, application-code: 446ms)
+ GET /meals/companies 200 in 143ms (next.js: 80ms, application-code: 63ms)
+ GET /meals/invoicing 200 in 127ms (next.js: 87ms, application-code: 40ms)
+ GET /meals/invoicing 200 in 47ms (next.js: 9ms, application-code: 38ms)
+ GET /meals/invoicing 200 in 39ms (next.js: 8ms, application-code: 31ms)

@@ -1,6 +1,7 @@
 import { CalendarDays, MapPin, Users } from "lucide-react";
 import { StatusBadge } from "@/components/common/StatusBadge";
 import { Card, CardContent } from "@/components/ui/card";
+import { formatCurrency } from "@/lib/format-currency";
 import type { ClientEvent } from "@/types/client";
 
 export function ClientEvents({ events }: { events: ClientEvent[] }) {
@@ -16,7 +17,7 @@ export function ClientEvents({ events }: { events: ClientEvent[] }) {
             <div className="mt-7 space-y-3 text-sm text-slate-500">
               <p className="flex items-center gap-2"><MapPin className="size-4" />{event.location}</p>
               <p className="flex items-center gap-2"><Users className="size-4" />{event.guestCount} gostiju</p>
-              <p className="flex items-center gap-2"><CalendarDays className="size-4" />{event.value ? `${event.value.toLocaleString("bs-BA")} KM` : "Vrijednost nije unesena"}</p>
+              <p className="flex items-center gap-2"><CalendarDays className="size-4" />{event.value ? formatCurrency(event.value) : "Vrijednost nije unesena"}</p>
             </div>
           </CardContent>
         </Card>

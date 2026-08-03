@@ -9,30 +9,40 @@ export type Ingredient = {
   name: string;
   quantity: number;
   unit: string;
+  purchasePrice: number;
   cost: number;
 };
+
+export type RecipeUsage = {
+  id: string;
+  name: string;
+  context: string;
+};
+
+export type RecipeVersion = {
+  id: string;
+  version: number;
+  date: string;
+  author: string;
+  note: string;
+};
+
+export type RecipePurpose = "Catering" | "Meals" | "Both";
 
 export type Dish = {
   id: string;
   name: string;
   category: DishCategory;
-  description: string;
-  preparationTime: number;
-  foodCost: number;
-  suggestedPrice: number;
-  targetMargin: number;
-  tags: string[];
-  suitableFor: string[];
-  favorite: boolean;
-  canPrepareAhead: boolean;
-  regeneration: string;
+  unit: string;
+  yield: number;
   imageTone: string;
   emoji: string;
   ingredients: Ingredient[];
-  preparationNotes: string;
-  kitchenInstructions: string;
-  platingNotes: string;
-  notes: string;
+  foodCost: number;
+  costPerPortion: number;
+  purpose: RecipePurpose;
+  usage: RecipeUsage[];
+  versions: RecipeVersion[];
 };
 
 export type MenuType =

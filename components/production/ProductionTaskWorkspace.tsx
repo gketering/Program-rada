@@ -1,73 +1,116 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import {
-  ArrowLeft, BookOpen, CalendarDays, Check, ChefHat, Clock3,
-  FileText, Layers3,
-} from "lucide-react";
-import { PriorityBadge, productionStatusLabels, StatusBadge } from "./ProductionCard";
+import { useState, useTransition } from "react";
+import { ArrowLeft, CalendarDays, ChefHat, Factory, Layers3, Users } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { updateProductionStatusAction } from "@/app/production/actions";
+import { StatusBadge, productionStatusLabels } from "./ProductionCard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import type { ProductionStatus, ProductionTask } from "@/types/production";
+import { formatCurrency } from "@/lib/format-currency";
+import type { ProductionPlan, ProductionStatus } from "@/types/production";
 
-const statuses: ProductionStatus[] = ["Not Started", "In Progress", "Completed"];
+const statuses: ProductionStatus[] = ["Planirano", "U pripremi", "Završeno"];
 
-export function ProductionTaskWorkspace({ task }: { task: ProductionTask }) {
-  const [status, setStatus] = useState<ProductionStatus>(task.status);
-  const [checklist, setChecklist] = useState(task.checklist);
+export function ProductionTaskWorkspace({ plan }: { plan: ProductionPlan }) {
+  const router = useRouter();
+  const [error, setError] = useState<string | null>(null);
+  const [isPending, startTransition] = useTransition();
 
-  function toggle(id: string) {
-    setChecklist((current) => current.map((item) => item.id === id ? { ...item, completed: !item.completed } : item));
+  function updateStatus(status: ProductionStatus) {
+    startTransition(async () => {
+      const result = await updateProductionStatusAction({ id: plan.id, status });
+      if (!result.ok) {
+        setError(result.message);
+        return;
+      }
+
+      setError(null);
+      router.refresh();
+    });
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-7">
       <header>
         <Button nativeButton={false} render={<Link href="/production" />} variant="ghost" className="-ml-2 mb-4 text-slate-500"><ArrowLeft className="size-4" /> Proizvodnja</Button>
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <div className="flex items-start gap-5">
-            <span className={`flex size-16 shrink-0 items-center justify-center rounded-[20px] text-4xl ${task.tone}`}>{task.emoji}</span>
-            <div><div className="flex flex-wrap items-center gap-2"><PriorityBadge priority={task.priority} /><StatusBadge status={status} /></div><h1 className="mt-3 text-4xl font-semibold tracking-[-0.045em] text-slate-950">{task.dishName}</h1><p className="mt-2 text-xl font-semibold text-slate-500">{task.totalQuantity}</p></div>
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <div className="flex flex-wrap items-center gap-3">
+              <h1 className="text-4xl font-semibold tracking-[-0.045em] text-slate-950">{plan.number}</h1>
+              <StatusBadge status={plan.status} />
+            </div>
+            <p className="mt-3 text-sm text-slate-500">{plan.eventName} · {formatDate(plan.eventDate)} · {plan.clientName}</p>
           </div>
-          <Button nativeButton={false} render={<Link href={`/menus/${task.recipeId}`} />} variant="outline" className="h-11 rounded-xl border-slate-200 px-5 shadow-none"><BookOpen className="size-4" /> Otvori recept</Button>
+          <div className="flex flex-wrap gap-2">
+            {statuses.map((status) => (
+              <Button key={status} type="button" variant={plan.status === status ? "default" : "outline"} className={`h-10 rounded-xl ${plan.status === status ? "bg-slate-950 text-white" : "border-slate-200 bg-white"}`} disabled={isPending} onClick={() => updateStatus(status)}>
+                {productionStatusLabels[status]}
+              </Button>
+            ))}
+          </div>
         </div>
       </header>
 
-      <div className="grid gap-5 lg:grid-cols-3">
-        <Info title="Ukupna količina" icon={Layers3}><Value>{task.totalQuantity}</Value><Muted>Planirana proizvodnja</Muted></Info>
-        <Info title="Procjena pripreme" icon={Clock3}><Value>{task.estimatedPrepTime}</Value><Muted>Privremena procena</Muted></Info>
-        <Info title="Povezani eventi" icon={CalendarDays}><Value>{task.relatedEvents.length}</Value><Muted>{task.relatedEvents.join(" · ")}</Muted></Info>
+      {error ? <div className="rounded-xl bg-rose-50 px-4 py-3 text-sm text-rose-700 ring-1 ring-rose-100">{error}</div> : null}
+
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <Metric icon={ChefHat} label="Broj receptura" value={String(plan.recipeCount)} />
+        <Metric icon={Factory} label="Ukupan food cost" value={formatCurrency(plan.totalFoodCost)} />
+        <Metric icon={CalendarDays} label="Datum događaja" value={formatDate(plan.eventDate)} />
+        <Metric icon={Users} label="Klijent" value={plan.clientName} />
       </div>
 
-      <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1.25fr)_minmax(340px,0.75fr)]">
-        <div className="space-y-5">
-          <Section title="Događaji koji koriste ovo jelo" icon={CalendarDays}>
-            <div className="grid gap-3 sm:grid-cols-2">{task.relatedEvents.map((event) => <div key={event} className="rounded-2xl bg-slate-50 p-4"><p className="font-semibold text-slate-900">{event}</p><p className="mt-1 text-xs text-slate-500">Količina se potvrđuje prema finalnom broju gostiju</p></div>)}</div>
-          </Section>
-          <Section title="Napomene za pripremu" icon={FileText}>
-            <p className="text-sm leading-7 text-slate-600">{task.preparationNotes}</p>
-          </Section>
-          <Section title="Proizvodna checklista" icon={Check}>
-            <div className="space-y-1">{checklist.map((item) => <button key={item.id} type="button" onClick={() => toggle(item.id)} className="flex w-full items-center gap-3 rounded-xl px-2 py-3 text-left hover:bg-slate-50"><span className={`flex size-5 items-center justify-center rounded border ${item.completed ? "border-slate-950 bg-slate-950 text-white" : "border-slate-300 bg-white"}`}>{item.completed && <Check className="size-3.5" />}</span><span className={`text-sm ${item.completed ? "text-slate-400 line-through" : "text-slate-700"}`}>{item.label}</span></button>)}</div>
-          </Section>
-        </div>
-
-        <Section title="Status proizvodnje" icon={ChefHat}>
-          <div className="space-y-2">{statuses.map((item) => <button key={item} type="button" onClick={() => setStatus(item)} className={`flex w-full items-center justify-between rounded-2xl px-4 py-4 text-sm font-medium ring-1 ${status === item ? "bg-slate-950 text-white ring-slate-950" : "bg-white text-slate-600 ring-slate-200 hover:bg-slate-50"}`}><span>{productionStatusLabels[item]}</span>{status === item && <Check className="size-4" />}</button>)}</div>
-          <Badge variant="outline" className="mt-5 text-slate-500">UI stanje · promjene se ne čuvaju</Badge>
-        </Section>
-      </div>
+      <Card className="rounded-[22px] py-0 shadow-none ring-slate-200">
+        <CardContent className="p-6">
+          <div className="mb-6 flex items-center gap-3"><span className="flex size-10 items-center justify-center rounded-xl bg-violet-100 text-violet-700"><Layers3 className="size-5" /></span><div><h2 className="text-lg font-semibold text-slate-950">Grupisane recepture</h2><p className="mt-1 text-xs text-slate-500">Ako se ista receptura pojavljuje u više menija, prikazana je kao jedna proizvodna stavka sa ukupnom količinom.</p></div></div>
+          <div className="space-y-4">
+            {plan.lines.map((line) => (
+              <div key={line.id} className="rounded-[20px] border border-slate-200 bg-white p-5">
+                <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
+                  <div>
+                    <p className="text-xs font-medium text-slate-500">{line.recipeCode}</p>
+                    <h3 className="mt-1 text-lg font-semibold text-slate-950">{line.recipeName}</h3>
+                  </div>
+                  <div className="grid gap-2 sm:grid-cols-2 lg:min-w-[320px]">
+                    <Info label="Potrebna količina" value={`${formatQuantity(line.requiredQuantity)} ${line.unit}`} />
+                    <Info label="Food cost" value={formatCurrency(line.foodCost)} />
+                  </div>
+                </div>
+                <div className="mt-4 space-y-2">
+                  {line.sources.map((source) => (
+                    <div key={source.id} className="flex flex-col gap-1 rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-600 sm:flex-row sm:items-center sm:justify-between">
+                      <div>
+                        <span className="font-medium text-slate-900">{source.menuCode} · {source.menuName}</span>
+                        <span className="ml-2 text-slate-500">{source.menuType || "Meni"}</span>
+                      </div>
+                      <Badge variant="secondary">{source.guestCount} gostiju · {formatQuantity(source.requiredQuantity)} {line.unit}</Badge>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }
 
-function Info({ title, icon: Icon, children }: { title: string; icon: React.ElementType; children: React.ReactNode }) {
-  return <Card className="rounded-[20px] py-0 shadow-none ring-slate-200"><CardContent className="p-6"><div className="mb-6 flex items-center gap-3"><span className="flex size-10 items-center justify-center rounded-xl bg-violet-100 text-violet-700"><Icon className="size-5" /></span><p className="text-sm font-medium text-slate-500">{title}</p></div><div className="space-y-2">{children}</div></CardContent></Card>;
+function Metric({ icon: Icon, label, value }: { icon: React.ElementType; label: string; value: string }) {
+  return <Card className="rounded-[20px] py-0 shadow-none ring-slate-200"><CardContent className="p-5"><span className="flex size-10 items-center justify-center rounded-xl bg-slate-100 text-slate-700"><Icon className="size-5" /></span><p className="mt-5 text-xs text-slate-500">{label}</p><p className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-slate-950">{value}</p></CardContent></Card>;
 }
-function Section({ title, icon: Icon, children }: { title: string; icon: React.ElementType; children: React.ReactNode }) {
-  return <Card className="rounded-[20px] py-0 shadow-none ring-slate-200"><CardContent className="p-6"><div className="mb-6 flex items-center gap-3"><span className="flex size-10 items-center justify-center rounded-xl bg-slate-100 text-slate-600"><Icon className="size-5" /></span><h2 className="font-semibold text-slate-950">{title}</h2></div>{children}</CardContent></Card>;
+
+function Info({ label, value }: { label: string; value: string }) {
+  return <div className="rounded-xl bg-slate-50 p-3"><p className="text-xs text-slate-500">{label}</p><p className="mt-1 font-semibold text-slate-950">{value}</p></div>;
 }
-function Value({ children }: { children: React.ReactNode }) { return <p className="text-3xl font-semibold tracking-[-0.04em] text-slate-950">{children}</p>; }
-function Muted({ children }: { children: React.ReactNode }) { return <p className="text-sm text-slate-500">{children}</p>; }
+
+function formatQuantity(value: number) {
+  return new Intl.NumberFormat("sr-Latn-RS", { minimumFractionDigits: 0, maximumFractionDigits: 3 }).format(value);
+}
+
+function formatDate(value: string) {
+  return new Intl.DateTimeFormat("sr-Latn-RS", { day: "2-digit", month: "2-digit", year: "numeric" }).format(new Date(`${value}T12:00:00`));
+}

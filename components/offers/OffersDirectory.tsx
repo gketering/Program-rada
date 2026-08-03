@@ -5,7 +5,8 @@ import { useMemo, useState, useSyncExternalStore } from "react";
 import { ArrowRight, FilePlus2, Search } from "lucide-react";
 import { OfferStatusBadge } from "./OfferStatusBadge";
 import { calculateStoredOffer } from "./offer-calculations";
-import { formatOfferMoney, offerTypeLabels } from "./offer-labels";
+import { offerTypeLabels } from "./offer-labels";
+import { formatCurrency } from "@/lib/format-currency";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -48,7 +49,7 @@ export function OffersDirectory({ offers, menus, recipes }: { offers: Offer[]; m
       <div className="grid gap-4 sm:grid-cols-3">
         <Summary label="Aktivne ponude" value={String(open)} detail="U izradi, poslane ili u pregovorima" />
         <Summary label="Prihvaćene" value={String(accepted)} detail="Spremne za operativni zapis" />
-        <Summary label="Ukupna vrijednost" value={formatOfferMoney(value)} detail="Vrijednost svih probnih ponuda" />
+        <Summary label="Ukupna vrijednost" value={formatCurrency(value)} detail="Vrijednost svih probnih ponuda" />
       </div>
 
       <Card className="rounded-[20px] py-0 shadow-none ring-slate-200"><CardContent className="flex flex-col gap-4 p-4 xl:flex-row xl:items-center">
@@ -63,7 +64,7 @@ export function OffersDirectory({ offers, menus, recipes }: { offers: Offer[]; m
             <Card className="h-full rounded-[22px] py-0 shadow-none ring-slate-200 transition group-hover:-translate-y-0.5 group-hover:ring-slate-300"><CardContent className="p-6">
               <div className="flex items-start justify-between gap-3"><div><p className="text-xs font-semibold tracking-wide text-violet-600">{offer.number}</p><p className="mt-2 text-lg font-semibold text-slate-950">{offer.client}</p></div><OfferStatusBadge status={offer.status} /></div>
               <div className="mt-6 space-y-3 text-sm"><Row label="Tip" value={offerTypeLabels[offer.type]} /><Row label="Datum" value={formatDate(offer.date)} /><Row label="Lokacija" value={offer.location} /><Row label="Broj osoba" value={String(offer.guestCount)} /></div>
-              <div className="mt-6 flex items-end justify-between border-t border-slate-100 pt-5"><div><p className="text-xs text-slate-400">Ukupna vrijednost</p><p className="mt-1 text-2xl font-semibold tracking-[-0.03em] text-slate-950">{formatOfferMoney(calculation.finalAmount)}</p></div><ArrowRight className="size-5 text-slate-300 transition group-hover:translate-x-1 group-hover:text-violet-600" /></div>
+              <div className="mt-6 flex items-end justify-between border-t border-slate-100 pt-5"><div><p className="text-xs text-slate-400">Ukupna vrijednost</p><p className="mt-1 text-2xl font-semibold tracking-[-0.03em] text-slate-950">{formatCurrency(calculation.finalAmount)}</p></div><ArrowRight className="size-5 text-slate-300 transition group-hover:translate-x-1 group-hover:text-violet-600" /></div>
             </CardContent></Card>
           </Link>;
         })}

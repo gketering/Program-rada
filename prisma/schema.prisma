@@ -1,0 +1,613 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+}
+
+enum RecordStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum EventStatus {
+  DRAFT
+  OFFER
+  WAITING_ADVANCE
+  ADVANCE
+  CONFIRMED
+  COMPLETED
+  CANCELED
+}
+
+enum OfferStatus {
+  DRAFT
+  SENT
+  NEGOTIATION
+  ACCEPTED
+  REJECTED
+}
+
+enum OfferType {
+  CATERING
+  MEALS
+}
+
+enum InvoiceStatus {
+  UNPAID
+  PAID
+  OVERDUE
+  CANCELED
+}
+
+enum ProcurementStatus {
+  CREATED
+  COMPLETED
+  CANCELED
+}
+
+enum InventoryMovementType {
+  IN
+  OUT
+  ADJUSTMENT
+  RESERVATION
+  RELEASE
+}
+
+enum EmployeeEmploymentType {
+  FULL_TIME
+  CONTRACT
+  SEASONAL
+}
+
+model UserProfile {
+  id         String   @id @default(uuid()) @db.Uuid
+  authUserId String   @unique @db.Uuid
+  fullName   String?
+  role       String?
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Client {
+  id        String       @id @default(uuid()) @db.Uuid
+  code      String       @unique
+  name      String
+  company   String?
+  phone     String?
+  email     String?
+  city      String?
+  address   String?
+  status    RecordStatus @default(ACTIVE)
+  tags      Json?
+  notes     String?
+  revenue   Decimal?     @db.Decimal(14, 2)
+  metadata  Json?
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+
+  events Event[]
+  offers Offer[]
+
+  @@index([name])
+  @@index([status])
+}
+
+model Event {
+  id             String      @id @default(uuid()) @db.Uuid
+  code           String      @unique
+  name           String
+  type           String
+  status         EventStatus @default(DRAFT)
+  date           DateTime
+  startTime      String?
+  endTime        String?
+  location       String?
+  address        String?
+  guestCount     Int         @default(0)
+  menuSummary    String?
+  drinksSummary  String?
+  staffCount     Int         @default(0)
+  staffNotes     String?
+  equipmentNotes String?
+  totalValue     Decimal?    @db.Decimal(14, 2)
+  advancePaid    Decimal?    @db.Decimal(14, 2)
+  foodCost       Decimal?    @db.Decimal(14, 2)
+  notes          String?
+  metadata       Json?
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  clientId String? @db.Uuid
+  client   Client? @relation(fields: [clientId], references: [id], onDelete: SetNull)
+
+  offers            Offer[]
+  invoices          Invoice[]
+  assignedEmployees EventEmployee[]
+  eventMenus        EventMenu[]
+  productionPlans   ProductionPlan[]
+
+  @@index([date])
+  @@index([status])
+  @@index([clientId])
+}
+
+model EventMenu {
+  id                  String   @id @default(uuid()) @db.Uuid
+  guestCount          Int      @default(0)
+  menuCode            String
+  menuName            String
+  menuType            String?
+  pricePerGuest       Decimal  @default(0) @db.Decimal(14, 2)
+  foodCostPerGuest    Decimal  @default(0) @db.Decimal(14, 2)
+  totalSellingValue   Decimal  @default(0) @db.Decimal(14, 2)
+  totalFoodCost       Decimal  @default(0) @db.Decimal(14, 2)
+  expectedGrossProfit Decimal  @default(0) @db.Decimal(14, 2)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  eventId String @db.Uuid
+  menuId  String? @db.Uuid
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  menu  Menu? @relation(fields: [menuId], references: [id], onDelete: SetNull)
+
+  @@index([eventId])
+  @@index([menuId])
+}
+
+model Offer {
+  id              String      @id @default(uuid()) @db.Uuid
+  number          String      @unique
+  status          OfferStatus @default(DRAFT)
+  type            OfferType   @default(CATERING)
+  contactPerson   String?
+  date            DateTime
+  location        String?
+  guestCount      Int         @default(0)
+  menuId          String?     @db.Uuid
+  recipeOverrides Json?
+  beverageTotal   Decimal?    @db.Decimal(14, 2)
+  discount        Decimal?    @db.Decimal(14, 2)
+  advance         Decimal?    @db.Decimal(14, 2)
+  notes           String?
+  revisionData    Json?
+  metadata        Json?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  clientId String? @db.Uuid
+  client   Client? @relation(fields: [clientId], references: [id], onDelete: SetNull)
+
+  eventId String? @db.Uuid
+  event   Event?  @relation(fields: [eventId], references: [id], onDelete: SetNull)
+
+  menu     Menu?     @relation(fields: [menuId], references: [id], onDelete: SetNull)
+  invoices Invoice[]
+
+  @@index([number])
+  @@index([status])
+  @@index([date])
+}
+
+model Invoice {
+  id            String        @id @default(uuid()) @db.Uuid
+  number        String        @unique
+  issueDate     DateTime
+  dueDate       DateTime?
+  status        InvoiceStatus @default(UNPAID)
+  subtotal      Decimal?      @db.Decimal(14, 2)
+  taxTotal      Decimal?      @db.Decimal(14, 2)
+  total         Decimal?      @db.Decimal(14, 2)
+  paidAt        DateTime?
+  paymentMethod String?
+  paymentNote   String?
+  metadata      Json?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  eventId String? @db.Uuid
+  event   Event?  @relation(fields: [eventId], references: [id], onDelete: SetNull)
+
+  offerId String? @db.Uuid
+  offer   Offer?  @relation(fields: [offerId], references: [id], onDelete: SetNull)
+
+  mealCompanyId String?      @db.Uuid
+  mealCompany   MealCompany? @relation(fields: [mealCompanyId], references: [id], onDelete: SetNull)
+
+  @@index([number])
+  @@index([status])
+}
+
+model ItemGroup {
+  id         String   @id @default(uuid()) @db.Uuid
+  name       String   @unique
+  sortOrder  Int      @default(0)
+  isEditable Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  items Item[]
+}
+
+model Item {
+  id                  String       @id @default(uuid()) @db.Uuid
+  code                String       @unique
+  name                String
+  unit                String
+  purchasePrice       Decimal      @default(0) @db.Decimal(14, 2)
+  taxRate             Decimal      @default(0) @db.Decimal(5, 2)
+  currentStock        Decimal      @default(0) @db.Decimal(14, 3)
+  minimumStock        Decimal      @default(0) @db.Decimal(14, 3)
+  preferredSupplierId String?      @db.Uuid
+  note                String?
+  status              RecordStatus @default(ACTIVE)
+  metadata            Json?
+  createdAt           DateTime     @default(now())
+  updatedAt           DateTime     @updatedAt
+
+  groupId String?    @db.Uuid
+  group   ItemGroup? @relation(fields: [groupId], references: [id], onDelete: SetNull)
+
+  preferredSupplier Supplier?          @relation("PreferredSupplierItems", fields: [preferredSupplierId], references: [id], onDelete: SetNull)
+  recipeIngredients RecipeIngredient[]
+  procurementItems  ProcurementItem[]
+  inventoryItems    InventoryItem[]
+
+  @@index([name])
+  @@index([status])
+}
+
+model Supplier {
+  id            String       @id @default(uuid()) @db.Uuid
+  code          String       @unique
+  name          String
+  city          String
+  contactPerson String?
+  phone         String?
+  email         String?
+  address       String?
+  postalCode    String?
+  jib           String?
+  pdvNumber     String?
+  accountNumber String?
+  bankName      String?
+  website       String?
+  note          String?
+  status        RecordStatus @default(ACTIVE)
+  metadata      Json?
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  preferredByItems Item[]        @relation("PreferredSupplierItems")
+  procurements     Procurement[]
+
+  @@index([name])
+  @@index([status])
+  @@index([city])
+}
+
+model EmployeePosition {
+  id         String   @id @default(uuid()) @db.Uuid
+  name       String   @unique
+  sortOrder  Int      @default(0)
+  isEditable Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  employees Employee[]
+}
+
+model Employee {
+  id             String                 @id @default(uuid()) @db.Uuid
+  code           String                 @unique
+  firstName      String
+  lastName       String
+  employmentType EmployeeEmploymentType
+  phone          String?
+  email          String?
+  birthDate      DateTime?
+  address        String?
+  city           String?
+  jmbg           String?
+  idCardNumber   String?
+  accountNumber  String?
+  bankName       String?
+  hireDate       DateTime?
+  hourlyRate     Decimal?               @db.Decimal(14, 2)
+  dailyRate      Decimal?               @db.Decimal(14, 2)
+  monthlySalary  Decimal?               @db.Decimal(14, 2)
+  note           String?
+  status         RecordStatus           @default(ACTIVE)
+  metadata       Json?
+  createdAt      DateTime               @default(now())
+  updatedAt      DateTime               @updatedAt
+
+  positionId String?           @db.Uuid
+  position   EmployeePosition? @relation(fields: [positionId], references: [id], onDelete: SetNull)
+
+  events EventEmployee[]
+
+  @@index([firstName, lastName])
+  @@index([status])
+}
+
+model EventEmployee {
+  id        String   @id @default(uuid()) @db.Uuid
+  role      String?
+  createdAt DateTime @default(now())
+
+  eventId    String @db.Uuid
+  employeeId String @db.Uuid
+
+  event    Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  employee Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, employeeId])
+  @@index([employeeId])
+}
+
+model Recipe {
+  id        String   @id @default(uuid()) @db.Uuid
+  code      String   @unique
+  name      String
+  category  String?
+  unit      String?
+  yield     Decimal? @db.Decimal(14, 3)
+  purpose   String?
+  notes     String?
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  ingredients RecipeIngredient[]
+  menuItems   MenuRecipe[]
+  productionLines ProductionPlanLine[]
+
+  @@index([name])
+}
+
+model RecipeIngredient {
+  id            String   @id @default(uuid()) @db.Uuid
+  quantity      Decimal  @default(0) @db.Decimal(14, 3)
+  unit          String
+  purchasePrice Decimal? @db.Decimal(14, 2)
+  metadata      Json?
+
+  recipeId String @db.Uuid
+  itemId   String @db.Uuid
+
+  recipe Recipe @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+  item   Item   @relation(fields: [itemId], references: [id], onDelete: Restrict)
+
+  @@unique([recipeId, itemId])
+}
+
+model MealCompany {
+  id                  String       @id @default(uuid()) @db.Uuid
+  code                String       @unique
+  name                String
+  contactPerson       String?
+  phone               String?
+  email               String?
+  city                String?
+  address             String?
+  postalCode          String?
+  deliveryAddress     String?
+  jib                 String?
+  pib                 String?
+  status              RecordStatus @default(ACTIVE)
+  mealPrice           Decimal?     @db.Decimal(14, 2)
+  activeEmployees     Int          @default(0)
+  outstandingBalance  Decimal?     @db.Decimal(14, 2)
+  deliveryTime        String?
+  deliveryNotes       String?
+  paymentTerms        String?
+  paymentMethod       String?
+  vatIncluded         Boolean      @default(false)
+  cooperationStatus   String?
+  orderMode           String?
+  workingDays         Json?
+  totalDeliveredMeals Int          @default(0)
+  totalRevenue        Decimal?     @db.Decimal(14, 2)
+  averageDailyMeals   Int          @default(0)
+  overdueInvoices     Int          @default(0)
+  notes               String?
+  metadata            Json?
+  createdAt           DateTime     @default(now())
+  updatedAt           DateTime     @updatedAt
+
+  invoices Invoice[]
+
+  @@index([name])
+  @@index([status])
+}
+
+model Menu {
+  id             String       @id @default(uuid()) @db.Uuid
+  code           String       @unique
+  name           String
+  type           String?
+  status         RecordStatus @default(ACTIVE)
+  pricePerPerson Decimal?     @db.Decimal(14, 2)
+  minimumGuests  Int          @default(0)
+  defaultGuests  Int          @default(0)
+  metadata       Json?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  menuRecipes MenuRecipe[]
+  offers      Offer[]
+  eventMenus  EventMenu[]
+  productionLineMenus ProductionPlanLineMenu[]
+
+  @@index([name])
+}
+
+model MenuRecipe {
+  id               String  @id @default(uuid()) @db.Uuid
+  servingsPerGuest Decimal @default(1) @db.Decimal(10, 3)
+  displayOrder     Int     @default(0)
+
+  menuId   String @db.Uuid
+  recipeId String @db.Uuid
+
+  menu   Menu   @relation(fields: [menuId], references: [id], onDelete: Cascade)
+  recipe Recipe @relation(fields: [recipeId], references: [id], onDelete: Restrict)
+
+  @@unique([menuId, recipeId])
+}
+
+model ProductionPlan {
+  id        String   @id @default(uuid()) @db.Uuid
+  number    String   @unique
+  status    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  eventId String @unique @db.Uuid
+  event   Event  @relation(fields: [eventId], references: [id], onDelete: Restrict)
+
+  lines ProductionPlanLine[]
+  procurements Procurement[]
+
+  @@index([status])
+  @@index([createdAt])
+}
+
+model ProductionPlanLine {
+  id               String   @id @default(uuid()) @db.Uuid
+  requiredQuantity Decimal  @default(0) @db.Decimal(14, 3)
+  unit             String
+  foodCost         Decimal  @default(0) @db.Decimal(14, 2)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  productionPlanId String @db.Uuid
+  recipeId         String @db.Uuid
+
+  productionPlan ProductionPlan @relation(fields: [productionPlanId], references: [id], onDelete: Cascade)
+  recipe         Recipe          @relation(fields: [recipeId], references: [id], onDelete: Restrict)
+
+  menuSources ProductionPlanLineMenu[]
+
+  @@unique([productionPlanId, recipeId])
+  @@index([recipeId])
+}
+
+model ProductionPlanLineMenu {
+  id               String   @id @default(uuid()) @db.Uuid
+  menuCode         String
+  menuName         String
+  menuType         String?
+  guestCount       Int      @default(0)
+  requiredQuantity Decimal  @default(0) @db.Decimal(14, 3)
+  createdAt        DateTime @default(now())
+
+  productionPlanLineId String @db.Uuid
+  menuId               String? @db.Uuid
+
+  productionPlanLine ProductionPlanLine @relation(fields: [productionPlanLineId], references: [id], onDelete: Cascade)
+  menu               Menu?              @relation(fields: [menuId], references: [id], onDelete: SetNull)
+
+  @@index([productionPlanLineId])
+  @@index([menuId])
+}
+
+model Procurement {
+  id             String            @id @default(uuid()) @db.Uuid
+  number         String            @unique
+  date           DateTime
+  documentNumber String?
+  note           String?
+  totalAmount    Decimal           @default(0) @db.Decimal(14, 2)
+  status         ProcurementStatus @default(CREATED)
+  metadata       Json?
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+
+  supplierId String?   @db.Uuid
+  supplier   Supplier? @relation(fields: [supplierId], references: [id], onDelete: SetNull)
+
+  productionPlanId String?         @db.Uuid
+  productionPlan   ProductionPlan? @relation(fields: [productionPlanId], references: [id], onDelete: SetNull)
+
+  items ProcurementItem[]
+
+  @@index([number])
+  @@index([date])
+  @@index([productionPlanId])
+}
+
+model ProcurementItem {
+  id        String  @id @default(uuid()) @db.Uuid
+  quantity  Decimal @default(0) @db.Decimal(14, 3)
+  unit      String
+  unitPrice Decimal @default(0) @db.Decimal(14, 2)
+  total     Decimal @default(0) @db.Decimal(14, 2)
+  metadata  Json?
+
+  procurementId String @db.Uuid
+  itemId        String @db.Uuid
+
+  procurement Procurement @relation(fields: [procurementId], references: [id], onDelete: Cascade)
+  item        Item        @relation(fields: [itemId], references: [id], onDelete: Restrict)
+
+  @@index([itemId])
+}
+
+model InventoryItem {
+  id                String   @id @default(uuid()) @db.Uuid
+  code              String   @unique
+  name              String
+  category          String?
+  totalQuantity     Decimal  @default(0) @db.Decimal(14, 3)
+  availableQuantity Decimal  @default(0) @db.Decimal(14, 3)
+  reservedQuantity  Decimal  @default(0) @db.Decimal(14, 3)
+  unit              String
+  location          String?
+  note              String?
+  status            String?
+  metadata          Json?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  itemId String? @db.Uuid
+  item   Item?   @relation(fields: [itemId], references: [id], onDelete: SetNull)
+
+  movements InventoryMovement[]
+
+  @@index([name])
+}
+
+model InventoryMovement {
+  id            String                @id @default(uuid()) @db.Uuid
+  type          InventoryMovementType
+  quantity      Decimal               @default(0) @db.Decimal(14, 3)
+  note          String?
+  referenceType String?
+  referenceId   String?
+  createdAt     DateTime              @default(now())
+
+  inventoryItemId String        @db.Uuid
+  inventoryItem   InventoryItem @relation(fields: [inventoryItemId], references: [id], onDelete: Cascade)
+
+  @@index([referenceType, referenceId])
+}
+
+model IncomingDocument {
+  id           String   @id @default(uuid()) @db.Uuid
+  number       String   @unique
+  documentType String
+  issueDate    DateTime
+  supplierName String?
+  totalAmount  Decimal? @db.Decimal(14, 2)
+  currency     String   @default("KM")
+  storagePath  String?
+  metadata     Json?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}

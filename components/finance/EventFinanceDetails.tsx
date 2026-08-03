@@ -5,7 +5,8 @@ import {
 } from "lucide-react";
 import { FinanceMetricCard } from "./FinanceMetricCard";
 import { FinanceStatusBadge } from "./FinanceStatusBadge";
-import { formatMoney, formatShortDate } from "./labels";
+import { formatShortDate } from "./labels";
+import { formatCurrency } from "@/lib/format-currency";
 import { totalCosts } from "./FinanceOverview";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -16,14 +17,14 @@ export function EventFinanceDetails({ event }: { event: FinanceEvent }) {
   const remaining = Math.max(0, event.revenue - event.advancePaid);
   const profit = event.revenue - costs;
   const cards = [
-    { label: "Prihod", value: formatMoney(event.revenue), detail: "Ugovorena vrednost događaja", icon: Banknote, tone: "violet" as const },
-    { label: "Avans", value: formatMoney(event.advancePaid), detail: "Do sada evidentirane uplate", icon: HandCoins, tone: "green" as const },
-    { label: "Preostalo za naplatu", value: formatMoney(remaining), detail: "Planirano za narednu naplatu", icon: ReceiptText, tone: "rose" as const },
-    { label: "Troškovi hrane", value: formatMoney(event.foodCost), detail: "Privremena procena namirnica", icon: CircleDollarSign, tone: "orange" as const },
-    { label: "Troškovi pića", value: formatMoney(event.drinkCost), detail: "Alkoholno i bezalkoholno piće", icon: Beer, tone: "blue" as const },
-    { label: "Troškovi osoblja", value: formatMoney(event.staffCost), detail: "Operativna ekipa događaja", icon: Users, tone: "slate" as const },
-    { label: "Ostali troškovi", value: formatMoney(event.otherCosts), detail: "Transport, najam i dodatne stavke", icon: ReceiptText, tone: "orange" as const },
-    { label: "Procenjeni profit", value: formatMoney(profit), detail: "Prihod umanjen za probne troškove", icon: TrendingUp, tone: "green" as const },
+    { label: "Prihod", value: formatCurrency(event.revenue), detail: "Ugovorena vrednost događaja", icon: Banknote, tone: "violet" as const },
+    { label: "Avans", value: formatCurrency(event.advancePaid), detail: "Do sada evidentirane uplate", icon: HandCoins, tone: "green" as const },
+    { label: "Preostalo za naplatu", value: formatCurrency(remaining), detail: "Planirano za narednu naplatu", icon: ReceiptText, tone: "rose" as const },
+    { label: "Troškovi hrane", value: formatCurrency(event.foodCost), detail: "Privremena procena namirnica", icon: CircleDollarSign, tone: "orange" as const },
+    { label: "Troškovi pića", value: formatCurrency(event.drinkCost), detail: "Alkoholno i bezalkoholno piće", icon: Beer, tone: "blue" as const },
+    { label: "Troškovi osoblja", value: formatCurrency(event.staffCost), detail: "Operativna ekipa događaja", icon: Users, tone: "slate" as const },
+    { label: "Ostali troškovi", value: formatCurrency(event.otherCosts), detail: "Transport, najam i dodatne stavke", icon: ReceiptText, tone: "orange" as const },
+    { label: "Procenjeni profit", value: formatCurrency(profit), detail: "Prihod umanjen za probne troškove", icon: TrendingUp, tone: "green" as const },
   ];
 
   return (
@@ -47,7 +48,7 @@ export function EventFinanceDetails({ event }: { event: FinanceEvent }) {
         <CardContent className="p-7">
           <div className="flex items-center gap-3"><span className="flex size-10 items-center justify-center rounded-xl bg-violet-100 text-violet-700"><CircleDollarSign className="size-5" /></span><div><h2 className="font-semibold text-slate-950">Operativni finansijski pregled</h2><p className="mt-1 text-xs text-slate-500">Privremeni podaci bez računovodstvene obrade</p></div></div>
           <div className="mt-6 grid gap-3 sm:grid-cols-3">
-            <Breakdown label="Ukupni troškovi" value={formatMoney(costs)} />
+            <Breakdown label="Ukupni troškovi" value={formatCurrency(costs)} />
             <Breakdown label="Udeo troškova" value={`${Math.round((costs / event.revenue) * 100)}%`} />
             <Breakdown label="Procenjena marža" value={`${Math.round((profit / event.revenue) * 100)}%`} />
           </div>

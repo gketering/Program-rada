@@ -1,4 +1,4 @@
-import { readFile } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 import path from "node:path";
 
 const supportedWeights = new Set(["400", "700"]);
@@ -11,14 +11,29 @@ export async function GET(request: Request) {
   if (!supportedWeights.has(weight)) return new Response("Nepodržana debljina fonta.", { status: 400 });
   if (!supportedStyles.has(style)) return new Response("Nepodržan stil fonta.", { status: 400 });
 
-  const fontPath = path.join(
-    process.cwd(),
-    "node_modules",
-    "@fontsource",
-    "roboto",
-    "files",
-    `roboto-latin-ext-${weight}-${style}.woff`,
-  );
+  const fontPaths = [
+    path.join(process.cwd(), "node_modules", "@fontsource", "roboto", "files", `roboto-latin-${weight}-${style}.woff`),
+    path.join(process.cwd(), "node_modules", "@fontsource", "roboto", "files", `roboto-latin-ext-${weight}-${style}.woff`),
+  ];
+
+  let fontPath: string | null = null;
+  for (const candidatePath of fontPaths) {
+    try {
+      await access(candidatePath);
+      fontPath = candidatePath;
+      break;
+    } catch {
+      // Try the next candidate.
+    }
+  }
+
+  if (!fontPath) {
+    if (process.env.NODE_ENV === "development") {
+      console.error("PDF font nije moguće učitati. Nije pronađen nijedan kandidat.", { weight, style, fontPaths });
+    }
+    return new Response("PDF font nije dostupan.", { status: 500 });
+  }
+
   try {
     const font = await readFile(fontPath);
     return new Response(font, {

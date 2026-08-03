@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   AlertCircle,
   ArrowRight,
@@ -31,9 +31,7 @@ const focusItems = [
 ];
 
 export default function Home() {
-  const [events, setEvents] = useState<CateringEvent[]>([]);
-
-  useEffect(() => setEvents(getEvents()), []);
+  const [events] = useState<CateringEvent[]>(() => getEvents());
 
   const sortedEvents = useMemo(() => [...events].sort((a, b) => a.date.localeCompare(b.date)), [events]);
   const upcomingEvents = sortedEvents.slice(0, 4);

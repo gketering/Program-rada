@@ -13,9 +13,6 @@ export const paymentMethodLabels: Record<PaymentMethod, string> = {
   Card: "Kartica",
 };
 
-export function formatMoney(value: number) {
-  return `${value.toLocaleString("sr-Latn-RS")} KM`;
-}
 
 export function formatShortDate(value: string) {
   const [year, month, day] = value.split("-");

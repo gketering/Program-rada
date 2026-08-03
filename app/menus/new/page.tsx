@@ -1,7 +1,17 @@
 import { AppShell } from "@/components/layout/app-shell";
-import { NewMenuWorkspace } from "@/components/menus/NewMenuWorkspace";
-import { dishes } from "@/data/dishes";
+import { MenuWorkspace } from "@/components/menus/MenuWorkspace";
+import { menusRepository } from "@/lib/db/repositories/menus-repository";
 
-export default function NewMenuPage() {
-  return <AppShell><NewMenuWorkspace recipeLibrary={dishes} /></AppShell>;
+export default async function NewMenuPage() {
+  const recipeOptions = await menusRepository.listRecipeOptions();
+
+  return (
+    <AppShell>
+      <MenuWorkspace
+        title="Novi meni"
+        subtitle="Sastavite prodajni meni od postojećih receptura i automatski pratite trošak i maržu."
+        recipeOptions={recipeOptions}
+      />
+    </AppShell>
+  );
 }

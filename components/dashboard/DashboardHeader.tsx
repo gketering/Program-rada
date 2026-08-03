@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 
 export function DashboardHeader({ currentDate }: { currentDate: string }) {
   return (
-    <header className="flex items-start justify-between gap-6">
+    <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
       <div>
         <h1 className="text-[28px] font-semibold tracking-[-0.035em] text-slate-950 sm:text-[32px]">
           Dobrodošao, Aleksa <span aria-hidden>👋</span>
@@ -14,7 +14,7 @@ export function DashboardHeader({ currentDate }: { currentDate: string }) {
       <Button
         nativeButton={false}
         render={<Link href="/events/new" />}
-        className="h-12 rounded-xl bg-slate-950 px-5 text-sm text-white hover:bg-slate-800"
+        className="h-12 w-full rounded-xl bg-slate-950 px-5 text-sm text-white hover:bg-slate-800 sm:w-auto"
       >
         <Plus className="size-5" />
         Novi događaj

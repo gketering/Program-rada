@@ -35,17 +35,17 @@ export function DashboardStats({
   ];
 
   return (
-    <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+    <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       {stats.map(({ title, value, subtitle, icon: Icon, colors }) => (
         <Card key={title} className="min-h-40 rounded-[18px] py-0 shadow-none ring-slate-200">
-          <CardContent className="flex h-full items-center gap-5 p-5">
-            <span className={`flex size-[72px] shrink-0 items-center justify-center rounded-full ${colors}`}>
-              <Icon className="size-8" strokeWidth={1.8} />
+          <CardContent className="flex h-full items-center gap-4 p-4 sm:gap-5 sm:p-5">
+            <span className={`flex size-14 shrink-0 items-center justify-center rounded-full sm:size-[72px] ${colors}`}>
+              <Icon className="size-6 sm:size-8" strokeWidth={1.8} />
             </span>
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-medium text-slate-700">{title}</p>
-              <p className="mt-2 text-[34px] font-semibold leading-none tracking-[-0.045em] text-slate-950">{value}</p>
-              <div className="mt-5 flex items-center justify-between gap-2">
+              <p className="mt-2 text-[30px] font-semibold leading-none tracking-[-0.045em] text-slate-950 sm:text-[34px]">{value}</p>
+              <div className="mt-4 flex items-center justify-between gap-2 sm:mt-5">
                 <p className="truncate text-xs text-slate-500">{subtitle}</p>
                 <ChevronRight className={`size-4 ${colors.split(" ")[1]}`} />
               </div>
