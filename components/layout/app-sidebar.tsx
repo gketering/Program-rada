@@ -67,10 +67,10 @@ export function AppSidebar() {
   const { isMobile, openMobile, setOpenMobile } = useSidebar();
 
   useEffect(() => {
-    if (isMobile && openMobile) {
+    if (isMobile) {
       setOpenMobile(false);
     }
-  }, [isMobile, openMobile, pathname, setOpenMobile]);
+  }, [isMobile, pathname, setOpenMobile]);
 
   return (
     <Sidebar collapsible="offcanvas" className="border-r border-slate-800 bg-slate-950">
