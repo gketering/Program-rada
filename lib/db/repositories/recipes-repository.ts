@@ -68,6 +68,14 @@ function normalizeMoney(value: Prisma.Decimal | number | null | undefined) {
   return Number(new Prisma.Decimal(value ?? 0).toFixed(2));
 }
 
+function normalizeUnitPrice(value: Prisma.Decimal | number | null | undefined) {
+  return Number(new Prisma.Decimal(value ?? 0).toFixed(6));
+}
+
+function normalizeQuantity(value: Prisma.Decimal | number | null | undefined) {
+  return Number(new Prisma.Decimal(value ?? 0).toFixed(3));
+}
+
 function toIsoDate(value: Date) {
   return value.toISOString();
 }
@@ -85,8 +93,8 @@ function toRecipeCategory(value: string | null | undefined): RecipeCategory {
 }
 
 function mapIngredient(ingredient: PrismaRecipeIngredient & { item: { code: string; name: string } }): RecipeIngredientRecord {
-  const purchasePrice = normalizeMoney(ingredient.purchasePrice);
-  const quantity = normalizeMoney(ingredient.quantity);
+  const purchasePrice = normalizeUnitPrice(ingredient.purchasePrice);
+  const quantity = normalizeQuantity(ingredient.quantity);
   const cost = normalizeMoney(new Prisma.Decimal(quantity).mul(purchasePrice));
 
   return {
@@ -168,7 +176,7 @@ async function hydrateIngredientRows(
       itemId: item.id,
       quantity: ingredient.quantity,
       unit: item.unit,
-      purchasePrice: normalizeMoney(item.purchasePrice),
+      purchasePrice: normalizeUnitPrice(item.purchasePrice),
     };
   });
 }
@@ -247,7 +255,7 @@ export const recipesRepository = {
         code: item.code,
         name: item.name,
         unit: item.unit,
-        purchasePrice: normalizeMoney(item.purchasePrice),
+        purchasePrice: normalizeUnitPrice(item.purchasePrice),
       })),
     };
   },

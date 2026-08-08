@@ -6,6 +6,11 @@ export type UpsertItemInput = {
   code: string;
   name: string;
   unit: string;
+  packageQuantity?: number;
+  packageUnit?: string;
+  packagePrice?: number;
+  netQuantity?: number | null;
+  netUnit?: string | null;
   groupId?: string | null;
   purchasePrice: number;
   taxRate: number;
@@ -37,6 +42,10 @@ export const itemsRepository = {
     });
   },
   async upsert(input: UpsertItemInput) {
+    const packageQuantity = input.packageQuantity ?? 1;
+    const packageUnit = input.packageUnit ?? input.unit;
+    const packagePrice = input.packagePrice ?? input.purchasePrice;
+
     if (input.id) {
       return prisma.item.update({
         where: { id: input.id },
@@ -44,6 +53,11 @@ export const itemsRepository = {
           code: input.code,
           name: input.name,
           unit: input.unit,
+          packageQuantity,
+          packageUnit,
+          packagePrice,
+          netQuantity: input.netQuantity ?? null,
+          netUnit: input.netUnit ?? null,
           groupId: input.groupId ?? null,
           purchasePrice: input.purchasePrice,
           taxRate: input.taxRate,
@@ -62,6 +76,11 @@ export const itemsRepository = {
         code: input.code,
         name: input.name,
         unit: input.unit,
+        packageQuantity,
+        packageUnit,
+        packagePrice,
+        netQuantity: input.netQuantity ?? null,
+        netUnit: input.netUnit ?? null,
         groupId: input.groupId ?? null,
         purchasePrice: input.purchasePrice,
         taxRate: input.taxRate,

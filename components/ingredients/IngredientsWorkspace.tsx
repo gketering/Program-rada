@@ -10,6 +10,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { formatCurrency } from "@/lib/format-currency";
+import { BASE_UNITS, calculateItemPricing, formatUnitLabel } from "@/lib/item-packaging";
 import type { Ingredient, IngredientGroup, IngredientStatus } from "@/types/ingredients";
 
 type IngredientsWorkspaceProps = {
@@ -21,7 +22,11 @@ type FormState = {
   name: string;
   groupId: string;
   unit: string;
-  purchasePrice: string;
+  packageQuantity: string;
+  packageUnit: string;
+  packagePrice: string;
+  netQuantity: string;
+  netUnit: string;
   taxRate: string;
   minimumStock: string;
   preferredSupplier: string;
@@ -35,15 +40,25 @@ type ActionResult = {
   fieldErrors?: Record<string, string>;
 };
 
-const units = ["kg", "g", "l", "ml", "kom", "pak", "vez", "flaša", "tegla", "kutija", "vreća"];
+const units = [...BASE_UNITS];
 const statusOptions: Array<IngredientStatus | "Svi"> = ["Svi", "Aktivan", "Neaktivan"];
+
+function formatUnitPrice(value: number, unit: string) {
+  const safe = Number.isFinite(value) ? value : 0;
+  const fixed = safe.toFixed(6).replace(/\.?0+$/, "");
+  return `${fixed} KM/${formatUnitLabel(unit)}`;
+}
 
 function emptyForm(): FormState {
   return {
     name: "",
     groupId: "",
     unit: "",
-    purchasePrice: "",
+    packageQuantity: "",
+    packageUnit: "",
+    packagePrice: "",
+    netQuantity: "",
+    netUnit: "",
     taxRate: "",
     minimumStock: "",
     preferredSupplier: "",
@@ -82,6 +97,21 @@ export function IngredientsWorkspace({ items, groups }: IngredientsWorkspaceProp
     groups: groups.length,
   }), [groups.length, items]);
 
+  const calculatedPricing = useMemo(() => {
+    const packageQuantity = Number(form.packageQuantity);
+    const packagePrice = Number(form.packagePrice);
+    const netQuantity = form.netQuantity.trim() ? Number(form.netQuantity) : null;
+
+    return calculateItemPricing({
+      baseUnit: form.unit,
+      packageQuantity,
+      packageUnit: form.packageUnit,
+      packagePrice,
+      netQuantity,
+      netUnit: form.netUnit.trim() ? form.netUnit : null,
+    });
+  }, [form.netQuantity, form.netUnit, form.packagePrice, form.packageQuantity, form.packageUnit, form.unit]);
+
   function resetForm() {
     setForm(emptyForm());
     setEditingId(null);
@@ -94,12 +124,20 @@ export function IngredientsWorkspace({ items, groups }: IngredientsWorkspaceProp
   }
 
   function openEdit(item: Ingredient) {
+    const normalizedUnit = item.unit === "kom" ? "pcs" : item.unit;
+    const normalizedPackageUnit = item.packageUnit === "kom" ? "pcs" : item.packageUnit;
+    const normalizedNetUnit = item.netUnit === "kom" ? "pcs" : item.netUnit;
+
     setEditingId(item.id);
     setForm({
       name: item.name,
       groupId: item.groupId ?? "",
-      unit: item.unit,
-      purchasePrice: String(item.purchasePrice),
+      unit: normalizedUnit,
+      packageQuantity: String(item.packageQuantity),
+      packageUnit: normalizedPackageUnit,
+      packagePrice: String(item.packagePrice),
+      netQuantity: item.netQuantity == null ? "" : String(item.netQuantity),
+      netUnit: normalizedNetUnit ?? "",
       taxRate: String(item.taxRate),
       minimumStock: String(item.minimumStock),
       preferredSupplier: item.preferredSupplier,
@@ -114,14 +152,21 @@ export function IngredientsWorkspace({ items, groups }: IngredientsWorkspaceProp
     if (!form.name.trim()) return "Naziv artikla je obavezan.";
     if (!form.groupId.trim()) return "Grupa artikla je obavezna.";
     if (!form.unit.trim()) return "Jedinica mjere je obavezna.";
+    if (!form.packageUnit.trim()) return "Jedinica pakovanja je obavezna.";
 
-    const purchasePrice = Number(form.purchasePrice);
+    const packageQuantity = Number(form.packageQuantity);
+    const packagePrice = Number(form.packagePrice);
+    const netQuantity = form.netQuantity.trim() ? Number(form.netQuantity) : null;
     const taxRate = Number(form.taxRate);
     const minimumStock = Number(form.minimumStock);
 
-    if (Number.isNaN(purchasePrice) || purchasePrice < 0) return "Nabavna cijena ne smije biti negativna.";
+    if (Number.isNaN(packageQuantity) || packageQuantity <= 0) return "Količina pakovanja mora biti veća od 0.";
+    if (Number.isNaN(packagePrice) || packagePrice < 0) return "Nabavna cijena pakovanja ne smije biti negativna.";
+    if (netQuantity != null && (Number.isNaN(netQuantity) || netQuantity <= 0)) return "Neto količina mora biti veća od 0.";
+    if (netQuantity != null && !form.netUnit.trim()) return "Odaberite jedinicu za neto količinu.";
     if (Number.isNaN(taxRate) || taxRate < 0 || taxRate > 100) return "PDV mora biti broj između 0 i 100.";
     if (Number.isNaN(minimumStock) || minimumStock < 0) return "Minimalna zaliha ne smije biti negativna.";
+    if (!calculatedPricing) return "Nije moguće izračunati cijenu po baznoj jedinici. Provjerite jedinice i količine.";
 
     return null;
   }
@@ -153,7 +198,11 @@ export function IngredientsWorkspace({ items, groups }: IngredientsWorkspaceProp
       name: form.name.trim(),
       groupId: form.groupId.trim(),
       unit: form.unit.trim(),
-      purchasePrice: Number(form.purchasePrice || 0),
+      packageQuantity: Number(form.packageQuantity || 0),
+      packageUnit: form.packageUnit.trim(),
+      packagePrice: Number(form.packagePrice || 0),
+      netQuantity: form.netQuantity.trim() ? Number(form.netQuantity) : null,
+      netUnit: form.netQuantity.trim() ? form.netUnit.trim() : null,
       taxRate: Number(form.taxRate || 0),
       minimumStock: Number(form.minimumStock || 0),
       preferredSupplier: form.preferredSupplier.trim(),
@@ -244,8 +293,10 @@ export function IngredientsWorkspace({ items, groups }: IngredientsWorkspaceProp
                 </div>
                 <div className="mt-3 space-y-1 text-sm text-slate-700">
                   <p>Grupa: {item.group}</p>
-                  <p>Jedinica: {item.unit}</p>
-                  <p>Nabavna cijena: {formatCurrency(item.purchasePrice)}</p>
+                  <p>Bazna jedinica: {formatUnitLabel(item.unit)}</p>
+                  <p>Pakovanje: {item.packageQuantity} {formatUnitLabel(item.packageUnit)}</p>
+                  <p>Cijena pakovanja: {formatCurrency(item.packagePrice)}</p>
+                  <p>Cijena po baznoj jedinici: {formatUnitPrice(item.purchasePrice, item.unit)}</p>
                   <p>PDV: {item.taxRate}%</p>
                 </div>
                 <div className="mt-4 grid grid-cols-1 gap-2">
@@ -267,8 +318,10 @@ export function IngredientsWorkspace({ items, groups }: IngredientsWorkspaceProp
                     <th className="px-4 py-3 text-left font-semibold text-slate-600">Šifra</th>
                     <th className="px-4 py-3 text-left font-semibold text-slate-600">Naziv artikla</th>
                     <th className="px-4 py-3 text-left font-semibold text-slate-600">Grupa</th>
-                    <th className="px-4 py-3 text-left font-semibold text-slate-600">Jedinica mjere</th>
-                    <th className="px-4 py-3 text-left font-semibold text-slate-600">Nabavna cijena</th>
+                    <th className="px-4 py-3 text-left font-semibold text-slate-600">Bazna jedinica</th>
+                    <th className="px-4 py-3 text-left font-semibold text-slate-600">Pakovanje</th>
+                    <th className="px-4 py-3 text-left font-semibold text-slate-600">Cijena pakovanja</th>
+                    <th className="px-4 py-3 text-left font-semibold text-slate-600">Cijena po baznoj jedinici</th>
                     <th className="px-4 py-3 text-left font-semibold text-slate-600">PDV</th>
                     <th className="px-4 py-3 text-left font-semibold text-slate-600">Status</th>
                     <th className="px-4 py-3 text-left font-semibold text-slate-600">Akcije</th>
@@ -280,8 +333,10 @@ export function IngredientsWorkspace({ items, groups }: IngredientsWorkspaceProp
                       <td className="px-4 py-3 font-semibold text-slate-900">{item.code}</td>
                       <td className="px-4 py-3 text-slate-700">{item.name}</td>
                       <td className="px-4 py-3 text-slate-700">{item.group}</td>
-                      <td className="px-4 py-3 text-slate-700">{item.unit}</td>
-                      <td className="px-4 py-3 text-slate-700">{formatCurrency(item.purchasePrice)}</td>
+                      <td className="px-4 py-3 text-slate-700">{formatUnitLabel(item.unit)}</td>
+                      <td className="px-4 py-3 text-slate-700">{item.packageQuantity} {formatUnitLabel(item.packageUnit)}</td>
+                      <td className="px-4 py-3 text-slate-700">{formatCurrency(item.packagePrice)}</td>
+                      <td className="px-4 py-3 text-slate-700">{formatUnitPrice(item.purchasePrice, item.unit)}</td>
                       <td className="px-4 py-3 text-slate-700">{item.taxRate}%</td>
                       <td className="px-4 py-3"><Badge variant="secondary" className={item.status === "Aktivan" ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-700"}>{item.status}</Badge></td>
                       <td className="px-4 py-3">
@@ -314,8 +369,13 @@ export function IngredientsWorkspace({ items, groups }: IngredientsWorkspaceProp
             <div className="grid gap-4 lg:grid-cols-2">
               <label className="space-y-2 text-sm font-medium text-slate-700"><span>Naziv artikla</span><Input value={form.name} onChange={(event) => setForm((current) => ({ ...current, name: event.target.value }))} className="h-10 rounded-xl border-slate-200 bg-white" /></label>
               <label className="space-y-2 text-sm font-medium text-slate-700"><span>Grupa</span><select value={form.groupId} onChange={(event) => setForm((current) => ({ ...current, groupId: event.target.value }))} className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm"><option value="">Odaberite grupu</option>{groups.map((group) => <option key={group.id} value={group.id}>{group.name}</option>)}</select></label>
-              <label className="space-y-2 text-sm font-medium text-slate-700"><span>Jedinica mjere</span><select value={form.unit} onChange={(event) => setForm((current) => ({ ...current, unit: event.target.value }))} className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm"><option value="">Odaberite jedinicu</option>{units.map((unit) => <option key={unit} value={unit}>{unit}</option>)}</select></label>
-              <label className="space-y-2 text-sm font-medium text-slate-700"><span>Nabavna cijena (KM)</span><Input type="number" min="0" step="0.01" value={form.purchasePrice} onChange={(event) => setForm((current) => ({ ...current, purchasePrice: event.target.value }))} className="h-10 rounded-xl border-slate-200 bg-white" /></label>
+              <label className="space-y-2 text-sm font-medium text-slate-700"><span>Bazna jedinica</span><select value={form.unit} onChange={(event) => setForm((current) => ({ ...current, unit: event.target.value }))} className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm"><option value="">Odaberite jedinicu</option>{units.map((unit) => <option key={unit} value={unit}>{formatUnitLabel(unit)}</option>)}</select></label>
+              <label className="space-y-2 text-sm font-medium text-slate-700"><span>Količina pakovanja</span><Input type="number" min="0" step="0.001" value={form.packageQuantity} onChange={(event) => setForm((current) => ({ ...current, packageQuantity: event.target.value }))} className="h-10 rounded-xl border-slate-200 bg-white" /></label>
+              <label className="space-y-2 text-sm font-medium text-slate-700"><span>Jedinica pakovanja</span><select value={form.packageUnit} onChange={(event) => setForm((current) => ({ ...current, packageUnit: event.target.value }))} className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm"><option value="">Odaberite jedinicu</option>{units.map((unit) => <option key={unit} value={unit}>{formatUnitLabel(unit)}</option>)}</select></label>
+              <label className="space-y-2 text-sm font-medium text-slate-700"><span>Cijena pakovanja (KM)</span><Input type="number" min="0" step="0.01" value={form.packagePrice} onChange={(event) => setForm((current) => ({ ...current, packagePrice: event.target.value }))} className="h-10 rounded-xl border-slate-200 bg-white" /></label>
+              <label className="space-y-2 text-sm font-medium text-slate-700"><span>Neto količina (opcionalno)</span><Input type="number" min="0" step="0.001" value={form.netQuantity} onChange={(event) => setForm((current) => ({ ...current, netQuantity: event.target.value }))} className="h-10 rounded-xl border-slate-200 bg-white" /></label>
+              <label className="space-y-2 text-sm font-medium text-slate-700"><span>Jedinica neto količine</span><select value={form.netUnit} onChange={(event) => setForm((current) => ({ ...current, netUnit: event.target.value }))} className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm"><option value="">Odaberite jedinicu</option>{units.map((unit) => <option key={unit} value={unit}>{formatUnitLabel(unit)}</option>)}</select></label>
+              <label className="space-y-2 text-sm font-medium text-slate-700"><span>Izračunata cijena po baznoj jedinici</span><Input readOnly value={calculatedPricing ? formatUnitPrice(calculatedPricing.purchasePricePerBaseUnit, calculatedPricing.baseUnit) : "Neispravan unos"} className="h-10 rounded-xl border-slate-200 bg-slate-50 text-slate-700" /></label>
               <label className="space-y-2 text-sm font-medium text-slate-700"><span>PDV (%)</span><Input type="number" min="0" max="100" step="0.01" value={form.taxRate} onChange={(event) => setForm((current) => ({ ...current, taxRate: event.target.value }))} className="h-10 rounded-xl border-slate-200 bg-white" /></label>
               <label className="space-y-2 text-sm font-medium text-slate-700"><span>Minimalna zaliha</span><Input type="number" min="0" step="1" value={form.minimumStock} onChange={(event) => setForm((current) => ({ ...current, minimumStock: event.target.value }))} className="h-10 rounded-xl border-slate-200 bg-white" /></label>
               <label className="space-y-2 text-sm font-medium text-slate-700"><span>Preferirani dobavljač</span><Input value={form.preferredSupplier} onChange={(event) => setForm((current) => ({ ...current, preferredSupplier: event.target.value }))} className="h-10 rounded-xl border-slate-200 bg-white" /></label>

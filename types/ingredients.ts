@@ -21,6 +21,11 @@ export type Ingredient = {
   groupId: string | null;
   group: string;
   unit: string;
+  packageQuantity: number;
+  packageUnit: string;
+  packagePrice: number;
+  netQuantity: number | null;
+  netUnit: string | null;
   purchasePrice: number;
   taxRate: number;
   minimumStock: number;

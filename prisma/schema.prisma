@@ -238,7 +238,12 @@ model Item {
   code                String       @unique
   name                String
   unit                String
-  purchasePrice       Decimal      @default(0) @db.Decimal(14, 2)
+  purchasePrice       Decimal      @default(0) @db.Decimal(14, 6)
+  packageQuantity     Decimal      @default(1) @db.Decimal(14, 3)
+  packageUnit         String
+  packagePrice        Decimal      @default(0) @db.Decimal(14, 2)
+  netQuantity         Decimal?     @db.Decimal(14, 3)
+  netUnit             String?
   taxRate             Decimal      @default(0) @db.Decimal(5, 2)
   currentStock        Decimal      @default(0) @db.Decimal(14, 3)
   minimumStock        Decimal      @default(0) @db.Decimal(14, 3)
@@ -374,7 +379,7 @@ model RecipeIngredient {
   id            String   @id @default(uuid()) @db.Uuid
   quantity      Decimal  @default(0) @db.Decimal(14, 3)
   unit          String
-  purchasePrice Decimal? @db.Decimal(14, 2)
+  purchasePrice Decimal? @db.Decimal(14, 6)
   metadata      Json?
 
   recipeId String @db.Uuid
@@ -546,7 +551,7 @@ model ProcurementItem {
   id        String  @id @default(uuid()) @db.Uuid
   quantity  Decimal @default(0) @db.Decimal(14, 3)
   unit      String
-  unitPrice Decimal @default(0) @db.Decimal(14, 2)
+  unitPrice Decimal @default(0) @db.Decimal(14, 6)
   total     Decimal @default(0) @db.Decimal(14, 2)
   metadata  Json?
 
