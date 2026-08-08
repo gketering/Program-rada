@@ -45,7 +45,7 @@ const createOfferSchema = z
     }
   });
 
-const updateOfferSchema = createOfferSchema.extend({
+const updateOfferSchema = createOfferSchema.safeExtend({
   id: z.string().uuid("Ponuda nije validna."),
   status: z.enum(["Nacrt", "Poslano", "Prihvaćeno", "Odbijeno"]).optional(),
 });

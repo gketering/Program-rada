@@ -165,7 +165,7 @@ export async function createItemAction(payload: unknown): Promise<ActionState<{ 
 }
 
 export async function updateItemAction(payload: unknown): Promise<ActionState<{ id: string }>> {
-  const parsed = ingredientSchema.extend({ id: z.string().min(1) }).safeParse(payload);
+  const parsed = ingredientSchema.safeExtend({ id: z.string().min(1) }).safeParse(payload);
   if (!parsed.success) {
     return { ok: false, message: "Provjerite unesene podatke.", fieldErrors: toFieldErrors(parsed.error) };
   }
