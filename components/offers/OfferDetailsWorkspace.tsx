@@ -37,7 +37,7 @@ export function OfferDetailsWorkspace({ offer, menus, recipes }: { offer: Offer;
         <div className="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
           <div><div className="flex flex-wrap items-center gap-3"><p className="text-sm font-semibold text-violet-600">{offer.number}</p><OfferStatusBadge status={status} /><Badge variant="secondary">{offerTypeLabels[offer.type]}</Badge></div><h1 className="mt-3 text-4xl font-semibold tracking-[-0.045em] text-slate-950">{offer.client}</h1><p className="mt-2 text-sm text-slate-500">{offer.contactPerson} · {formatDate(offer.date)} · {offer.location}</p></div>
           <div className="flex items-end gap-2">
-            <OfferPdfMenu offer={offer} menus={menus} recipes={recipes} />
+            <OfferPdfMenu offer={offer} />
             {status === "Accepted" && (
               <ProformaPdfButton
                 offer={offer}

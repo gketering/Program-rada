@@ -10,33 +10,47 @@ import {
   Text,
   View,
 } from "@react-pdf/renderer";
-import { getOfferRecipeIds } from "../offer-calculations";
 import { offerServiceLabels } from "../offer-labels";
 import { formatCurrency } from "@/lib/format-currency";
-import type { CateringMenu, Dish } from "@/types/menu";
 import type { CompanySettings } from "@/types/company";
 import type { Offer } from "@/types/offer";
+
+const pdfBaseUrl = typeof window === "undefined"
+  ? (process.env.NEXT_PUBLIC_APP_URL?.trim() || "http://127.0.0.1:3000")
+  : "";
+
+function withPdfBaseUrl(path: string) {
+  if (path.startsWith("http://") || path.startsWith("https://")) {
+    return path;
+  }
+
+  if (!path.startsWith("/")) {
+    return path;
+  }
+
+  return `${pdfBaseUrl}${path}`;
+}
 
 Font.register({
   family: "Roboto",
   fonts: [
     {
-      src: "/api/pdf-font?weight=400&style=normal",
+      src: withPdfBaseUrl("/api/pdf-font?weight=400&style=normal"),
       fontWeight: 400,
       fontStyle: "normal",
     },
     {
-      src: "/api/pdf-font?weight=700&style=normal",
+      src: withPdfBaseUrl("/api/pdf-font?weight=700&style=normal"),
       fontWeight: 700,
       fontStyle: "normal",
     },
     {
-      src: "/api/pdf-font?weight=400&style=italic",
+      src: withPdfBaseUrl("/api/pdf-font?weight=400&style=italic"),
       fontWeight: 400,
       fontStyle: "italic",
     },
     {
-      src: "/api/pdf-font?weight=700&style=italic",
+      src: withPdfBaseUrl("/api/pdf-font?weight=700&style=italic"),
       fontWeight: 700,
       fontStyle: "italic",
     },
@@ -46,9 +60,6 @@ Font.registerHyphenationCallback((word) => [word]);
 
 export type ClientOfferPdfProps = {
   offer: Offer;
-  menu?: CateringMenu;
-  recipes: Dish[];
-  showMenuContent: boolean;
   serviceTotal: number;
   summary?: {
     foodTotal: number;
@@ -65,20 +76,18 @@ export type ClientOfferPdfProps = {
 
 export function ClientOfferPdfDocument({
   offer,
-  menu,
-  recipes,
-  showMenuContent,
   serviceTotal,
   summary,
   company,
 }: ClientOfferPdfProps) {
-  const selectedRecipes = menu
-    ? getOfferRecipeIds(menu, offer.recipeOverrides).flatMap((recipeId) => {
-        const recipe = recipes.find((item) => item.id === recipeId);
-        return recipe ? [recipe] : [];
-      })
-    : [];
-  const calculatedFoodTotal = (menu?.pricePerPerson ?? 0) * offer.guestCount;
+  const selectedMenus = offer.selectedMenusSnapshot ?? [];
+  const selectedRecipes = selectedMenus.flatMap((menu) =>
+    menu.recipes
+      .slice()
+      .sort((left, right) => left.displayOrder - right.displayOrder)
+      .map((recipe) => recipe.name),
+  );
+  const calculatedFoodTotal = selectedMenus.reduce((sum, menu) => sum + menu.total, 0);
   const calculatedFinalAmount = Math.max(
     0,
     calculatedFoodTotal + offer.beverageTotal + serviceTotal - offer.discount,
@@ -118,9 +127,22 @@ export function ClientOfferPdfDocument({
           <View style={styles.menuColumn}>
             <SectionHeading icon="menu" title="MENI" />
             <View style={styles.sectionBody}>
-              <Text style={styles.lead}>{menu?.name ?? "Meni nije izabran"}</Text>
-              {showMenuContent && selectedRecipes.length > 0 ? (
-                <BulletList items={selectedRecipes.map((recipe) => recipe.name)} />
+              {selectedMenus.length > 0 ? (
+                <View>
+                  {selectedMenus.map((menu) => (
+                    <View key={menu.menuId} style={styles.menuSnapshotBlock}>
+                      <Text style={styles.lead}>{menu.menuName}</Text>
+                      <Text style={styles.menuMeta}>
+                        {menu.guestCount} osoba x {formatCurrency(menu.pricePerGuest)} = {formatCurrency(menu.total)}
+                      </Text>
+                    </View>
+                  ))}
+                </View>
+              ) : (
+                <Text style={styles.lead}>Meni nije izabran</Text>
+              )}
+              {selectedRecipes.length > 0 ? (
+                <BulletList items={selectedRecipes} />
               ) : null}
             </View>
           </View>
@@ -227,11 +249,13 @@ export function ClientOfferPdfDocument({
 }
 
 function BrandLogo({ size, logoUrl }: { size: number; logoUrl: string }) {
+  const resolvedLogoUrl = withPdfBaseUrl(logoUrl);
+
   return (
     // React PDF Image is not a DOM image and does not support the HTML alt prop.
     // eslint-disable-next-line jsx-a11y/alt-text
     <Image
-      src={logoUrl}
+      src={resolvedLogoUrl}
       style={{ width: size, height: size, objectFit: "contain" }}
     />
   );
@@ -400,6 +424,8 @@ const styles = StyleSheet.create({
   sectionTitle: { marginLeft: 10, fontSize: 11.5, fontWeight: 700 },
   sectionBody: { paddingLeft: 43, paddingTop: 7 },
   lead: { marginBottom: 5, fontSize: 10, fontWeight: 700 },
+  menuSnapshotBlock: { marginBottom: 5 },
+  menuMeta: { fontSize: 8.8, color: "#4B5563" },
   list: { paddingTop: 2 },
   listRow: { flexDirection: "row", paddingVertical: 2.1 },
   bullet: { width: 17, fontSize: 9 },

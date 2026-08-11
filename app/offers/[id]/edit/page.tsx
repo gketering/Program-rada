@@ -7,10 +7,11 @@ import { offersRepository } from "@/lib/db/repositories";
 export default async function EditOfferPage({ params }: PageProps<"/offers/[id]/edit">) {
   const { id } = await params;
 
-  const [offer, clients, events] = await Promise.all([
+  const [offer, clients, events, menus] = await Promise.all([
     offersRepository.getById(id),
     offersRepository.listClientOptions(),
     offersRepository.listEventOptions(),
+    offersRepository.listActiveMenuOptions(),
   ]);
 
   if (!offer) {
@@ -28,7 +29,7 @@ export default async function EditOfferPage({ params }: PageProps<"/offers/[id]/
           title={`Izmjena ponude ${offer.number}`}
           description="Ažurirajte stavke i iznose ponude."
         />
-        <OfferForm clients={clients} events={events} mode="edit" initialOffer={offer} />
+        <OfferForm clients={clients} events={events} menus={menus} mode="edit" initialOffer={offer} />
       </div>
     </AppShell>
   );

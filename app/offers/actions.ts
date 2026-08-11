@@ -5,7 +5,12 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import type { OfferActionState } from "@/app/offers/action-state";
 import { offersRepository } from "@/lib/db/repositories";
-import type { OfferItemSection, OfferLineItem, OfferUiStatus } from "@/lib/db/repositories/offers-repository";
+import type {
+  OfferItemSection,
+  OfferLineItem,
+  OfferSelectedMenuSnapshot,
+  OfferUiStatus,
+} from "@/lib/db/repositories/offers-repository";
 import { prisma } from "@/lib/db/prisma";
 
 const itemSchema = z.object({
@@ -19,6 +24,23 @@ const itemSchema = z.object({
   total: z.coerce.number().min(0).default(0),
 });
 
+const selectedMenuSchema = z.object({
+  menuId: z.string().uuid("Odaberite meni."),
+  menuName: z.string().trim().min(1, "Naziv menija je obavezan."),
+  menuType: z.string().trim().default(""),
+  guestCount: z.coerce.number().int().min(1, "Broj osoba po meniju mora biti najmanje 1."),
+  pricePerGuest: z.coerce.number().min(0, "Cijena po osobi ne može biti negativna."),
+  total: z.coerce.number().min(0).default(0),
+  recipes: z.array(
+    z.object({
+      recipeId: z.string().uuid("Recept nije validan."),
+      name: z.string().trim().min(1, "Naziv jela je obavezan."),
+      category: z.string().trim().default(""),
+      displayOrder: z.coerce.number().int().min(0).default(0),
+    }),
+  ).min(1, "Odabrani meni mora imati najmanje jedno jelo."),
+});
+
 const createOfferSchema = z
   .object({
     clientId: z.string().uuid("Odaberite klijenta."),
@@ -30,7 +52,8 @@ const createOfferSchema = z
     notes: z.string().trim().max(5000, "Napomena može imati najviše 5000 karaktera.").default(""),
     discount: z.coerce.number().min(0, "Popust ne može biti negativan."),
     advanceSuggestion: z.coerce.number().min(0, "Avans ne može biti negativan."),
-    items: z.array(itemSchema).min(1, "Unesite najmanje jednu stavku."),
+    selectedMenus: z.array(selectedMenuSchema).min(1, "Odaberite najmanje jedan meni."),
+    items: z.array(itemSchema).default([]),
   })
   .superRefine((value, ctx) => {
     const validUntil = new Date(`${value.validUntil}T00:00:00`);
@@ -41,6 +64,15 @@ const createOfferSchema = z
         code: z.ZodIssueCode.custom,
         path: ["validUntil"],
         message: "Rok važenja ne može biti prije datuma ponude.",
+      });
+    }
+
+    const uniqueIds = new Set(value.selectedMenus.map((menu) => menu.menuId));
+    if (uniqueIds.size !== value.selectedMenus.length) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["selectedMenus"],
+        message: "Isti meni nije moguće dodati više puta.",
       });
     }
   });
@@ -97,11 +129,23 @@ function parseItems(formData: FormData) {
   }
 }
 
+function parseSelectedMenus(formData: FormData) {
+  const raw = String(formData.get("selectedMenusJson") ?? "[]");
+
+  try {
+    const parsed = JSON.parse(raw) as OfferSelectedMenuSnapshot[];
+    return z.array(selectedMenuSchema).safeParse(parsed);
+  } catch {
+    return z.array(selectedMenuSchema).safeParse([]);
+  }
+}
+
 export async function createOfferAction(
   _previousState: OfferActionState,
   formData: FormData,
 ): Promise<OfferActionState> {
   const itemsResult = parseItems(formData);
+  const selectedMenusResult = parseSelectedMenus(formData);
   const parsed = createOfferSchema.safeParse({
     clientId: formData.get("clientId"),
     eventId: normalizeOptional(formData.get("eventId")),
@@ -112,12 +156,19 @@ export async function createOfferAction(
     notes: String(formData.get("notes") ?? ""),
     discount: formData.get("discount"),
     advanceSuggestion: formData.get("advanceSuggestion"),
+    selectedMenus: selectedMenusResult.success ? selectedMenusResult.data : [],
     items: itemsResult.success ? itemsResult.data : [],
   });
 
   if (!itemsResult.success) {
     return toActionError("Provjerite stavke u ponudi.", {
       itemsJson: ["Stavke ponude nisu validne."],
+    });
+  }
+
+  if (!selectedMenusResult.success) {
+    return toActionError("Provjerite odabrane menije.", {
+      selectedMenusJson: ["Odabrani meniji nisu validni."],
     });
   }
 
@@ -134,6 +185,7 @@ export async function createOfferAction(
       date: parsed.data.date,
       validUntil: parsed.data.validUntil,
       notes: parsed.data.notes,
+      selectedMenus: parsed.data.selectedMenus,
       items: parsed.data.items,
       discount: parsed.data.discount,
       advanceSuggestion: parsed.data.advanceSuggestion,
@@ -205,6 +257,7 @@ export async function updateOfferAction(
   formData: FormData,
 ): Promise<OfferActionState> {
   const itemsResult = parseItems(formData);
+  const selectedMenusResult = parseSelectedMenus(formData);
   const parsed = updateOfferSchema.safeParse({
     id: formData.get("id"),
     status: normalizeOptional(formData.get("status")),
@@ -217,12 +270,19 @@ export async function updateOfferAction(
     notes: String(formData.get("notes") ?? ""),
     discount: formData.get("discount"),
     advanceSuggestion: formData.get("advanceSuggestion"),
+    selectedMenus: selectedMenusResult.success ? selectedMenusResult.data : [],
     items: itemsResult.success ? itemsResult.data : [],
   });
 
   if (!itemsResult.success) {
     return toActionError("Provjerite stavke u ponudi.", {
       itemsJson: ["Stavke ponude nisu validne."],
+    });
+  }
+
+  if (!selectedMenusResult.success) {
+    return toActionError("Provjerite odabrane menije.", {
+      selectedMenusJson: ["Odabrani meniji nisu validni."],
     });
   }
 
@@ -239,6 +299,7 @@ export async function updateOfferAction(
       date: parsed.data.date,
       validUntil: parsed.data.validUntil,
       notes: parsed.data.notes,
+      selectedMenus: parsed.data.selectedMenus,
       items: parsed.data.items,
       discount: parsed.data.discount,
       advanceSuggestion: parsed.data.advanceSuggestion,

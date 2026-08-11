@@ -14,7 +14,6 @@ import { OfferPdfMenu } from "@/components/offers/pdf/OfferPdfMenu";
 import { ProformaPdfButton } from "@/components/offers/pdf/ProformaPdfButton";
 import { formatCurrency } from "@/lib/format-currency";
 import type { OfferRecord, OfferUiStatus } from "@/lib/db/repositories/offers-repository";
-import type { CateringMenu, Dish } from "@/types/menu";
 import type { Offer } from "@/types/offer";
 
 const statuses: Array<Exclude<OfferUiStatus, "Isteklo">> = ["Nacrt", "Poslano", "Prihvaćeno", "Odbijeno"];
@@ -23,8 +22,6 @@ export function OfferDetailsView({
   offer,
   pdfOffer,
   pdfSummary,
-  menus,
-  recipes,
 }: {
   offer: OfferRecord;
   pdfOffer: Offer;
@@ -38,8 +35,6 @@ export function OfferDetailsView({
     advance: number;
     remaining: number;
   };
-  menus: CateringMenu[];
-  recipes: Dish[];
 }) {
   const router = useRouter();
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
@@ -70,7 +65,7 @@ export function OfferDetailsView({
           <Button nativeButton={false} render={<Link href={`/offers/${offer.id}/edit`} />} variant="outline">
             Izmijeni
           </Button>
-          <OfferPdfMenu offer={pdfOffer} menus={menus} recipes={recipes} summary={pdfSummary} />
+          <OfferPdfMenu offer={pdfOffer} summary={pdfSummary} />
           <ProformaPdfButton offer={pdfOffer} finalAmount={offer.total} serviceTotal={pdfOffer.services.reduce((sum, item) => sum + item.quantity * item.unitPrice, 0)} />
         </div>
       </div>
@@ -86,7 +81,44 @@ export function OfferDetailsView({
 
       <Card className="rounded-xl border bg-white py-0 shadow-sm">
         <CardContent className="space-y-4 p-6">
+          <h2 className="text-lg font-semibold text-slate-950">Odabrani meniji</h2>
+          {offer.selectedMenus.length === 0 ? (
+            <p className="text-sm text-slate-500">Na ponudi nisu evidentirani meniji.</p>
+          ) : (
+            <div className="space-y-3">
+              {offer.selectedMenus.map((menu) => (
+                <div key={`${offer.id}-${menu.menuId}-${menu.menuName}`} className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                  <div className="grid gap-2 md:grid-cols-4">
+                    <p className="text-sm font-semibold text-slate-900">{menu.menuName}</p>
+                    <p className="text-sm text-slate-600">Tip: {menu.menuType || "Bez tipa"}</p>
+                    <p className="text-sm text-slate-600">{menu.guestCount} osoba × {formatCurrency(menu.pricePerGuest)}</p>
+                    <p className="text-sm font-semibold text-slate-900">{formatCurrency(menu.total)}</p>
+                  </div>
+                  {menu.recipes.length > 0 ? (
+                    <ul className="mt-3 space-y-1 text-sm text-slate-700">
+                      {menu.recipes
+                        .slice()
+                        .sort((left, right) => left.displayOrder - right.displayOrder)
+                        .map((recipe) => (
+                          <li key={`${menu.menuId}-${recipe.recipeId}`}>
+                            - {recipe.name}{recipe.category ? ` (${recipe.category})` : ""}
+                          </li>
+                        ))}
+                    </ul>
+                  ) : (
+                    <p className="mt-2 text-sm text-slate-500">Meni nema evidentirana jela.</p>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      <Card className="rounded-xl border bg-white py-0 shadow-sm">
+        <CardContent className="space-y-4 p-6">
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            <Metric label="Meni ukupno" value={formatCurrency(offer.menuTotal)} />
             <Metric label="Subtotal" value={formatCurrency(offer.subtotal)} />
             <Metric label="Popust" value={formatCurrency(offer.discount)} />
             <Metric label="Ukupno" value={formatCurrency(offer.total)} />

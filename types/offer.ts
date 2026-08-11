@@ -21,6 +21,23 @@ export type OfferRecipeOverride = {
   replacementRecipeId: string;
 };
 
+export type OfferMenuRecipeSnapshot = {
+  recipeId: string;
+  name: string;
+  category: string;
+  displayOrder: number;
+};
+
+export type OfferSelectedMenuSnapshot = {
+  menuId: string;
+  menuName: string;
+  menuType: string;
+  guestCount: number;
+  pricePerGuest: number;
+  total: number;
+  recipes: OfferMenuRecipeSnapshot[];
+};
+
 export type OfferService = {
   id: string;
   type: OfferServiceType;
@@ -63,6 +80,7 @@ export type Offer = {
   menuId: string;
   guestCount: number;
   recipeOverrides: OfferRecipeOverride[];
+  selectedMenusSnapshot?: OfferSelectedMenuSnapshot[];
   beverageTotal: number;
   services: OfferService[];
   discount: number;

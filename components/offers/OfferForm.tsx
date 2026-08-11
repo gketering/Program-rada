@@ -26,7 +26,9 @@ import type {
   OfferEventOption,
   OfferItemSection,
   OfferLineItem,
+  OfferMenuOption,
   OfferRecord,
+  OfferSelectedMenuSnapshot,
 } from "@/lib/db/repositories/offers-repository";
 
 const sectionLabels: Record<OfferItemSection, string> = {
@@ -64,15 +66,20 @@ function todayInputValue() {
 type OfferFormProps = {
   clients: OfferClientOption[];
   events: OfferEventOption[];
+  menus: OfferMenuOption[];
   mode?: "create" | "edit";
   initialOffer?: OfferRecord;
 };
 
-export function OfferForm({ clients, events, mode = "create", initialOffer }: OfferFormProps) {
+type DraftSelectedMenu = OfferSelectedMenuSnapshot & {
+  rowId: string;
+};
+
+export function OfferForm({ clients, events, menus, mode = "create", initialOffer }: OfferFormProps) {
   const router = useRouter();
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
   const [items, setItems] = useState<OfferLineItem[]>(
-    initialOffer?.items.length ? initialOffer.items : [createItem("GENERAL")],
+    initialOffer?.items.length ? initialOffer.items : [],
   );
   const [selectedClientId, setSelectedClientId] = useState(initialOffer?.clientId || clients[0]?.id || "");
   const [selectedEventId, setSelectedEventId] = useState(initialOffer?.eventId || "");
@@ -83,6 +90,11 @@ export function OfferForm({ clients, events, mode = "create", initialOffer }: Of
   const [advanceSuggestion, setAdvanceSuggestion] = useState(initialOffer?.advanceSuggestion ?? 0);
   const [eventName, setEventName] = useState(initialOffer?.eventName ?? "");
   const [eventDialogOpen, setEventDialogOpen] = useState(false);
+  const [selectedMenus, setSelectedMenus] = useState<DraftSelectedMenu[]>(
+    initialOffer?.selectedMenus.length
+      ? initialOffer.selectedMenus.map((menu) => ({ ...menu, rowId: crypto.randomUUID() }))
+      : [],
+  );
 
   const [createState, createAction] = useActionState(
     mode === "edit" ? updateOfferAction : createOfferAction,
@@ -95,20 +107,24 @@ export function OfferForm({ clients, events, mode = "create", initialOffer }: Of
   }, [events, selectedClientId]);
 
   const totals = useMemo(() => {
-    const subtotal = Number(items.reduce((sum, item) => sum + (Number(item.quantity) || 0) * (Number(item.unitPrice) || 0), 0).toFixed(2));
+    const itemsTotal = Number(items.reduce((sum, item) => sum + (Number(item.quantity) || 0) * (Number(item.unitPrice) || 0), 0).toFixed(2));
+    const menuTotal = Number(selectedMenus.reduce((sum, menu) => sum + (Number(menu.guestCount) || 0) * (Number(menu.pricePerGuest) || 0), 0).toFixed(2));
+    const subtotal = Number((itemsTotal + menuTotal).toFixed(2));
     const total = Number(Math.max(0, subtotal - discount).toFixed(2));
     const suggestedAdvance = Number((total * 0.3).toFixed(2));
     const appliedAdvance = advanceSuggestion > 0 ? advanceSuggestion : suggestedAdvance;
     const remaining = Number(Math.max(0, total - appliedAdvance).toFixed(2));
 
     return {
+      menuTotal,
+      itemsTotal,
       subtotal,
       total,
       suggestedAdvance,
       appliedAdvance,
       remaining,
     };
-  }, [advanceSuggestion, discount, items]);
+  }, [advanceSuggestion, discount, items, selectedMenus]);
 
   useEffect(() => {
     if (!selectedEventId) return;
@@ -167,6 +183,65 @@ export function OfferForm({ clients, events, mode = "create", initialOffer }: Of
 
   function removeItem(id: string) {
     setItems((current) => current.filter((item) => item.id !== id));
+  }
+
+  function addSelectedMenu() {
+    setSelectedMenus((current) => [
+      ...current,
+      {
+        rowId: crypto.randomUUID(),
+        menuId: "",
+        menuName: "",
+        menuType: "",
+        guestCount: guestCount > 0 ? guestCount : 1,
+        pricePerGuest: 0,
+        total: 0,
+        recipes: [],
+      },
+    ]);
+  }
+
+  function updateSelectedMenu(rowId: string, patch: Partial<DraftSelectedMenu>) {
+    setSelectedMenus((current) =>
+      current.map((menu) => {
+        if (menu.rowId !== rowId) return menu;
+        const next = { ...menu, ...patch };
+        const nextGuestCount = Math.max(1, Number(next.guestCount) || 1);
+        const nextPricePerGuest = Math.max(0, Number(next.pricePerGuest) || 0);
+        return {
+          ...next,
+          guestCount: nextGuestCount,
+          pricePerGuest: nextPricePerGuest,
+          total: Number((nextGuestCount * nextPricePerGuest).toFixed(2)),
+        };
+      }),
+    );
+  }
+
+  function removeSelectedMenu(rowId: string) {
+    setSelectedMenus((current) => current.filter((menu) => menu.rowId !== rowId));
+  }
+
+  function selectMenuForRow(rowId: string, menuId: string) {
+    const selected = menus.find((menu) => menu.id === menuId);
+    if (!selected) {
+      updateSelectedMenu(rowId, {
+        menuId: "",
+        menuName: "",
+        menuType: "",
+        pricePerGuest: 0,
+        recipes: [],
+      });
+      return;
+    }
+
+    updateSelectedMenu(rowId, {
+      menuId: selected.id,
+      menuName: selected.name,
+      menuType: selected.type,
+      pricePerGuest: selected.pricePerGuest,
+      recipes: selected.recipes,
+    });
   }
 
   const grouped = useMemo(() => {
@@ -269,6 +344,106 @@ export function OfferForm({ clients, events, mode = "create", initialOffer }: Of
           </CardContent>
         </Card>
 
+        <Card className="rounded-xl border bg-white py-0 shadow-sm">
+          <CardContent className="space-y-4 p-6">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="text-lg font-semibold text-slate-950">Meni</h2>
+              <Button type="button" variant="outline" className="w-full sm:w-auto" onClick={addSelectedMenu}>
+                <Plus className="size-4" />
+                Dodaj meni
+              </Button>
+            </div>
+
+            {selectedMenus.length === 0 ? (
+              <p className="rounded-xl border border-dashed p-6 text-sm text-slate-500">Odaberite najmanje jedan meni za ponudu.</p>
+            ) : (
+              <div className="space-y-4">
+                {selectedMenus.map((menuRow) => {
+                  const usedIds = selectedMenus
+                    .filter((item) => item.rowId !== menuRow.rowId)
+                    .map((item) => item.menuId)
+                    .filter(Boolean);
+                  const availableMenus = menus.filter((menu) => menu.id === menuRow.menuId || !usedIds.includes(menu.id));
+
+                  return (
+                    <div key={menuRow.rowId} className="rounded-xl border bg-slate-50 p-4">
+                      <div className="grid gap-3 md:grid-cols-12 md:items-end">
+                        <div className="md:col-span-5">
+                          <Label>Odaberi meni</Label>
+                          <select
+                            value={menuRow.menuId}
+                            onChange={(event) => selectMenuForRow(menuRow.rowId, event.target.value)}
+                            className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm"
+                          >
+                            <option value="">Odaberite meni</option>
+                            {availableMenus.map((menu) => (
+                              <option key={menu.id} value={menu.id}>
+                                {menu.name} ({menu.type}) {formatCurrency(menu.pricePerGuest)}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                        <div className="md:col-span-2">
+                          <Label>Broj osoba</Label>
+                          <Input
+                            type="number"
+                            min="1"
+                            value={String(menuRow.guestCount)}
+                            onChange={(event) => updateSelectedMenu(menuRow.rowId, { guestCount: Math.max(1, Number(event.target.value) || 1) })}
+                          />
+                        </div>
+                        <div className="md:col-span-2">
+                          <Label>Cijena po osobi</Label>
+                          <Input
+                            type="number"
+                            min="0"
+                            step="0.01"
+                            value={String(menuRow.pricePerGuest)}
+                            onChange={(event) => updateSelectedMenu(menuRow.rowId, { pricePerGuest: Math.max(0, Number(event.target.value) || 0) })}
+                          />
+                        </div>
+                        <div className="md:col-span-2">
+                          <Label>Ukupno</Label>
+                          <Input readOnly value={formatCurrency(menuRow.total)} />
+                        </div>
+                        <div className="md:col-span-1">
+                          <Button type="button" variant="ghost" size="icon" className="h-10 w-full md:w-10" onClick={() => removeSelectedMenu(menuRow.rowId)}>
+                            <Trash2 className="size-4" />
+                          </Button>
+                        </div>
+                      </div>
+
+                      {menuRow.menuName ? (
+                        <div className="mt-4 rounded-lg border border-slate-200 bg-white p-3">
+                          <p className="text-sm font-semibold text-slate-900">Odabrani meni: {menuRow.menuName} ({menuRow.menuType})</p>
+                          <p className="mt-1 text-xs text-slate-500">Jela:</p>
+                          {menuRow.recipes.length === 0 ? (
+                            <p className="mt-2 text-sm text-slate-500">Meni trenutno nema dodijeljena jela.</p>
+                          ) : (
+                            <ul className="mt-2 space-y-1 text-sm text-slate-700">
+                              {menuRow.recipes
+                                .slice()
+                                .sort((left, right) => left.displayOrder - right.displayOrder)
+                                .map((recipe) => (
+                                  <li key={`${menuRow.rowId}-${recipe.recipeId}`}>
+                                    - {recipe.name}{recipe.category ? ` (${recipe.category})` : ""}
+                                  </li>
+                                ))}
+                            </ul>
+                          )}
+                        </div>
+                      ) : null}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+            <FieldError errors={createState.fieldErrors} name="selectedMenus" />
+            <FieldError errors={createState.fieldErrors} name="selectedMenusJson" />
+          </CardContent>
+        </Card>
+
         {grouped.map((group) => (
           <Card key={group.section} className="rounded-xl border bg-white py-0 shadow-sm">
             <CardContent className="space-y-4 p-6">
@@ -328,6 +503,11 @@ export function OfferForm({ clients, events, mode = "create", initialOffer }: Of
         ))}
 
         <input type="hidden" name="itemsJson" value={JSON.stringify(items)} />
+        <input
+          type="hidden"
+          name="selectedMenusJson"
+          value={JSON.stringify(selectedMenus.map(({ rowId, ...menu }) => menu))}
+        />
         <FieldError errors={createState.fieldErrors} name="items" />
         <FieldError errors={createState.fieldErrors} name="itemsJson" />
 
@@ -335,6 +515,8 @@ export function OfferForm({ clients, events, mode = "create", initialOffer }: Of
           <CardContent className="space-y-4 p-6">
             <h2 className="text-lg font-semibold text-slate-950">Rezime</h2>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+              <Metric label="Meni ukupno" value={formatCurrency(totals.menuTotal)} />
+              <Metric label="Ostale stavke" value={formatCurrency(totals.itemsTotal)} />
               <Metric label="Subtotal" value={formatCurrency(totals.subtotal)} />
               <Metric label="Popust" value={formatCurrency(discount)} />
               <Metric label="Ukupno" value={formatCurrency(totals.total)} emphasized />

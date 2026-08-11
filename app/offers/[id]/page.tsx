@@ -1,8 +1,6 @@
 import { AppShell } from "@/components/layout/app-shell";
 import { OfferNotFound } from "@/components/offers/OfferNotFound";
 import { OfferDetailsView } from "@/components/offers/OfferDetailsView";
-import { dishes } from "@/data/dishes";
-import { cateringMenus } from "@/data/menus";
 import { offersRepository } from "@/lib/db/repositories";
 import type { Offer } from "@/types/offer";
 
@@ -35,9 +33,23 @@ export default async function OfferDetailsPage({ params }: PageProps<"/offers/[i
     contactPerson: "",
     date: offer.date,
     location: offer.eventName,
-    menuId: "",
+    menuId: offer.selectedMenus[0]?.menuId ?? "",
     guestCount: offer.guestCount,
     recipeOverrides: [],
+    selectedMenusSnapshot: offer.selectedMenus.map((menu) => ({
+      menuId: menu.menuId,
+      menuName: menu.menuName,
+      menuType: menu.menuType,
+      guestCount: menu.guestCount,
+      pricePerGuest: menu.pricePerGuest,
+      total: menu.total,
+      recipes: menu.recipes.map((recipe) => ({
+        recipeId: recipe.recipeId,
+        name: recipe.name,
+        category: recipe.category,
+        displayOrder: recipe.displayOrder,
+      })),
+    })),
     beverageTotal: offer.items.filter((item) => item.section === "DRINKS").reduce((sum, item) => sum + item.total, 0),
     services: offer.items
       .filter((item) => item.section === "WAITERS" || item.section === "EQUIPMENT" || item.section === "TRANSPORT")
@@ -54,9 +66,11 @@ export default async function OfferDetailsPage({ params }: PageProps<"/offers/[i
     revisions: [],
   };
 
-  const foodTotal = offer.items
-    .filter((item) => item.section === "FOOD" || item.section === "GENERAL")
+  const menuFoodTotal = offer.selectedMenus.reduce((sum, menu) => sum + menu.total, 0);
+  const foodLineItemsTotal = offer.items
+    .filter((item) => item.section === "FOOD")
     .reduce((sum, item) => sum + item.total, 0);
+  const foodTotal = Number((menuFoodTotal + foodLineItemsTotal).toFixed(2));
   const beverageTotal = offer.items
     .filter((item) => item.section === "DRINKS")
     .reduce((sum, item) => sum + item.total, 0);
@@ -77,7 +91,7 @@ export default async function OfferDetailsPage({ params }: PageProps<"/offers/[i
 
   return (
     <AppShell>
-      <OfferDetailsView offer={offer} pdfOffer={pdfOffer} pdfSummary={pdfSummary} menus={cateringMenus} recipes={dishes} />
+      <OfferDetailsView offer={offer} pdfOffer={pdfOffer} pdfSummary={pdfSummary} />
     </AppShell>
   );
 }

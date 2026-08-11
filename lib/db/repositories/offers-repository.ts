@@ -4,6 +4,31 @@ import { prisma } from "@/lib/db/prisma";
 export type OfferUiStatus = "Nacrt" | "Poslano" | "Prihvaćeno" | "Odbijeno" | "Isteklo";
 export type OfferItemSection = "GENERAL" | "FOOD" | "DRINKS" | "WAITERS" | "EQUIPMENT" | "TRANSPORT";
 
+export type OfferMenuRecipeSnapshot = {
+  recipeId: string;
+  name: string;
+  category: string;
+  displayOrder: number;
+};
+
+export type OfferSelectedMenuSnapshot = {
+  menuId: string;
+  menuName: string;
+  menuType: string;
+  guestCount: number;
+  pricePerGuest: number;
+  total: number;
+  recipes: OfferMenuRecipeSnapshot[];
+};
+
+export type OfferMenuOption = {
+  id: string;
+  name: string;
+  type: string;
+  pricePerGuest: number;
+  recipes: OfferMenuRecipeSnapshot[];
+};
+
 export type OfferLineItem = {
   id: string;
   section: OfferItemSection;
@@ -18,7 +43,9 @@ export type OfferLineItem = {
 type OfferMetadata = {
   validUntil?: string;
   items?: OfferLineItem[];
+  selectedMenus?: OfferSelectedMenuSnapshot[];
   summary?: {
+    menuTotal?: number;
     subtotal: number;
     discount: number;
     total: number;
@@ -39,7 +66,9 @@ export type OfferRecord = {
   guestCount: number;
   notes: string;
   status: OfferUiStatus;
+  selectedMenus: OfferSelectedMenuSnapshot[];
   items: OfferLineItem[];
+  menuTotal: number;
   subtotal: number;
   discount: number;
   total: number;
@@ -72,6 +101,7 @@ export type UpsertOfferInput = {
   date: string;
   validUntil: string;
   notes: string;
+  selectedMenus: OfferSelectedMenuSnapshot[];
   items: OfferLineItem[];
   discount: number;
   advanceSuggestion: number;
@@ -95,6 +125,39 @@ export type OfferEventOption = {
 function parseMetadata(value: Prisma.JsonValue | null): OfferMetadata {
   if (!value || typeof value !== "object" || Array.isArray(value)) return {};
   return value as OfferMetadata;
+}
+
+function normalizeSelectedMenus(input: OfferSelectedMenuSnapshot[] | undefined): OfferSelectedMenuSnapshot[] {
+  if (!Array.isArray(input)) return [];
+
+  return input
+    .map((menu) => {
+      const guestCount = Math.max(1, Number(menu.guestCount) || 1);
+      const pricePerGuest = Number((Number(menu.pricePerGuest) || 0).toFixed(2));
+      const total = Number((guestCount * pricePerGuest).toFixed(2));
+      const recipes = Array.isArray(menu.recipes)
+        ? [...menu.recipes]
+            .sort((left, right) => left.displayOrder - right.displayOrder)
+            .map((recipe) => ({
+              recipeId: String(recipe.recipeId || ""),
+              name: String(recipe.name || "").trim(),
+              category: String(recipe.category || "").trim(),
+              displayOrder: Number(recipe.displayOrder) || 0,
+            }))
+            .filter((recipe) => recipe.name.length > 0)
+        : [];
+
+      return {
+        menuId: String(menu.menuId || ""),
+        menuName: String(menu.menuName || "").trim(),
+        menuType: String(menu.menuType || "").trim(),
+        guestCount,
+        pricePerGuest,
+        total,
+        recipes,
+      };
+    })
+    .filter((menu) => menu.menuId.length > 0 && menu.menuName.length > 0);
 }
 
 function toIsoDate(value: Date) {
@@ -124,7 +187,7 @@ function toUiStatus(status: PrismaOfferStatus, validUntil?: string): OfferUiStat
   return "Nacrt";
 }
 
-function ensureTotals(items: OfferLineItem[], discount: number, advanceSuggestion: number) {
+function ensureTotals(items: OfferLineItem[], discount: number, advanceSuggestion: number, selectedMenus: OfferSelectedMenuSnapshot[] = []) {
   const normalizedItems = items.map((item) => {
     const quantity = Number(item.quantity) || 0;
     const unitPrice = Number(item.unitPrice) || 0;
@@ -135,7 +198,8 @@ function ensureTotals(items: OfferLineItem[], discount: number, advanceSuggestio
       total: Number((quantity * unitPrice).toFixed(2)),
     };
   });
-  const subtotal = Number(normalizedItems.reduce((sum, item) => sum + item.total, 0).toFixed(2));
+  const menuTotal = Number(selectedMenus.reduce((sum, menu) => sum + menu.total, 0).toFixed(2));
+  const subtotal = Number((normalizedItems.reduce((sum, item) => sum + item.total, 0) + menuTotal).toFixed(2));
   const boundedDiscount = Math.max(0, Number(discount) || 0);
   const total = Number(Math.max(0, subtotal - boundedDiscount).toFixed(2));
   const boundedAdvance = Number(Math.max(0, advanceSuggestion || 0).toFixed(2));
@@ -143,6 +207,7 @@ function ensureTotals(items: OfferLineItem[], discount: number, advanceSuggestio
 
   return {
     items: normalizedItems,
+    menuTotal,
     subtotal,
     discount: boundedDiscount,
     total,
@@ -155,11 +220,13 @@ function toOfferRecord(
   offer: Prisma.OfferGetPayload<{ include: { client: true; event: true } }>,
 ): OfferRecord {
   const metadata = parseMetadata(offer.metadata);
+  const selectedMenus = normalizeSelectedMenus(metadata.selectedMenus);
   const items = Array.isArray(metadata.items) ? metadata.items : [];
   const totals = ensureTotals(
     items,
     Number(metadata.summary?.discount ?? offer.discount ?? 0),
     Number(metadata.summary?.advanceSuggestion ?? offer.advance ?? 0),
+    selectedMenus,
   );
   const validUntil = metadata.validUntil ?? toIsoDate(offer.date);
 
@@ -175,7 +242,9 @@ function toOfferRecord(
     guestCount: offer.guestCount,
     notes: offer.notes ?? "",
     status: toUiStatus(offer.status, validUntil),
+    selectedMenus,
     items: totals.items,
+    menuTotal: totals.menuTotal,
     subtotal: totals.subtotal,
     discount: totals.discount,
     total: totals.total,
@@ -342,13 +411,53 @@ export const offersRepository = {
     }));
   },
 
+  async listActiveMenuOptions(): Promise<OfferMenuOption[]> {
+    const menus = await prisma.menu.findMany({
+      where: { status: "ACTIVE" },
+      select: {
+        id: true,
+        name: true,
+        type: true,
+        pricePerPerson: true,
+        menuRecipes: {
+          select: {
+            displayOrder: true,
+            recipe: {
+              select: {
+                id: true,
+                name: true,
+                category: true,
+              },
+            },
+          },
+          orderBy: [{ displayOrder: "asc" }, { id: "asc" }],
+        },
+      },
+      orderBy: [{ name: "asc" }, { createdAt: "asc" }],
+    });
+
+    return menus.map((menu) => ({
+      id: menu.id,
+      name: menu.name,
+      type: menu.type ?? "Bez tipa",
+      pricePerGuest: Number(menu.pricePerPerson ?? 0),
+      recipes: menu.menuRecipes.map((menuRecipe) => ({
+        recipeId: menuRecipe.recipe.id,
+        name: menuRecipe.recipe.name,
+        category: menuRecipe.recipe.category ?? "",
+        displayOrder: menuRecipe.displayOrder,
+      })),
+    }));
+  },
+
   async previewNextNumber(date: string) {
     const baseDate = new Date(`${date}T12:00:00.000Z`);
     return getNextOfferNumber(baseDate);
   },
 
   async create(input: UpsertOfferInput) {
-    const totals = ensureTotals(input.items, input.discount, input.advanceSuggestion);
+    const selectedMenus = normalizeSelectedMenus(input.selectedMenus);
+    const totals = ensureTotals(input.items, input.discount, input.advanceSuggestion, selectedMenus);
     const date = new Date(`${input.date}T12:00:00.000Z`);
 
     const created = await prisma.offer.create({
@@ -359,13 +468,16 @@ export const offersRepository = {
         date,
         location: input.eventName ?? null,
         guestCount: input.guestCount,
+        menuId: selectedMenus[0]?.menuId ?? null,
         discount: totals.discount,
         advance: totals.advanceSuggestion,
         notes: input.notes,
         metadata: {
           validUntil: input.validUntil,
           items: totals.items,
+          selectedMenus,
           summary: {
+            menuTotal: totals.menuTotal,
             subtotal: totals.subtotal,
             discount: totals.discount,
             total: totals.total,
@@ -383,7 +495,8 @@ export const offersRepository = {
   },
 
   async update(id: string, input: UpsertOfferInput) {
-    const totals = ensureTotals(input.items, input.discount, input.advanceSuggestion);
+    const selectedMenus = normalizeSelectedMenus(input.selectedMenus);
+    const totals = ensureTotals(input.items, input.discount, input.advanceSuggestion, selectedMenus);
     const date = new Date(`${input.date}T12:00:00.000Z`);
 
     const updated = await prisma.offer.update({
@@ -393,13 +506,16 @@ export const offersRepository = {
         date,
         location: input.eventName ?? null,
         guestCount: input.guestCount,
+        menuId: selectedMenus[0]?.menuId ?? null,
         discount: totals.discount,
         advance: totals.advanceSuggestion,
         notes: input.notes,
         metadata: {
           validUntil: input.validUntil,
           items: totals.items,
+          selectedMenus,
           summary: {
+            menuTotal: totals.menuTotal,
             subtotal: totals.subtotal,
             discount: totals.discount,
             total: totals.total,

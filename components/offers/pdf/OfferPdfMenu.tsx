@@ -3,10 +3,8 @@
 import { useState } from "react";
 import { Download } from "lucide-react";
 import { downloadClientOfferPdf } from "./download-client-offer-pdf";
-import { calculateStoredOffer } from "../offer-calculations";
 import { Button } from "@/components/ui/button";
 import { getCompanySettings } from "@/lib/company-settings-store";
-import type { CateringMenu, Dish } from "@/types/menu";
 import type { Offer } from "@/types/offer";
 
 type OfferPdfSummary = {
@@ -22,19 +20,14 @@ type OfferPdfSummary = {
 
 export function OfferPdfMenu({
   offer,
-  menus,
-  recipes,
   summary,
 }: {
   offer: Offer;
-  menus: CateringMenu[];
-  recipes: Dish[];
   summary?: OfferPdfSummary;
 }) {
   const [isExporting, setIsExporting] = useState(false);
   const [exportError, setExportError] = useState("");
-  const menu = menus.find((item) => item.id === offer.menuId);
-  const calculation = calculateStoredOffer(offer, menus, recipes);
+  const serviceTotal = offer.services.reduce((sum, service) => sum + service.quantity * service.unitPrice, 0);
 
   async function exportClientPdf() {
     setExportError("");
@@ -42,10 +35,7 @@ export function OfferPdfMenu({
     try {
       await downloadClientOfferPdf({
         offer,
-        menu,
-        recipes,
-        showMenuContent: true,
-        serviceTotal: calculation.serviceTotal,
+        serviceTotal,
         summary,
         company: getCompanySettings(),
       });
